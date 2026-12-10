@@ -31,19 +31,6 @@ export function PageHero({
   return (
     <section className="relative pt-36 lg:pt-48 pb-16 lg:pb-24 border-b border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        {breadcrumbs && (
-          <nav className="flex items-center gap-2 mb-8 font-mono text-xs text-muted-foreground">
-            {breadcrumbs.map((crumb, i) => (
-              <span key={crumb.href} className="flex items-center gap-2">
-                {i > 0 && <span className="text-foreground/20">/</span>}
-                <a href={crumb.href} className="hover:text-foreground transition-colors">
-                  {crumb.name}
-                </a>
-              </span>
-            ))}
-          </nav>
-        )}
-
         <span className="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase mb-6">
           <span className="w-8 h-px bg-foreground/30" />
           {eyebrow}

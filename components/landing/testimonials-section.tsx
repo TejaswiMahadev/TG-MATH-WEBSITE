@@ -7,22 +7,25 @@ const testimonials = [
     quote: "The AI-powered GTM co-founder helping startups launch faster.",
     author: "Rava AI",
     role: "MATH Ecosystem",
-    company: "Impact Story",
+    company: "Watch Story",
     metric: "AI GTM platform",
+    url: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
   {
     quote: "Built 12,000+ AI agent systems with the T-Hub ecosystem.",
     author: "Adya",
     role: "MATH Ecosystem",
-    company: "Impact Story",
+    company: "Watch Story",
     metric: "12,000+ agent systems",
+    url: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },
   {
     quote: "The AI hiring copilot transforming recruitment.",
     author: "Hire++",
     role: "MATH Ecosystem",
-    company: "Impact Story",
+    company: "Watch Story",
     metric: "AI hiring copilot",
+    url: "https://www.youtube.com/shorts/Nx-mAfz8hZY",
   },
 ];
 
@@ -49,7 +52,7 @@ export function TestimonialsSection() {
         {/* Section Label */}
         <div className="flex items-center gap-4 mb-16">
           <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            Impact stories
+            Watch stories
           </span>
           <div className="flex-1 h-px bg-foreground/10" />
           <span className="font-mono text-xs text-muted-foreground">
@@ -68,6 +71,14 @@ export function TestimonialsSection() {
               <p className="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-foreground">
                 "{activeTestimonial.quote}"
               </p>
+              <a
+                href={activeTestimonial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-mono uppercase tracking-wider underline underline-offset-4 hover:opacity-70 transition-opacity"
+              >
+                Watch story on YouTube ↗
+              </a>
             </blockquote>
 
             {/* Author */}

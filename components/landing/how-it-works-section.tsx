@@ -74,7 +74,7 @@ export function HowItWorksSection() {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
-    }, 5000);
+    }, 2200);
     return () => clearInterval(interval);
   }, []);
 
@@ -147,7 +147,7 @@ export function HowItWorksSection() {
                         <div 
                           className="h-full bg-background w-0"
                           style={{
-                            animation: 'progress 5s linear forwards'
+                            animation: 'progress 2.2s linear forwards'
                           }}
                         />
                       </div>

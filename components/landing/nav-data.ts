@@ -34,7 +34,7 @@ export const navGroups = [
     href: "/resources/impact-stories",
     links: [
       { name: "Blog", href: "/resources/blog" },
-      { name: "Impact Stories", href: "/resources/impact-stories" },
+      { name: "Watch Stories", href: "/resources/impact-stories" },
       { name: "Event Gallery", href: "/events/gallery" },
       { name: "Startup Directory", href: "/marketplace" },
     ],
