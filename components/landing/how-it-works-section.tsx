@@ -4,47 +4,53 @@ import { useEffect, useRef, useState } from "react";
 
 const steps = [
   {
-    number: "I",
-    title: "Inspire",
-    description: "Enable startups and researchers to tackle real-world challenges through data-driven intelligence and emerging technologies.",
-    code: `INSPIRE
+    number: "01",
+    title: "Discover",
+    description:
+      "Identify meaningful challenges where data and intelligent systems can make a difference.",
+    code: `01 · DISCOVER
 
 > real-world problem
   statements
-> data-driven intelligence
-> emerging technologies`,
+> public & enterprise
+  challenges
+> applied AI research`,
   },
   {
-    number: "II",
-    title: "Build",
-    description: "Support AI product development with technical infrastructure, cloud platforms, GPU resources, datasets, and engineering guidance.",
-    code: `BUILD
+    number: "02",
+    title: "Develop",
+    description:
+      "Shape and test AI/ML products with practical technical direction and development resources.",
+    code: `02 · DEVELOP
 
 > cloud + GPU compute
-> curated datasets
+> curated data lake
 > AI/ML frameworks
-> engineering guidance`,
+> technical mentorship`,
   },
   {
-    number: "III",
+    number: "03",
     title: "Collaborate",
-    description: "Encourage collaboration among startups, industry, academia, and government to co-create impactful solutions.",
-    code: `COLLABORATE
+    description:
+      "Work across startup, research, industry, and public-sector communities to strengthen solutions.",
+    code: `03 · COLLABORATE
 
-> startups + industry
-> academia + government
-> co-created solutions`,
+> startups + founders
+> research + academia
+> industry + government
+> co-created pilots`,
   },
   {
-    number: "IV",
-    title: "Scale",
-    description: "Support growth through ecosystem connections, go-to-market opportunities, funding access, and deployment infrastructure.",
-    code: `SCALE
+    number: "04",
+    title: "Grow",
+    description:
+      "Prepare solutions for pilots, partnerships, and responsible adoption at greater scale.",
+    code: `04 · GROW
 
-> go-to-market support
-> funding access
-> deployment infra
-> ecosystem connections`,
+> market pathways
+> pilot deployments
+> investor access
+> responsible scale`,
   },
 ];
 
@@ -94,19 +100,22 @@ export function HowItWorksSection() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6">
+          <span className="inline-flex items-center gap-3 text-sm font-mono text-background/50 mb-6 uppercase tracking-widest">
             <span className="w-8 h-px bg-background/30" />
-            Our approach
+            From Possibility to Progress
           </span>
           <h2
             className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            Inspire. Build.
+            Move AI ideas into
             <br />
-            <span className="text-background/50">Collaborate. Scale.</span>
+            <span className="text-background/50">the real world.</span>
           </h2>
+          <p className="mt-6 text-lg text-background/70 max-w-2xl">
+            Support can meet teams at different points in their innovation journey.
+          </p>
         </div>
 
         {/* Main content */}

@@ -12,26 +12,37 @@ const features = [
   {
     number: "01",
     title: "Innovation Catalyst",
-    description: "We help AI/ML startups explore real-world problem statements with research support and advanced technology environments.",
+    description:
+      "Help AI/ML teams explore real problems, test new ideas, and learn from research and technology expertise.",
     visual: "ai",
   },
   {
     number: "02",
-    title: "Empowering Startups",
-    description: "Support product development through mentorship, technical guidance, and access to world-class infrastructure.",
+    title: "Startup Enablement",
+    description:
+      "Support founders as they refine products, strengthen execution, and prepare for their next stage of growth.",
     visual: "collab",
   },
   {
     number: "03",
-    title: "Scaling Excellence",
-    description: "Enable startups to scale with computing resources, optimized workflows, and support for production-ready AI systems.",
+    title: "Technical Foundations",
+    description:
+      "Connect teams with technical guidance, GPU compute, and infrastructure options relevant to their product needs.",
     visual: "deploy",
   },
   {
     number: "04",
-    title: "Rapid Commercialization",
-    description: "Move innovation toward the market through validation, pilot opportunities, and enterprise connections.",
+    title: "Market Pathways",
+    description:
+      "Encourage validation, pilot conversations, and practical routes from product development to enterprise and public-sector adoption.",
     visual: "security",
+  },
+  {
+    number: "05",
+    title: "Ecosystem Connections",
+    description:
+      "Bring founders, industry, academia, public institutions, and investors into closer collaboration.",
+    visual: "collab",
   },
 ];
 
@@ -141,26 +152,32 @@ export function FeaturesSection() {
 
   return (
     <section
-      id="features"
+      id="about"
       ref={sectionRef}
       className="relative py-24 lg:py-32"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
             <span className="w-8 h-px bg-foreground/30" />
-            Why MATH
+            Who We Are · Why TG MATH
           </span>
           <h2
             className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            The cradle of
+            The Cradle of AI/ML Brilliance.
             <br />
-            <span className="text-muted-foreground">AI/ML brilliance.</span>
+            <span className="text-muted-foreground">A connected path from idea to impact.</span>
           </h2>
+          <p className="mt-6 text-lg text-muted-foreground max-w-3xl leading-relaxed">
+            Building the next generation of AI innovation from Telangana to the world.
+            TG MATH is dedicated to nurturing AI-first startups and accelerating the adoption
+            of Artificial Intelligence across sectors through innovation, research, collaboration,
+            and the development of impactful AI-driven solutions.
+          </p>
         </div>
 
         {/* Features List */}

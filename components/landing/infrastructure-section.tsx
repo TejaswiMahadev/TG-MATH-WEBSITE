@@ -1,19 +1,50 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-const resources = [
-  { name: "Cloud Computing", detail: "Credits + GPU compute", tag: "Included" },
-  { name: "AI/ML Frameworks", detail: "Tooling & SDKs", tag: "Ready" },
-  { name: "Data Lake", detail: "Datasets & APIs", tag: "Open" },
-  { name: "Engineering Support", detail: "Technical mentorship", tag: "Active" },
-  { name: "Deployment Infra", detail: "Production-ready", tag: "Scalable" },
-  { name: "Ecosystem Access", detail: "Partners & investors", tag: "Live" },
+const services = [
+  {
+    name: "MATH Nuage Acceleration",
+    detail: "12-month virtual AI incubation, mentorship & funding readiness",
+    tag: "Program",
+    href: "/programs/nuage",
+  },
+  {
+    name: "Co-Working Space at T-Hub",
+    detail: "Managed seats, private cabins, meeting rooms & event spaces",
+    tag: "Workspace",
+    href: "/co-working",
+  },
+  {
+    name: "GPU & Cloud Compute",
+    detail: "$2M+ cloud credits & GPU training infrastructure",
+    tag: "Compute",
+    href: "/platforms",
+  },
+  {
+    name: "Data Lake & CaseLab",
+    detail: "Curated datasets, AI challenges & startup problem matching",
+    tag: "Platforms",
+    href: "/platforms/data-lake",
+  },
+  {
+    name: "AI Masterclasses & Mentorship",
+    detail: "Hands-on AI/ML workshops, seminars & expert guidance",
+    tag: "Learning",
+    href: "/programs/ai-masterclass",
+  },
+  {
+    name: "Corporate & Public-Sector Pilots",
+    detail: "Enterprise connections, tenders & commercialization pathways",
+    tag: "Adoption",
+    href: "/programs/corporate-innovation",
+  },
 ];
 
 export function InfrastructureSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeLocation, setActiveLocation] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,8 +61,8 @@ export function InfrastructureSection() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveLocation((prev) => (prev + 1) % resources.length);
-    }, 2000);
+      setActiveIndex((prev) => (prev + 1) % services.length);
+    }, 2200);
     return () => clearInterval(interval);
   }, []);
 
@@ -45,19 +76,19 @@ export function InfrastructureSection() {
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
             }`}
           >
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
               <span className="w-8 h-px bg-foreground/30" />
-              Infrastructure
+              Services Offered by TG MATH
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Build on a
+              Connecting ideas
               <br />
-              solid foundation.
+              to opportunity.
             </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Access the tools AI teams need—cloud platforms, GPU compute, curated
-              datasets, frameworks, and engineering guidance—so you can focus on
-              building, not configuring.
+            <p className="text-xl text-muted-foreground leading-relaxed mb-10">
+              TG MATH brings founders, researchers, public institutions, and industry
+              closer together—providing incubation, co-working spaces, GPU compute,
+              curated datasets, masterclasses, and pilot pathways under one roof.
             </p>
 
             {/* Stats */}
@@ -72,49 +103,55 @@ export function InfrastructureSection() {
               </div>
               <div>
                 <div className="text-4xl lg:text-5xl font-display mb-2">24/7</div>
-                <div className="text-sm text-muted-foreground">Infrastructure</div>
+                <div className="text-sm text-muted-foreground">Managed workspace</div>
               </div>
             </div>
           </div>
 
-          {/* Right: Location list */}
+          {/* Right: Services list */}
           <div
             className={`transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
             }`}
           >
             <div className="border border-foreground/10">
-              {/* Header */}
               <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
-                <span className="text-sm font-mono text-muted-foreground">Resources</span>
+                <span className="text-sm font-mono text-muted-foreground">
+                  Core Services &amp; Offerings
+                </span>
                 <span className="flex items-center gap-2 text-xs font-mono text-green-600">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  All available
+                  Active
                 </span>
               </div>
 
-              {/* Resource list */}
               <div>
-                {resources.map((resource, index) => (
-                  <div
-                    key={resource.name}
-                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex items-center justify-between transition-all duration-300 ${
-                      activeLocation === index ? "bg-foreground/[0.02]" : ""
+                {services.map((service, index) => (
+                  <a
+                    key={service.name}
+                    href={service.href}
+                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex items-center justify-between gap-4 transition-all duration-300 hover:bg-foreground/[0.03] group ${
+                      activeIndex === index ? "bg-foreground/[0.02]" : ""
                     }`}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 min-w-0">
                       <span
-                        className={`w-2 h-2 rounded-full transition-colors duration-300 ${
-                          activeLocation === index ? "bg-foreground" : "bg-foreground/20"
+                        className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-300 ${
+                          activeIndex === index ? "bg-foreground" : "bg-foreground/20"
                         }`}
                       />
-                      <div>
-                        <div className="font-medium">{resource.name}</div>
-                        <div className="text-sm text-muted-foreground">{resource.detail}</div>
+                      <div className="min-w-0">
+                        <div className="font-medium group-hover:translate-x-0.5 transition-transform">
+                          {service.name}
+                        </div>
+                        <div className="text-sm text-muted-foreground">{service.detail}</div>
                       </div>
                     </div>
-                    <span className="font-mono text-sm text-muted-foreground">{resource.tag}</span>
-                  </div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground shrink-0">
+                      {service.tag}
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+                    </span>
+                  </a>
                 ))}
               </div>
             </div>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { AnimatedSphere } from "./animated-sphere";
 
-const words = ["inspire", "build", "collaborate", "scale"];
+const words = ["tomorrow", "innovation", "impact", "possibility"];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -54,21 +56,30 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 lg:pt-40 pb-12">
+        {/* Eyebrow */}
+        <div
+          className={`mb-8 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-widest uppercase text-muted-foreground">
+            <span className="w-8 h-px bg-foreground/30" />
+            Telangana&apos;s AI Innovation Ecosystem
+          </span>
+        </div>
+
         {/* Main headline */}
-        <div className="mb-12">
-          <h1 
-            className={`text-[clamp(3rem,12vw,10rem)] font-display leading-[0.9] tracking-tight transition-all duration-1000 ${
+        <div className="mb-10">
+          <h1
+            className={`text-[clamp(3rem,10vw,8.5rem)] font-display leading-[0.92] tracking-tight transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="block">Unleashing</span>
+            <span className="block">Unleashing intelligence</span>
             <span className="block">
-              intelligence to{" "}
+              unveiling{" "}
               <span className="relative inline-block">
-                <span 
-                  key={wordIndex}
-                  className="inline-flex"
-                >
+                <span key={wordIndex} className="inline-flex">
                   {words[wordIndex].split("").map((char, i) => (
                     <span
                       key={`${wordIndex}-${i}`}
@@ -86,23 +97,54 @@ export function HeroSection() {
             </span>
           </h1>
         </div>
-        
-        {/* Description */}
-        <p
-          className={`text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl transition-all duration-700 delay-200 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          TG MATH AI Centre of Excellence is a not-for-profit company incorporated
-          under Section 8 of the Companies Act, 2013, established by the Government
-          of Telangana under the Planning Department, supported by DST, GoI (NIDHI
-          initiative). We empower AI-first startups, enable collaboration, and
-          accelerate AI adoption across industries (both public &amp; private
-          enterprises).
-        </p>
 
+        {/* Description + CTAs */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
+          <div
+            className={`lg:col-span-7 space-y-4 transition-all duration-700 delay-200 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <p className="text-lg lg:text-xl text-foreground/90 font-medium leading-relaxed">
+              TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) AI Centre of Excellence
+            </p>
+            <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl">
+              TG MATH AI Centre of Excellence is a not-for-profit company incorporated
+              under Section 8 of the Companies Act, 2013, established by the Government
+              of Telangana under the Planning Department, supported by DST, GoI (NIDHI
+              initiative). Empowering startups, researchers, industry, and public-sector
+              partners to transform innovative AI and machine learning ideas into
+              impactful, real-world solutions.
+            </p>
+          </div>
+
+          <div
+            className={`lg:col-span-5 flex flex-col sm:flex-row lg:justify-end items-start gap-4 transition-all duration-700 delay-300 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <Button
+              asChild
+              size="lg"
+              className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
+            >
+              <a href="#about">
+                Know More
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
+            >
+              <a href="/#contact">Contact Us</a>
+            </Button>
+          </div>
+        </div>
       </div>
-      
+
       {/* Stats marquee - full width outside container */}
       <div
         className={`relative z-10 mt-16 lg:mt-24 transition-all duration-700 delay-500 ${

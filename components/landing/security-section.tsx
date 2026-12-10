@@ -1,32 +1,16 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Users, Cpu, GraduationCap, Network } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const securityFeatures = [
-  {
-    icon: Users,
-    title: "Expert Mentorship",
-    description: "Personalized support in product strategy, technical implementation, market positioning, and fundraising.",
-  },
-  {
-    icon: Cpu,
-    title: "Technology & Infrastructure",
-    description: "AI/ML tools, cloud resources, specialized frameworks, and hardware for experimentation and development.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Learning & Skill Development",
-    description: "Workshops, seminars, and hands-on learning across AI/ML, product, and business strategy.",
-  },
-  {
-    icon: Network,
-    title: "Networking & Community",
-    description: "Connect with founders, investors, and industry experts—plus pitch sessions and demo days.",
-  },
+const contributors = [
+  { number: "01", title: "Startups & founders" },
+  { number: "02", title: "Industry & enterprises" },
+  { number: "03", title: "Research & academia" },
+  { number: "04", title: "Government & public institutions" },
+  { number: "05", title: "Technology & infrastructure" },
+  { number: "06", title: "Mentors & investors" },
 ];
-
-const certifications = ["AI/ML", "Deep Tech", "Research", "Startups", "Innovation"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -45,68 +29,87 @@ export function SecuritySection() {
   }, []);
 
   return (
-    <section id="security" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
+    <section id="purpose" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Left: Content */}
+          {/* Left: Mission & Vision */}
           <div
             className={`transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
               <span className="w-8 h-px bg-foreground/30" />
-              Program offerings
+              Our Purpose · Mission &amp; Vision
             </span>
-            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Everything you
+            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-10">
+              Intelligence. Innovation.
               <br />
-              need to build.
+              <span className="text-muted-foreground">Impact.</span>
             </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              From mentorship and infrastructure to learning and investor exposure—
-              MATH brings together the support AI founders need at every stage.
-            </p>
 
-            {/* Certifications */}
-            <div className="flex flex-wrap gap-3">
-              {certifications.map((cert, index) => (
-                <span
-                  key={cert}
-                  className={`px-4 py-2 border border-foreground/10 text-sm font-mono transition-all duration-500 ${
-                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                  }`}
-                  style={{ transitionDelay: `${index * 50 + 200}ms` }}
-                >
-                  {cert}
+            <div className="space-y-8 mb-10">
+              <div className="border-l-2 border-foreground pl-6">
+                <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground block mb-2">
+                  Our Mission
                 </span>
-              ))}
+                <p className="text-lg text-foreground/90 leading-relaxed">
+                  To foster cutting-edge AI innovation and empower startups to develop
+                  impactful solutions across sectors. We aim to nurture talent, accelerate
+                  AI adoption, and enable meaningful job creation within the AI ecosystem.
+                </p>
+              </div>
+
+              <div className="border-l-2 border-foreground/30 pl-6">
+                <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground block mb-2">
+                  Our Vision
+                </span>
+                <p className="text-lg text-foreground/90 leading-relaxed">
+                  &ldquo;AI Everywhere.&rdquo; To strengthen India&apos;s position in the global
+                  AI landscape through research, innovation, collaboration, and world-class
+                  infrastructure that makes AI accessible and useful for all.
+                </p>
+              </div>
             </div>
+
+            <a
+              href="/#contact"
+              className="inline-flex items-center gap-2 bg-foreground text-background px-7 h-12 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors group"
+            >
+              Connect with TG MATH
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
 
-          {/* Right: Features */}
-          <div className="grid gap-6">
-            {securityFeatures.map((feature, index) => (
-              <div
-                key={feature.title}
-                className={`p-6 border border-foreground/10 hover:border-foreground/20 transition-all duration-500 group ${
-                  isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
-                }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-10 h-10 flex items-center justify-center border border-foreground/10 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
-                    <feature.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-medium mb-1 group-hover:translate-x-1 transition-transform duration-300">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground">{feature.description}</p>
-                  </div>
+          {/* Right: Stronger AI Ecosystem */}
+          <div>
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4 uppercase tracking-widest">
+              A Stronger AI Ecosystem
+            </span>
+            <h3 className="font-display text-3xl lg:text-4xl mb-4">
+              Better outcomes happen together.
+            </h3>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              TG MATH works across a broad network of contributors to create more
+              opportunities for useful, responsible AI innovation.
+            </p>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {contributors.map((item, index) => (
+                <div
+                  key={item.number}
+                  className={`p-6 border border-foreground/10 bg-background hover:border-foreground/25 transition-all duration-500 ${
+                    isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
+                  }`}
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                >
+                  <span className="font-mono text-xs text-muted-foreground block mb-2">
+                    {item.number}
+                  </span>
+                  <h4 className="font-display text-xl">{item.title}</h4>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

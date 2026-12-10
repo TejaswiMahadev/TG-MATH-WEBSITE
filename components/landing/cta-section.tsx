@@ -120,15 +120,19 @@ export function CtaSection() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               {/* Left content */}
               <div className="flex-1">
+                <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
+                  <span className="w-8 h-px bg-foreground/30" />
+                  Join the AI Innovation Ecosystem
+                </span>
                 <h2 className="text-4xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
-                  Ready to build
+                  Build what
                   <br />
-                  the future of AI?
+                  comes next.
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  We foster world-class innovation and ambitious entrepreneurs building
-                  scalable, sustainable, AI-first enterprises. Join the MATH ecosystem.
+                  Connect with TG MATH to explore startup support, research collaboration,
+                  and practical AI opportunities. Driving AI innovation. Shaping tomorrow&apos;s world.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -142,7 +146,7 @@ export function CtaSection() {
                     }}
                     className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
                   >
-                    Contact Us
+                    Get in Touch
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                   </Button>
                   <Button

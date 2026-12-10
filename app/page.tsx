@@ -9,6 +9,7 @@ import { IntegrationsSection } from "@/components/landing/integrations-section";
 import { SecuritySection } from "@/components/landing/security-section";
 import { DevelopersSection } from "@/components/landing/developers-section";
 import { TestimonialsSection } from "@/components/landing/testimonials-section";
+import { FaqHomeSection } from "@/components/landing/faq-home-section";
 import { CtaSection } from "@/components/landing/cta-section";
 import { FooterSection } from "@/components/landing/footer-section";
 
@@ -26,6 +27,7 @@ export default function Home() {
       <SecuritySection />
       <DevelopersSection />
       <TestimonialsSection />
+      <FaqHomeSection />
       <CtaSection />
       <FooterSection />
     </main>
