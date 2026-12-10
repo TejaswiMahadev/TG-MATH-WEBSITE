@@ -71,7 +71,7 @@ export function HeroSection() {
         {/* Main headline */}
         <div className="mb-10">
           <h1
-            className={`text-[clamp(3rem,10vw,8.5rem)] font-display leading-[0.92] tracking-tight transition-all duration-1000 ${
+            className={`text-[clamp(2.25rem,6.5vw,5.5rem)] font-display leading-[0.95] tracking-tight transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
