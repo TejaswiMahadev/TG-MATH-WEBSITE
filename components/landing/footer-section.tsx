@@ -87,6 +87,18 @@ export function FooterSection() {
             @2026 TGMATH All rights reserved
           </p>
 
+          <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+            <a href="/privacy-policy" className="hover:text-foreground transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms-and-conditions" className="hover:text-foreground transition-colors">
+              Terms &amp; Conditions
+            </a>
+            <a href="/refund-policy" className="hover:text-foreground transition-colors">
+              Refund Policy
+            </a>
+          </div>
+
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-green-500" />
