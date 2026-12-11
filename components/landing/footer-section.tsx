@@ -64,12 +64,21 @@ export function FooterSection() {
                 <ul className="space-y-4">
                   {links.map((link) => (
                     <li key={link.name}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
-                      >
-                        {link.name}
-                      </a>
+                      {link.href ? (
+                        <a
+                          href={link.href}
+                          className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2"
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="text-sm text-muted-foreground/60 cursor-default inline-flex items-center gap-2"
+                        >
+                          {link.name}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>

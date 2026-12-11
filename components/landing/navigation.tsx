@@ -67,18 +67,32 @@ export function Navigation() {
                 onMouseEnter={() => setOpenGroup(group.title)}
                 onMouseLeave={() => setOpenGroup(null)}
               >
-                <a
-                  href={group.href}
-                  className="flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 relative group py-2"
-                >
-                  {group.title}
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                      openGroup === group.title ? "rotate-180" : ""
-                    }`}
-                  />
-                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
-                </a>
+                {group.href ? (
+                  <a
+                    href={group.href}
+                    className="flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 relative group py-2"
+                  >
+                    {group.title}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                        openGroup === group.title ? "rotate-180" : ""
+                      }`}
+                    />
+                    <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 relative group py-2 cursor-default"
+                  >
+                    {group.title}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                        openGroup === group.title ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                )}
 
                 <div
                   className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all duration-200 ${
@@ -88,15 +102,25 @@ export function Navigation() {
                   }`}
                 >
                   <div className="min-w-[200px] rounded-xl border border-foreground/10 bg-background/95 backdrop-blur-xl shadow-lg p-2">
-                    {group.links.map((link) => (
-                      <a
-                        key={link.name}
-                        href={link.href}
-                        className="block rounded-lg px-3 py-2 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors duration-200 whitespace-nowrap"
-                      >
-                        {link.name}
-                      </a>
-                    ))}
+                    {group.links.map((link) =>
+                      link.href ? (
+                        <a
+                          key={link.name}
+                          href={link.href}
+                          className="block rounded-lg px-3 py-2 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors duration-200 whitespace-nowrap"
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <span
+                          key={link.name}
+                          aria-disabled="true"
+                          className="block rounded-lg px-3 py-2 text-sm text-foreground/45 cursor-default whitespace-nowrap"
+                        >
+                          {link.name}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               </div>
@@ -186,16 +210,26 @@ export function Navigation() {
                   }`}
                 >
                   <div className="flex flex-col gap-3 pl-1">
-                    {group.links.map((link) => (
-                      <a
-                        key={link.name}
-                        href={link.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="text-lg text-foreground/70 hover:text-foreground transition-colors"
-                      >
-                        {link.name}
-                      </a>
-                    ))}
+                    {group.links.map((link) =>
+                      link.href ? (
+                        <a
+                          key={link.name}
+                          href={link.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="text-lg text-foreground/70 hover:text-foreground transition-colors"
+                        >
+                          {link.name}
+                        </a>
+                      ) : (
+                        <span
+                          key={link.name}
+                          aria-disabled="true"
+                          className="text-lg text-foreground/45 cursor-default"
+                        >
+                          {link.name}
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
               </div>

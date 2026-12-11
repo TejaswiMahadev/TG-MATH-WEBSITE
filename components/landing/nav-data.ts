@@ -1,4 +1,15 @@
-export const navGroups = [
+export type NavLinkItem = {
+  name: string;
+  href: string | null;
+};
+
+export type NavGroup = {
+  title: string;
+  href: string | null;
+  links: NavLinkItem[];
+};
+
+export const navGroups: NavGroup[] = [
   {
     title: "About",
     href: "/about",
@@ -21,12 +32,12 @@ export const navGroups = [
   },
   {
     title: "Platforms",
-    href: "/platforms",
+    href: null,
     links: [
-      { name: "AI Career Finder", href: "/platforms/ai-career-finder" },
+      { name: "AI Career Finder", href: null },
       { name: "Careers", href: "/careers" },
-      { name: "CaseLab (Beta)", href: "/platforms/caselab" },
-      { name: "Data Lake", href: "/platforms/data-lake" },
+      { name: "CaseLab (Beta)", href: null },
+      { name: "Data Lake", href: null },
     ],
   },
   {
