@@ -132,6 +132,77 @@ function buildEmailHtml(data: ApplicationPayload) {
   `;
 }
 
+const DEFAULT_SHEETS_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbyvHKhiitkQutwxxtC3zVBHI-hgCAfp4t_m-w9cQzXRzw1-k5p0Kpl-mrgzda1oYTsi/exec";
+
+function buildSheetPayload(data: ApplicationPayload) {
+  const fullName = `${data.founderFirstName} ${data.founderLastName}`.trim();
+  const tech = Array.isArray(data.technology) ? data.technology.join(", ") : "";
+  const bizModel = Array.isArray(data.businessModel) ? data.businessModel.join(", ") : "";
+
+  return {
+    ...data,
+    Timestamp: new Date().toISOString(),
+    Program: data.program || "co-working",
+    "Founder Name": fullName,
+    "First Name": data.founderFirstName,
+    "Last Name": data.founderLastName,
+    Email: data.founderEmail,
+    "Founder Email": data.founderEmail,
+    Phone: data.founderPhone,
+    "Founder Phone": data.founderPhone,
+    LinkedIn: data.founderLinkedIn,
+    "Founder LinkedIn": data.founderLinkedIn,
+    "Startup Name": data.startupName,
+    Website: data.startupWebsite,
+    "Startup Website": data.startupWebsite,
+    Description: data.startupDescription,
+    "Startup Description": data.startupDescription,
+    "HQ City": data.hqCity,
+    Incorporated: data.incorporated,
+    "Pitch Deck": data.pitchDeck,
+    "Product Name": data.productName,
+    "Product Description": data.productDescription,
+    "Core Technology": data.coreTechnology,
+    Technology: tech,
+    TRL: data.trl,
+    "Test Report": data.testReport,
+    "Has IP": data.hasIp,
+    "First-Time Founder": data.firstTimeFounder,
+    Accomplishments: data.accomplishments,
+    "Number of Founders": data.numFounders,
+    "Team Size": data.teamSize,
+    Sector: data.sector,
+    "Ideal Customer": data.idealCustomer,
+    "Use Cases": data.useCases,
+    "Business Model": bizModel,
+    "Number of Customers": data.numCustomers,
+    "Marquee Customers": data.marqueeCustomers,
+    MRR: data.mrr,
+    "Annual Revenue": data.annualRevenue,
+    "Raised Funding": data.raisedFunding,
+  };
+}
+
+async function sendToGoogleSheet(data: ApplicationPayload): Promise<boolean> {
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim() || DEFAULT_SHEETS_WEBHOOK_URL;
+  if (!webhookUrl) return false;
+
+  try {
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildSheetPayload(data)),
+      redirect: "follow",
+    });
+    if (!res.ok) return false;
+    const json = await res.json().catch(() => null);
+    return json ? json.ok !== false : true;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   let data: ApplicationPayload;
   try {
@@ -196,10 +267,13 @@ export async function POST(request: Request) {
     }
   }
 
+  // Persist application to Google Sheet webhook if configured
+  const savedToSheet = await sendToGoogleSheet(data);
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    if (savedToDb) {
-      return NextResponse.json({ ok: true, savedToDb: true });
+    if (savedToDb || savedToSheet) {
+      return NextResponse.json({ ok: true, savedToDb, savedToSheet });
     }
     return NextResponse.json(
       { error: "Email service and database are not configured." },
@@ -226,13 +300,16 @@ export async function POST(request: Request) {
     });
 
     if (error) {
+      if (savedToDb || savedToSheet) {
+        return NextResponse.json({ ok: true, savedToDb, savedToSheet, emailWarning: error.message });
+      }
       return NextResponse.json({ error: error.message }, { status: 502 });
     }
 
-    return NextResponse.json({ ok: true, savedToDb });
+    return NextResponse.json({ ok: true, savedToDb, savedToSheet });
   } catch {
-    if (savedToDb) {
-      return NextResponse.json({ ok: true, savedToDb: true, emailWarning: "Email delivery failed." });
+    if (savedToDb || savedToSheet) {
+      return NextResponse.json({ ok: true, savedToDb, savedToSheet, emailWarning: "Email delivery failed." });
     }
     return NextResponse.json(
       { error: "Failed to send application email." },
