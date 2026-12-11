@@ -17,7 +17,6 @@ export const navGroups: NavGroup[] = [
       { name: "About MATH", href: "/about" },
       { name: "Board of Directors", href: "/board-of-directors" },
       { name: "Events", href: "/events" },
-      { name: "FAQs", href: "/faqs" },
     ],
   },
   {
