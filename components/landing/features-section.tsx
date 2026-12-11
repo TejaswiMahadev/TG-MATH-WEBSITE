@@ -1,138 +1,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  AIVisual3D,
-  CollabVisual3D,
-  DeployVisual3D,
-  SecurityVisual3D,
-} from "./feature-visuals-3d";
 
 const features = [
   {
     number: "01",
+    tag: "AI Core",
     title: "Innovation Catalyst",
     description:
       "Help AI/ML teams explore real problems, test new ideas, and learn from research and technology expertise.",
-    visual: "ai",
   },
   {
     number: "02",
+    tag: "Enablement",
     title: "Startup Enablement",
     description:
       "Support founders as they refine products, strengthen execution, and prepare for their next stage of growth.",
-    visual: "collab",
   },
   {
     number: "03",
+    tag: "Infrastructure",
     title: "Technical Foundations",
     description:
       "Connect teams with technical guidance, GPU compute, and infrastructure options relevant to their product needs.",
-    visual: "deploy",
   },
   {
     number: "04",
+    tag: "Adoption",
     title: "Market Pathways",
     description:
       "Encourage validation, pilot conversations, and practical routes from product development to enterprise and public-sector adoption.",
-    visual: "security",
   },
   {
     number: "05",
+    tag: "Collaboration",
     title: "Ecosystem Connections",
     description:
       "Bring founders, industry, academia, public institutions, and investors into closer collaboration.",
-    visual: "collab",
   },
 ];
-
-function AnimatedVisual({ type }: { type: string }) {
-  switch (type) {
-    case "deploy":
-      return <DeployVisual3D />;
-    case "ai":
-      return <AIVisual3D />;
-    case "collab":
-      return <CollabVisual3D />;
-    case "security":
-      return <SecurityVisual3D />;
-    default:
-      return <DeployVisual3D />;
-  }
-}
-
-const visualLabels: Record<string, string> = {
-  deploy: "SCALING",
-  ai: "AI CORE",
-  collab: "COLLABORATION",
-  security: "SECURITY",
-};
-
-function FeatureCard({ feature, index }: { feature: typeof features[0]; index: number }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-
-    if (cardRef.current) observer.observe(cardRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`group relative transition-all duration-700 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-      }`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 py-12 lg:py-20 border-b border-foreground/10">
-        {/* Number */}
-        <div className="shrink-0">
-          <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
-        </div>
-        
-        {/* Content */}
-        <div className="flex-1 grid lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h3 className="text-3xl lg:text-4xl font-display mb-4 group-hover:translate-x-2 transition-transform duration-500">
-              {feature.title}
-            </h3>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {feature.description}
-            </p>
-          </div>
-          
-          {/* Visual */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-xs aspect-[5/4] rounded-2xl border border-foreground/10 bg-foreground/[0.02] overflow-hidden group-hover:border-foreground/20 transition-colors duration-500">
-              {/* Dot grid backdrop */}
-              <div
-                className="absolute inset-0 opacity-[0.15]"
-                style={{
-                  backgroundImage: "radial-gradient(currentColor 1px, transparent 1px)",
-                  backgroundSize: "16px 16px",
-                }}
-              />
-              <span className="absolute top-3 left-4 text-[10px] font-mono tracking-widest text-muted-foreground">
-                {visualLabels[feature.visual]}
-              </span>
-              <div className="absolute inset-0 flex items-center justify-center p-6 text-foreground">
-                <AnimatedVisual type={feature.visual} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function FeaturesSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -154,36 +60,63 @@ export function FeaturesSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 lg:py-32"
+      className="relative py-24 lg:py-32 border-t border-foreground/10"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div className="mb-16 lg:mb-24">
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
-            <span className="w-8 h-px bg-foreground/30" />
-            Who We Are · Why TG MATH
-          </span>
-          <h2
-            className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            The Cradle of AI/ML Brilliance.
-            <br />
-            <span className="text-muted-foreground">A connected path from idea to impact.</span>
-          </h2>
-          <p className="mt-6 text-lg text-muted-foreground max-w-3xl leading-relaxed">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-16 lg:mb-20">
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
+              <span className="w-8 h-px bg-foreground/30" />
+              Who We Are · Why TG MATH
+            </span>
+            <h2
+              className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              }`}
+            >
+              The Cradle of AI/ML Brilliance.
+              <br />
+              <span className="text-muted-foreground">
+                A connected path from idea to impact.
+              </span>
+            </h2>
+          </div>
+          <p className="lg:col-span-5 text-lg text-muted-foreground leading-relaxed">
             Building the next generation of AI innovation from Telangana to the world.
             TG MATH is dedicated to nurturing AI-first startups and accelerating the adoption
             of Artificial Intelligence across sectors through innovation, research, collaboration,
-            and the development of impactful AI-driven solutions.
+            and impactful AI-driven solutions.
           </p>
         </div>
 
-        {/* Features List */}
-        <div>
+        {/* Clean Editorial Grid */}
+        <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-3 border border-foreground/10">
           {features.map((feature, index) => (
-            <FeatureCard key={feature.number} feature={feature} index={index} />
+            <div
+              key={feature.number}
+              className={`bg-background p-8 lg:p-10 group hover:bg-foreground/[0.02] transition-all duration-700 flex flex-col justify-between ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              } ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}
+              style={{ transitionDelay: `${index * 80}ms` }}
+            >
+              <div className="flex items-center justify-between mb-8">
+                <span className="font-mono text-xs text-muted-foreground">
+                  {feature.number}
+                </span>
+                <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground border border-foreground/15 px-2.5 py-1">
+                  {feature.tag}
+                </span>
+              </div>
+              <div>
+                <h3 className="text-2xl lg:text-3xl font-display mb-3 group-hover:translate-x-1 transition-transform duration-300">
+                  {feature.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            </div>
           ))}
         </div>
       </div>
