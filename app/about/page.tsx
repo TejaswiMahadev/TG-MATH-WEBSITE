@@ -32,31 +32,26 @@ export const metadata: Metadata = {
   },
 };
 
-const whyMath = [
+const focusAreas = [
   {
-    title: "Innovation Catalyst",
+    title: "Applied AI Venture Building",
     description:
-      "Help AI/ML startups explore real-world problem statements, research support, and advanced technology environments.",
+      "Supporting AI-first founders from early prototype to enterprise-ready product through structured cohort programs like MATH Nuage.",
   },
   {
-    title: "Empowering Startups",
+    title: "Public-Sector & Enterprise Adoption",
     description:
-      "Support product development through mentorship, technical guidance, and access to infrastructure.",
+      "Working alongside Telangana government departments and industry leaders to identify high-impact problem statements and pilot responsible AI.",
   },
   {
-    title: "Scaling Excellence",
+    title: "Compute, Data & Research Access",
     description:
-      "Enable startups to scale with computing resources, optimized workflows, and support for production-ready AI systems.",
+      "Lowering the capital barrier for deep-tech teams with partner cloud credits, GPU compute access, curated Data Lake datasets, and academic guidance.",
   },
   {
-    title: "Rapid Commercialization",
+    title: "Talent & Community Development",
     description:
-      "Help move innovation toward the market through validation, pilot opportunities, and enterprise connections.",
-  },
-  {
-    title: "Ecosystem Synergy",
-    description:
-      "Bring startups, corporates, cloud partners, and investors together to foster collaboration and sustainable growth.",
+      "Hosting hands-on AI Masterclasses, hackathons, and ecosystem convenings that connect engineers, researchers, mentors, and hiring startups.",
   },
 ];
 
@@ -64,23 +59,23 @@ export default function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="About TGMath"
+        eyebrow="About TG MATH"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "About", href: "/about" },
         ]}
         title={
           <>
-            The cradle of
+            Telangana&apos;s dedicated
             <br />
-            AI/ML brilliance.
+            AI Centre of Excellence.
           </>
         }
-        lead="TG MATH AI Centre of Excellence is a not-for-profit company incorporated under Section 8 of the Companies Act, 2013, established by the Government of Telangana under the Planning Department, supported by DST, GoI (NIDHI initiative). We empower AI-first startups, enable collaboration, and accelerate AI adoption across industries (both public & private enterprises)."
+        lead="Incorporated under Section 8 of the Companies Act, 2013, TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) is established by the Government of Telangana under the Planning Department and supported by DST, GoI (NIDHI initiative) to build a self-sustaining AI ecosystem from Hyderabad."
         actions={
           <>
-            <PrimaryLink href="/#contact">Connect with MATH</PrimaryLink>
-            <OutlineLink href="/programs">Explore programs</OutlineLink>
+            <PrimaryLink href="/board-of-directors">Board of Directors</PrimaryLink>
+            <OutlineLink href="/programs">Explore Programs</OutlineLink>
           </>
         }
       />
@@ -88,25 +83,28 @@ export default function AboutPage() {
       <PageSection>
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           <div>
-            <SectionLabel>Mission</SectionLabel>
+            <SectionLabel>Institutional Mandate</SectionLabel>
             <p className="text-2xl lg:text-3xl font-display leading-snug">
-              To foster cutting-edge AI innovation and empower startups to build impactful
-              solutions across sectors.
+              Public-purpose AI infrastructure built for real-world deployment.
             </p>
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              MATH supports AI-focused ventures, nurtures talent, and contributes to job
-              creation—helping strengthen India&apos;s position in AI-driven entrepreneurship.
+              Operating from T-Hub in Hyderabad, TG MATH bridges public policy, academic
+              research, and venture building. Rather than functioning as a traditional
+              incubator alone, the Centre convenes government departments, global cloud
+              providers, industry leaders, and early-stage founders around practical AI
+              challenges.
             </p>
           </div>
           <div>
-            <SectionLabel>Vision</SectionLabel>
+            <SectionLabel>Governance &amp; Transparency</SectionLabel>
             <p className="text-2xl lg:text-3xl font-display leading-snug">
-              Our vision is <span className="text-stroke">&ldquo;AI Everywhere.&rdquo;</span>
+              Constituted under G.O.Rt.No.275.
             </p>
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              We aim to strengthen India&apos;s position in the global AI landscape by building an
-              ecosystem rooted in research, innovation, collaboration, and world-class
-              infrastructure.
+              Guided by leadership from the Government of Telangana&apos;s Planning
+              Department, DST (GoI), T-Hub, and technology pioneers, TG MATH upholds open
+              public-sector governance—publishing board oversight, open tenders, and
+              career opportunities transparently.
             </p>
           </div>
         </div>
@@ -114,33 +112,65 @@ export default function AboutPage() {
 
       <PageSection>
         <div className="max-w-2xl mb-16">
-          <SectionLabel>Why MATH</SectionLabel>
+          <SectionLabel>What We Focus On</SectionLabel>
           <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
-            The architects of tomorrow&apos;s intelligence.
+            Four pillars of ecosystem execution.
           </h2>
           <p className="mt-6 text-muted-foreground leading-relaxed">
-            MATH works at the intersection of innovation and possibility—connecting startups,
-            academia, government, and industry to help shape the next generation of AI-driven
-            solutions.
+            How TG MATH turns regional AI ambition into measurable startups, pilots,
+            and technical capability.
           </p>
         </div>
-        <FeatureGrid items={whyMath} columns={3} />
+        <FeatureGrid items={focusAreas} columns={2} />
+      </PageSection>
+
+      <PageSection>
+        <SectionLabel>At a Glance</SectionLabel>
+        <div className="grid md:grid-cols-3 gap-8 pt-2">
+          <div className="border-t border-foreground/15 pt-6">
+            <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
+              Headquarters
+            </div>
+            <p className="font-display text-xl">T-Hub, 7th Floor</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Knowledge City, Raidurgam, Hyderabad 500081
+            </p>
+          </div>
+          <div className="border-t border-foreground/15 pt-6">
+            <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
+              Legal Structure
+            </div>
+            <p className="font-display text-xl">Section 8 Company</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Not-for-profit under the Companies Act, 2013
+            </p>
+          </div>
+          <div className="border-t border-foreground/15 pt-6">
+            <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">
+              Institutional Backing
+            </div>
+            <p className="font-display text-xl">Govt. of Telangana &amp; DST</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              Planning Department &amp; DST, GoI (NIDHI initiative)
+            </p>
+          </div>
+        </div>
       </PageSection>
 
       <PageSection className="border-b-0">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
             <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
-              An ecosystem of startups and entrepreneurs.
+              Partner with TG MATH.
             </h2>
             <p className="mt-4 text-muted-foreground max-w-xl">
-              We foster and support world-class innovation and ambitious entrepreneurs building
-              scalable, sustainable enterprises.
+              Whether you are building an AI startup, mentoring founders, or exploring
+              enterprise and public-sector pilots, connect with our team.
             </p>
           </div>
           <div className="flex gap-4">
             <PrimaryLink href="/#contact">Contact us</PrimaryLink>
-            <OutlineLink href="/board-of-directors">Board of Directors</OutlineLink>
+            <OutlineLink href="/mentors">Meet our mentors</OutlineLink>
           </div>
         </div>
       </PageSection>
