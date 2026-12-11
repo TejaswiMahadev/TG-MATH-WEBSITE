@@ -53,13 +53,32 @@ type ApplicationRow = {
   founder_last_name: string;
   founder_email: string;
   founder_phone?: string;
+  founder_linkedin?: string;
   startup_name: string;
   startup_website?: string;
   startup_description?: string;
   hq_city?: string;
+  incorporated?: string;
+  pitch_deck?: string;
   product_name?: string;
+  product_description?: string;
+  core_technology?: string;
+  technology?: string[];
   trl?: number;
+  test_report?: string;
+  has_ip?: string;
+  first_time_founder?: string;
+  accomplishments?: string;
+  num_founders?: string;
+  team_size?: string;
   sector: string;
+  ideal_customer?: string;
+  use_cases?: string;
+  business_model?: string[];
+  num_customers?: string;
+  marquee_customers?: string;
+  mrr?: string;
+  annual_revenue?: string;
   raised_funding?: string;
   status: string;
   created_at: string;
@@ -1700,42 +1719,238 @@ export function AdminPortal() {
           </div>
 
           <div>
-            <h2 className="font-display text-2xl mb-4">
-              Program &amp; Co-Working Applications ({applications.length})
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <h2 className="font-display text-2xl">
+                Program &amp; Co-Working Applications ({applications.length})
+              </h2>
+              {applications.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const headers = [
+                      "Submitted",
+                      "Program",
+                      "Startup Name",
+                      "Founder Name",
+                      "Email",
+                      "Phone",
+                      "LinkedIn",
+                      "Website",
+                      "HQ City",
+                      "Incorporated",
+                      "Pitch Deck",
+                      "Startup Description",
+                      "Product Name",
+                      "Product Description",
+                      "Core Technology",
+                      "Technology",
+                      "TRL",
+                      "Test Report",
+                      "Has IP",
+                      "First-Time Founder",
+                      "Accomplishments",
+                      "Founders",
+                      "Team Size",
+                      "Sector",
+                      "Ideal Customer",
+                      "Use Cases",
+                      "Business Model",
+                      "Customers",
+                      "Marquee Customers",
+                      "MRR",
+                      "Annual Revenue",
+                      "Raised Funding",
+                    ];
+                    const esc = (v: unknown) => {
+                      const s = Array.isArray(v) ? v.join(", ") : String(v ?? "");
+                      return `"${s.replace(/"/g, '""')}"`;
+                    };
+                    const rows = applications.map((a) =>
+                      [
+                        new Date(a.created_at).toISOString(),
+                        a.program,
+                        a.startup_name,
+                        `${a.founder_first_name} ${a.founder_last_name || ""}`.trim(),
+                        a.founder_email,
+                        a.founder_phone,
+                        a.founder_linkedin,
+                        a.startup_website,
+                        a.hq_city,
+                        a.incorporated,
+                        a.pitch_deck,
+                        a.startup_description,
+                        a.product_name,
+                        a.product_description,
+                        a.core_technology,
+                        a.technology,
+                        a.trl,
+                        a.test_report,
+                        a.has_ip,
+                        a.first_time_founder,
+                        a.accomplishments,
+                        a.num_founders,
+                        a.team_size,
+                        a.sector,
+                        a.ideal_customer,
+                        a.use_cases,
+                        a.business_model,
+                        a.num_customers,
+                        a.marquee_customers,
+                        a.mrr,
+                        a.annual_revenue,
+                        a.raised_funding,
+                      ]
+                        .map(esc)
+                        .join(",")
+                    );
+                    const csv = [headers.map(esc).join(","), ...rows].join("\n");
+                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = `tg-math-applications-${new Date().toISOString().slice(0, 10)}.csv`;
+                    link.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                  className="px-4 py-2 rounded-full border border-foreground/20 text-xs font-mono uppercase tracking-wider hover:bg-foreground/5 transition-colors"
+                >
+                  Export CSV
+                </button>
+              )}
+            </div>
             {applications.length === 0 ? (
               <p className="text-sm text-muted-foreground border border-foreground/10 p-6">
                 No applications recorded yet.
               </p>
             ) : (
-              <div className="grid gap-px bg-foreground/10">
-                {applications.map((app) => (
-                  <div key={app.id} className="bg-background p-5 space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      <div>
-                        <h3 className="font-display text-xl">{app.startup_name}</h3>
-                        <p className="text-xs text-muted-foreground">
-                          {app.founder_first_name} {app.founder_last_name} · {app.founder_email}
-                          {app.founder_phone ? ` · ${app.founder_phone}` : ""}
-                        </p>
-                      </div>
-                      <div className="font-mono text-xs text-muted-foreground">
-                        {app.program} · {app.sector || "AI/ML"}
-                        {app.trl ? ` · TRL ${app.trl}` : ""} ·{" "}
-                        {new Date(app.created_at).toLocaleDateString()}
-                      </div>
-                    </div>
-                    {app.startup_description && (
-                      <p className="text-sm text-foreground/85">{app.startup_description}</p>
-                    )}
-                    <div className="flex flex-wrap gap-4 text-xs text-muted-foreground font-mono">
-                      {app.hq_city && <span>City: {app.hq_city}</span>}
-                      {app.startup_website && <span>Web: {app.startup_website}</span>}
-                      {app.product_name && <span>Product: {app.product_name}</span>}
-                      {app.raised_funding && <span>Funding: {app.raised_funding}</span>}
-                    </div>
-                  </div>
-                ))}
+              <div className="border border-foreground/10 overflow-x-auto bg-background">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-foreground/10 bg-foreground/[0.03] font-mono uppercase tracking-wider text-muted-foreground whitespace-nowrap">
+                      <th className="p-3">Date</th>
+                      <th className="p-3">Program</th>
+                      <th className="p-3">Startup</th>
+                      <th className="p-3">Founder</th>
+                      <th className="p-3">Email</th>
+                      <th className="p-3">Phone</th>
+                      <th className="p-3">LinkedIn</th>
+                      <th className="p-3">Website</th>
+                      <th className="p-3">City</th>
+                      <th className="p-3">Incorporated</th>
+                      <th className="p-3">Pitch Deck</th>
+                      <th className="p-3 min-w-[220px]">Startup Description</th>
+                      <th className="p-3">Product</th>
+                      <th className="p-3 min-w-[220px]">Product Description</th>
+                      <th className="p-3">Core Tech</th>
+                      <th className="p-3">Technology</th>
+                      <th className="p-3">TRL</th>
+                      <th className="p-3">Test Report</th>
+                      <th className="p-3">Has IP</th>
+                      <th className="p-3">1st Time Founder</th>
+                      <th className="p-3 min-w-[180px]">Accomplishments</th>
+                      <th className="p-3">Founders</th>
+                      <th className="p-3">Team Size</th>
+                      <th className="p-3">Sector</th>
+                      <th className="p-3">Ideal Customer</th>
+                      <th className="p-3 min-w-[180px]">Use Cases</th>
+                      <th className="p-3">Business Model</th>
+                      <th className="p-3">Customers</th>
+                      <th className="p-3">Marquee</th>
+                      <th className="p-3">MRR</th>
+                      <th className="p-3">Annual Rev</th>
+                      <th className="p-3">Funding</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-foreground/10">
+                    {applications.map((app) => (
+                      <tr key={app.id} className="hover:bg-foreground/[0.02] align-top">
+                        <td className="p-3 whitespace-nowrap font-mono text-muted-foreground">
+                          {new Date(app.created_at).toLocaleDateString()}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">{app.program}</td>
+                        <td className="p-3 font-medium whitespace-nowrap">{app.startup_name}</td>
+                        <td className="p-3 whitespace-nowrap">
+                          {app.founder_first_name} {app.founder_last_name}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">{app.founder_email}</td>
+                        <td className="p-3 whitespace-nowrap">{app.founder_phone || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">
+                          {app.founder_linkedin ? (
+                            <a
+                              href={app.founder_linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:opacity-70"
+                            >
+                              Link
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">
+                          {app.startup_website ? (
+                            <a
+                              href={app.startup_website}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:opacity-70"
+                            >
+                              {app.startup_website}
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">{app.hq_city || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.incorporated || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">
+                          {app.pitch_deck ? (
+                            <a
+                              href={app.pitch_deck}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:opacity-70"
+                            >
+                              Deck
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                        <td className="p-3">{app.startup_description || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.product_name || "—"}</td>
+                        <td className="p-3">{app.product_description || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.core_technology || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">
+                          {Array.isArray(app.technology) && app.technology.length > 0
+                            ? app.technology.join(", ")
+                            : "—"}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">{app.trl ?? "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.test_report || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.has_ip || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.first_time_founder || "—"}</td>
+                        <td className="p-3">{app.accomplishments || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.num_founders || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.team_size || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.sector || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.ideal_customer || "—"}</td>
+                        <td className="p-3">{app.use_cases || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">
+                          {Array.isArray(app.business_model) && app.business_model.length > 0
+                            ? app.business_model.join(", ")
+                            : "—"}
+                        </td>
+                        <td className="p-3 whitespace-nowrap">{app.num_customers || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.marquee_customers || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.mrr || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.annual_revenue || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.raised_funding || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>
