@@ -23,8 +23,13 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center overflow-hidden pb-32 lg:pb-16">
-      {/* Animated sphere background */}
+    <section className="relative min-h-[85vh] flex flex-col justify-center overflow-hidden pb-12 lg:pb-12">
+      {/* Animated octahedron background (left) */}
+      <div className="hidden md:block absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-[300px] h-[300px] lg:w-[460px] lg:h-[460px] opacity-40 pointer-events-none">
+        <AnimatedSphere variant="octahedron" />
+      </div>
+
+      {/* Animated sphere background (right) */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[800px] lg:h-[800px] opacity-40 pointer-events-none">
         <AnimatedSphere />
       </div>
@@ -55,21 +60,9 @@ export function HeroSection() {
         ))}
       </div>
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-32 lg:pt-40 pb-12">
-        {/* Eyebrow */}
-        <div
-          className={`mb-8 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono tracking-widest uppercase text-muted-foreground">
-            <span className="w-8 h-px bg-foreground/30" />
-            Telangana&apos;s AI Innovation Ecosystem
-          </span>
-        </div>
-
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-8 text-center">
         {/* Main headline */}
-        <div className="mb-10">
+        <div className="mb-6">
           <h1
             className={`text-[clamp(2.25rem,6.5vw,5.5rem)] font-display leading-[0.95] tracking-tight transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -98,55 +91,60 @@ export function HeroSection() {
           </h1>
         </div>
 
-        {/* Description + CTAs */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
-          <div
-            className={`lg:col-span-7 space-y-4 transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
-          >
-            <p className="text-lg lg:text-xl text-foreground/90 font-medium leading-relaxed">
-              TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) AI Centre of Excellence
-            </p>
-            <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              A not-for-profit company incorporated under Section 8 of the Companies Act,
-              2013, established by the Government of Telangana under the Planning Department,
-              supported by DST, GoI (NIDHI initiative). Empowering startups, researchers,
-              industry, and public-sector partners to transform innovative AI and machine
-              learning ideas into impactful, real-world solutions.
-            </p>
-          </div>
+        {/* Subheader */}
+        <p
+          className={`text-base lg:text-lg xl:text-xl text-foreground/90 font-medium leading-relaxed mb-5 lg:whitespace-nowrap mx-auto transition-all duration-700 delay-150 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) AI Centre of Excellence
+        </p>
 
-          <div
-            className={`lg:col-span-5 flex flex-col sm:flex-row lg:justify-end items-start gap-4 transition-all duration-700 delay-300 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+        {/* Description */}
+        <div
+          className={`transition-all duration-700 delay-200 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto text-justify">
+            A not-for-profit company incorporated under Section 8 of the Companies Act,
+            2013, established by the Government of Telangana under the Planning Department,
+            supported by DST, GoI (NIDHI initiative). Empowering startups, researchers,
+            industry, and public-sector partners to transform innovative AI and machine
+            learning ideas into impactful, real-world solutions.
+          </p>
+        </div>
+
+        {/* CTAs */}
+        <div
+          className={`mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 delay-300 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <Button
+            asChild
+            size="lg"
+            className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
           >
-            <Button
-              asChild
-              size="lg"
-              className="bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base rounded-full group"
-            >
-              <a href="#about">
-                Know More
-                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
-            >
-              <a href="/#contact">Contact Us</a>
-            </Button>
-          </div>
+            <a href="#about">
+              Know More
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
+          >
+            <a href="/#contact">Contact Us</a>
+          </Button>
         </div>
       </div>
 
       {/* Stats marquee - full width outside container */}
       <div
-        className={`relative z-10 mt-16 lg:mt-24 transition-all duration-700 delay-500 ${
+        className={`relative z-10 mt-10 lg:mt-14 transition-all duration-700 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >

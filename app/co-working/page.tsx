@@ -107,10 +107,6 @@ export default function CoWorkingPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 max-w-[1400px] mx-auto px-6 lg:px-12 pb-8 lg:pb-12">
-          <span className="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase mb-3">
-            <span className="w-8 h-px bg-foreground/30" />
-            T-Hub, Hyderabad
-          </span>
           <h2 className="font-display text-3xl lg:text-5xl tracking-tight">
             India&apos;s largest innovation campus.
           </h2>

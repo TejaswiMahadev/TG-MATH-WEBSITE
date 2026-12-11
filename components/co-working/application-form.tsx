@@ -408,7 +408,7 @@ export function ApplicationForm({
   ) : (
     <div>
       {/* Stepper */}
-      <div className="flex items-center overflow-x-auto px-6 lg:px-10 py-8 border-b border-foreground/10 gap-2">
+      <div className="flex items-center overflow-x-auto px-6 lg:px-10 py-6 border-b border-foreground/10 gap-2">
         {steps.map((label, idx) => (
           <div key={label} className="flex items-center shrink-0">
             <button
@@ -444,9 +444,6 @@ export function ApplicationForm({
       <div className="p-6 lg:p-10">
         {step === 0 && (
           <>
-            <Field label="Program" required>
-              <Select value={data.program} onChange={(v) => set("program", v)} options={programOptions} />
-            </Field>
             <Field label="Founder Name" required>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -665,14 +662,19 @@ export function ApplicationForm({
           aria-label="Startup Application Form"
         >
           <div className="bg-background border border-foreground/15 max-w-4xl w-full shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 z-10 p-2 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Close application form"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="sticky top-0 z-10 bg-background border-b border-foreground/10 px-6 lg:px-10 py-4 flex items-center justify-between">
+              <span className="font-mono text-xs tracking-widest uppercase text-muted-foreground">
+                Startup Application · {defaultProgram}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+                aria-label="Close application form"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
             {formContent}
           </div>
         </div>

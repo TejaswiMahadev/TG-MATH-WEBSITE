@@ -29,7 +29,7 @@ export function SecuritySection() {
   }, []);
 
   return (
-    <section id="purpose" ref={sectionRef} className="relative py-24 lg:py-32 bg-foreground/[0.02] overflow-hidden">
+    <section id="purpose" ref={sectionRef} className="relative py-14 lg:py-20 bg-foreground/[0.02] overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left: Mission & Vision */}
@@ -38,10 +38,6 @@ export function SecuritySection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
-              <span className="w-8 h-px bg-foreground/30" />
-              Our Purpose · Mission &amp; Vision
-            </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-10">
               Intelligence. Innovation.
               <br />

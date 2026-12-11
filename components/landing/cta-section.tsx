@@ -31,7 +31,7 @@ export function CtaSection() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-24 lg:py-32 overflow-hidden">
+    <section id="contact" ref={sectionRef} className="relative py-14 lg:py-20 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div
           className={`relative border border-foreground transition-all duration-1000 ${
@@ -51,10 +51,6 @@ export function CtaSection() {
             <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
               {/* Left content */}
               <div className="flex-1">
-                <span className="inline-flex items-center gap-3 text-xs sm:text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
-                  <span className="w-8 h-px bg-foreground/30" />
-                  Join the AI Innovation Ecosystem
-                </span>
                 <h2 className="text-4xl lg:text-7xl font-display tracking-tight mb-8 leading-[0.95]">
                   Build what
                   <br />

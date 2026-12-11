@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 import { Navigation } from "@/components/landing/navigation";
 import { FooterSection } from "@/components/landing/footer-section";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Cpu,
+  GraduationCap,
+  Handshake,
+  Lightbulb,
+  Rocket,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
@@ -16,26 +26,21 @@ export function PageShell({ children }: { children: ReactNode }) {
 type Crumb = { name: string; href: string };
 
 export function PageHero({
-  eyebrow,
+  eyebrow: _eyebrow,
   title,
   lead,
   breadcrumbs,
   actions,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   breadcrumbs?: Crumb[];
   actions?: ReactNode;
 }) {
   return (
-    <section className="relative pt-36 lg:pt-48 pb-16 lg:pb-24 border-b border-foreground/10">
+    <section className="relative pt-36 lg:pt-44 pb-12 lg:pb-16 border-b border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <span className="inline-flex items-center gap-3 font-mono text-xs tracking-widest text-muted-foreground uppercase mb-6">
-          <span className="w-8 h-px bg-foreground/30" />
-          {eyebrow}
-        </span>
-
         <h1 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] max-w-4xl">
           {title}
         </h1>
@@ -62,7 +67,7 @@ export function PageSection({
   id?: string;
 }) {
   return (
-    <section id={id} className={`relative py-20 lg:py-28 border-b border-foreground/10 ${className}`}>
+    <section id={id} className={`relative py-12 lg:py-16 border-b border-foreground/10 ${className}`}>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">{children}</div>
     </section>
   );
@@ -111,11 +116,22 @@ export function OutlineLink({
   );
 }
 
+const defaultGridIcons = [
+  Rocket,
+  Building2,
+  Cpu,
+  GraduationCap,
+  Handshake,
+  TrendingUp,
+  Lightbulb,
+  Sparkles,
+];
+
 export function FeatureGrid({
   items,
   columns = 2,
 }: {
-  items: { title: string; description: string }[];
+  items: { title: string; description: string; icon?: ReactNode }[];
   columns?: 2 | 3 | 4;
 }) {
   const cols =
@@ -125,16 +141,22 @@ export function FeatureGrid({
         ? "md:grid-cols-3"
         : "md:grid-cols-2";
   return (
-    <div className={`grid gap-px bg-foreground/10 ${cols}`}>
-      {items.map((item, idx) => (
-        <div key={item.title} className="bg-background p-8 lg:p-10 group hover:bg-foreground/[0.02] transition-colors">
-          <span className="font-mono text-xs text-muted-foreground">
-            {String(idx + 1).padStart(2, "0")}
-          </span>
-          <h3 className="font-display text-2xl mt-3 mb-3">{item.title}</h3>
-          <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-        </div>
-      ))}
+    <div className={`grid gap-6 ${cols}`}>
+      {items.map((item, idx) => {
+        const FallbackIcon = defaultGridIcons[idx % defaultGridIcons.length];
+        return (
+          <div
+            key={item.title}
+            className="bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 group hover:bg-foreground/[0.02] hover:border-foreground/20 transition-colors flex flex-col items-center text-center"
+          >
+            <div className="w-12 h-12 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center mb-5 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
+              {item.icon ?? <FallbackIcon className="w-6 h-6" />}
+            </div>
+            <h3 className="font-display text-2xl mb-3">{item.title}</h3>
+            <p className="text-muted-foreground leading-relaxed">{item.description}</p>
+          </div>
+        );
+      })}
     </div>
   );
 }

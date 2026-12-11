@@ -1,12 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  Cpu,
+  GraduationCap,
+  Handshake,
+  Lightbulb,
+  Rocket,
+  TrendingUp,
+} from "lucide-react";
 
 const features = [
   {
     number: "01",
     tag: "AI Core",
     title: "Innovation Catalyst",
+    icon: Lightbulb,
     description:
       "Help AI/ML teams explore real problems, test new ideas, and learn from research and technology expertise.",
   },
@@ -14,6 +23,7 @@ const features = [
     number: "02",
     tag: "Enablement",
     title: "Startup Enablement",
+    icon: Rocket,
     description:
       "Support founders as they refine products, strengthen execution, and prepare for their next stage of growth.",
   },
@@ -21,6 +31,7 @@ const features = [
     number: "03",
     tag: "Infrastructure",
     title: "Technical Foundations",
+    icon: Cpu,
     description:
       "Connect teams with technical guidance, GPU compute, and infrastructure options relevant to their product needs.",
   },
@@ -28,6 +39,7 @@ const features = [
     number: "04",
     tag: "Adoption",
     title: "Market Pathways",
+    icon: TrendingUp,
     description:
       "Encourage validation, pilot conversations, and practical routes from product development to enterprise and public-sector adoption.",
   },
@@ -35,8 +47,17 @@ const features = [
     number: "05",
     tag: "Collaboration",
     title: "Ecosystem Connections",
+    icon: Handshake,
     description:
       "Bring founders, industry, academia, public institutions, and investors into closer collaboration.",
+  },
+  {
+    number: "06",
+    tag: "Talent",
+    title: "Talent & Learning",
+    icon: GraduationCap,
+    description:
+      "Cultivate AI/ML practitioners through masterclasses, hackathons, and hands-on engineering workshops.",
   },
 ];
 
@@ -60,16 +81,12 @@ export function FeaturesSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 lg:py-32 border-t border-foreground/10"
+      className="relative py-14 lg:py-20 border-t border-foreground/10"
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-16 lg:mb-20">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-10 lg:mb-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
-              <span className="w-8 h-px bg-foreground/30" />
-              Who We Are · Why TG MATH
-            </span>
             <h2
               className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -91,33 +108,29 @@ export function FeaturesSection() {
         </div>
 
         {/* Clean Editorial Grid */}
-        <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-3 border border-foreground/10">
-          {features.map((feature, index) => (
-            <div
-              key={feature.number}
-              className={`bg-background p-8 lg:p-10 group hover:bg-foreground/[0.02] transition-all duration-700 flex flex-col justify-between ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              } ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}
-              style={{ transitionDelay: `${index * 80}ms` }}
-            >
-              <div className="flex items-center justify-between mb-8">
-                <span className="font-mono text-xs text-muted-foreground">
-                  {feature.number}
-                </span>
-                <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground border border-foreground/15 px-2.5 py-1">
-                  {feature.tag}
-                </span>
-              </div>
-              <div>
-                <h3 className="text-2xl lg:text-3xl font-display mb-3 group-hover:translate-x-1 transition-transform duration-300">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={feature.number}
+                className={`bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 group hover:bg-foreground/[0.02] hover:border-foreground/20 transition-all duration-700 flex flex-col items-center text-center ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                }`}
+                style={{ transitionDelay: `${index * 80}ms` }}
+              >
+                <div className="w-12 h-12 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center mb-5 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl lg:text-3xl font-display mb-3">
                   {feature.title}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
                   {feature.description}
                 </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -108,16 +108,6 @@ const process = [
   "Selected applicants receive an acceptance notification.",
 ];
 
-const faqs = [
-  "Is there a fee to join the Nuage flagship program?",
-  "Can startups participate if they are not headquartered in Hyderabad?",
-  "What startup stages are considered?",
-  "Can unregistered startups apply?",
-  "What is included in the program?",
-  "What technical support is available after joining?",
-  "Who can I contact for additional information?",
-];
-
 export default function NuagePage() {
   return (
     <PageShell>
@@ -202,20 +192,6 @@ export default function NuagePage() {
             </ol>
           </div>
         </div>
-      </PageSection>
-
-      <PageSection>
-        <SectionLabel>Nuage FAQ</SectionLabel>
-        <div className="grid gap-px bg-foreground/10 sm:grid-cols-2">
-          {faqs.map((q) => (
-            <div key={q} className="bg-background p-6 lg:p-8">
-              <p className="font-display text-xl leading-snug">{q}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Answers are confirmed at application. Contact the MATH team for additional detail.
-        </p>
       </PageSection>
 
       <PageSection id="apply" className="border-b-0">

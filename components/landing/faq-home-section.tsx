@@ -25,10 +25,6 @@ const commonQuestions = [
     a: "Use the Programs menu to visit the MATH Nuage page, or contact TG MATH to ask about current opportunities and eligibility. Email reachus@tgmath.org.",
   },
   {
-    q: "What is MATH Nuage?",
-    a: "MATH Nuage is TG MATH's flagship 12-month virtual acceleration and incubation programme designed to support AI/ML startups with mentorship, technical infrastructure, and funding readiness.",
-  },
-  {
     q: "Does joining guarantee funding?",
     a: "Joining TG MATH does not guarantee direct funding, but startups gain structured investor readiness support, demo days, and direct introductions to our investor network.",
   },
@@ -42,14 +38,10 @@ export function FaqHomeSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faqs" className="relative py-24 lg:py-32 border-t border-foreground/10">
+    <section id="faqs" className="relative py-14 lg:py-20 border-t border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 uppercase tracking-widest">
-              <span className="w-8 h-px bg-foreground/30" />
-              Common Questions
-            </span>
             <h2 className="text-4xl lg:text-5xl font-display tracking-tight mb-6">
               What would you
               <br />
