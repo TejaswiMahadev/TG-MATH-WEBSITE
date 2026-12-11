@@ -157,7 +157,7 @@ export default function AboutPage() {
         </div>
       </PageSection>
 
-      <PageSection className="border-b-0">
+            <PageSection className="border-b-0">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div>
             <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
@@ -170,7 +170,6 @@ export default function AboutPage() {
           </div>
           <div className="flex gap-4">
             <PrimaryLink href="/#contact">Contact us</PrimaryLink>
-            <OutlineLink href="/mentors">Meet our mentors</OutlineLink>
           </div>
         </div>
       </PageSection>
