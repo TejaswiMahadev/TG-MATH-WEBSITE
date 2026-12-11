@@ -60,7 +60,7 @@ export function HeroSection() {
         ))}
       </div>
 
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-28 lg:pt-32 pb-8 text-center">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 pt-40 lg:pt-48 pb-8 text-center">
         {/* Main headline */}
         <div className="mb-6">
           <h1

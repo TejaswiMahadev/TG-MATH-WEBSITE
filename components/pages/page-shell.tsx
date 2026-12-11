@@ -39,7 +39,7 @@ export function PageHero({
   actions?: ReactNode;
 }) {
   return (
-    <section className="relative pt-36 lg:pt-44 pb-12 lg:pb-16 border-b border-foreground/10">
+    <section className="relative pt-40 lg:pt-48 pb-12 lg:pb-16 border-b border-foreground/10">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <h1 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] max-w-4xl">
           {title}
