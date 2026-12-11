@@ -134,20 +134,20 @@ export function FeatureGrid({
   items: { title: string; description: string; icon?: ReactNode }[];
   columns?: 2 | 3 | 4;
 }) {
-  const cols =
+  const cardWidth =
     columns === 4
-      ? "md:grid-cols-2 lg:grid-cols-4"
+      ? "w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
       : columns === 3
-        ? "md:grid-cols-3"
-        : "md:grid-cols-2";
+        ? "w-full md:w-[calc(33.333%-1rem)]"
+        : "w-full md:w-[calc(50%-0.75rem)]";
   return (
-    <div className={`grid gap-6 ${cols}`}>
+    <div className="flex flex-wrap justify-center gap-6">
       {items.map((item, idx) => {
         const FallbackIcon = defaultGridIcons[idx % defaultGridIcons.length];
         return (
           <div
             key={item.title}
-            className="bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 group hover:bg-foreground/[0.02] hover:border-foreground/20 transition-colors flex flex-col items-center text-center"
+            className={`${cardWidth} bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 group hover:bg-foreground/[0.02] hover:border-foreground/20 transition-colors flex flex-col items-center text-center`}
           >
             <div className="w-12 h-12 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center mb-5 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
               {item.icon ?? <FallbackIcon className="w-6 h-6" />}
