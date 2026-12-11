@@ -133,7 +133,7 @@ function buildEmailHtml(data: ApplicationPayload) {
 }
 
 const DEFAULT_SHEETS_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbyvHKhiitkQutwxxtC3zVBHI-hgCAfp4t_m-w9cQzXRzw1-k5p0Kpl-mrgzda1oYTsi/exec";
+  "https://script.google.com/macros/s/AKfycbyk_cp4cEQhU0Dx4WsAoHcM3Ii5LWC1FmIG0a1XHtLY5oiEKirxiDQghJI-5E7Hnrup/exec";
 
 function buildSheetPayload(data: ApplicationPayload) {
   const fullName = `${data.founderFirstName} ${data.founderLastName}`.trim();

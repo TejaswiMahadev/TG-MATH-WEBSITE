@@ -24,9 +24,9 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-[85vh] flex flex-col justify-center overflow-hidden pb-12 lg:pb-12">
-      {/* Animated octahedron background (left) */}
+      {/* Animated orbs background (left) */}
       <div className="hidden md:block absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-[300px] h-[300px] lg:w-[460px] lg:h-[460px] opacity-40 pointer-events-none">
-        <AnimatedSphere variant="octahedron" />
+        <AnimatedSphere variant="orbs" />
       </div>
 
       {/* Animated sphere background (right) */}
