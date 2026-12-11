@@ -24,11 +24,6 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-[85vh] flex flex-col justify-center overflow-hidden pb-12 lg:pb-12">
-      {/* Animated orbs background (left) */}
-      <div className="hidden md:block absolute left-0 lg:left-4 top-1/2 -translate-y-1/2 w-[300px] h-[300px] lg:w-[460px] lg:h-[460px] opacity-40 pointer-events-none">
-        <AnimatedSphere variant="orbs" />
-      </div>
-
       {/* Animated sphere background (right) */}
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] lg:w-[800px] lg:h-[800px] opacity-40 pointer-events-none">
         <AnimatedSphere />
