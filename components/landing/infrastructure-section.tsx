@@ -85,27 +85,11 @@ export function InfrastructureSection() {
               <br />
               to opportunity.
             </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-10">
+            <p className="text-xl text-muted-foreground leading-relaxed">
               TG MATH brings founders, researchers, public institutions, and industry
               closer together—providing incubation, co-working spaces, GPU compute,
               curated datasets, masterclasses, and pilot pathways under one roof.
             </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-              <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">$2M+</div>
-                <div className="text-sm text-muted-foreground">Cloud credits</div>
-              </div>
-              <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">GPU</div>
-                <div className="text-sm text-muted-foreground">Compute access</div>
-              </div>
-              <div>
-                <div className="text-4xl lg:text-5xl font-display mb-2">24/7</div>
-                <div className="text-sm text-muted-foreground">Managed workspace</div>
-              </div>
-            </div>
           </div>
 
           {/* Right: Services list */}

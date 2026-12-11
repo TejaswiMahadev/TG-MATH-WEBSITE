@@ -7,7 +7,6 @@ import { navGroups } from "./nav-data";
 const socialLinks = [
   { name: "LinkedIn", href: "#" },
   { name: "X", href: "#" },
-  { name: "Email", href: "mailto:Reachus@tgmath.org" },
 ];
 
 export function FooterSection() {
@@ -30,10 +29,8 @@ export function FooterSection() {
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-6 max-w-xs">
-                TG MATH AI Centre of Excellence is a not-for-profit company incorporated
-                under Section 8 of the Companies Act, 2013, established by the Government
-                of Telangana under the Planning Department, supported by DST, GoI (NIDHI
-                initiative).
+                Telangana&apos;s AI Innovation Ecosystem — empowering AI-first startups,
+                researchers, industry, and public-sector partners.
               </p>
 
               <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-xs">

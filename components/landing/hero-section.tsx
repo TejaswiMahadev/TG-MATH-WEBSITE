@@ -109,12 +109,11 @@ export function HeroSection() {
               TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) AI Centre of Excellence
             </p>
             <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              TG MATH AI Centre of Excellence is a not-for-profit company incorporated
-              under Section 8 of the Companies Act, 2013, established by the Government
-              of Telangana under the Planning Department, supported by DST, GoI (NIDHI
-              initiative). Empowering startups, researchers, industry, and public-sector
-              partners to transform innovative AI and machine learning ideas into
-              impactful, real-world solutions.
+              A not-for-profit company incorporated under Section 8 of the Companies Act,
+              2013, established by the Government of Telangana under the Planning Department,
+              supported by DST, GoI (NIDHI initiative). Empowering startups, researchers,
+              industry, and public-sector partners to transform innovative AI and machine
+              learning ideas into impactful, real-world solutions.
             </p>
           </div>
 
