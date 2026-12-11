@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Check, X } from "lucide-react";
 
 type FormData = {
   program: string;
@@ -300,11 +300,37 @@ export function ApplicationForm({
   programOptions?: string[];
 }) {
   const [step, setStep] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
   const [data, setData] = useState<FormData>({ ...initialData, program: defaultProgram });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#apply") {
+        setIsOpen(true);
+      }
+    };
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (href === "#apply") {
+        e.preventDefault();
+        setIsOpen(true);
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    document.addEventListener("click", handleClick);
+    return () => {
+      window.removeEventListener("hashchange", checkHash);
+      document.removeEventListener("click", handleClick);
+    };
+  }, []);
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) => {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -361,23 +387,26 @@ export function ApplicationForm({
 
   const handleBack = () => setStep((s) => Math.max(s - 1, 0));
 
-  if (submitted) {
-    return (
-      <div className="border border-foreground/10 p-12 lg:p-20 text-center">
-        <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-foreground text-background mb-8">
-          <Check className="w-7 h-7" />
-        </span>
-        <h3 className="font-display text-3xl lg:text-4xl mb-4">Application received.</h3>
-        <p className="text-muted-foreground max-w-md mx-auto">
-          Thanks, {data.founderFirstName || "founder"}. The MATH team will review your application
-          for {data.startupName || "your startup"} and get back to you at {data.founderEmail || "your email"}.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="border border-foreground/10">
+  const formContent = submitted ? (
+    <div className="p-8 lg:p-14 text-center">
+      <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-foreground text-background mb-8">
+        <Check className="w-7 h-7" />
+      </span>
+      <h3 className="font-display text-3xl lg:text-4xl mb-4">Application received.</h3>
+      <p className="text-muted-foreground max-w-md mx-auto mb-8">
+        Thanks, {data.founderFirstName || "founder"}. The MATH team will review your application
+        for {data.startupName || "your startup"} and get back to you at {data.founderEmail || "your email"}.
+      </p>
+      <button
+        type="button"
+        onClick={() => setIsOpen(false)}
+        className="bg-foreground text-background px-6 py-2.5 rounded-full text-sm font-medium"
+      >
+        Done
+      </button>
+    </div>
+  ) : (
+    <div>
       {/* Stepper */}
       <div className="flex items-center overflow-x-auto px-6 lg:px-10 py-8 border-b border-foreground/10 gap-2">
         {steps.map((label, idx) => (
@@ -601,5 +630,53 @@ export function ApplicationForm({
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <>
+      <div className="border border-foreground/15 bg-foreground/[0.02] p-8 lg:p-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <span className="font-mono text-xs tracking-widest uppercase text-muted-foreground block mb-2">
+            6-Step Application
+          </span>
+          <h3 className="font-display text-2xl lg:text-3xl">
+            Ready to apply for {defaultProgram}?
+          </h3>
+          <p className="text-sm text-muted-foreground mt-2 max-w-xl">
+            Open the application popup to submit your founder, startup, product, team, market,
+            and funding details.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 h-14 rounded-full text-base font-medium hover:bg-foreground/90 transition-colors shrink-0 group"
+        >
+          Open Application Form
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </button>
+      </div>
+
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Startup Application Form"
+        >
+          <div className="bg-background border border-foreground/15 max-w-4xl w-full shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="absolute top-6 right-6 z-10 p-2 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Close application form"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            {formContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

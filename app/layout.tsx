@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata } from 'next'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { ContactModal } from '@/components/landing/contact-modal'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({ 
@@ -82,6 +83,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <ContactModal />
         <Analytics />
       </body>
     </html>
