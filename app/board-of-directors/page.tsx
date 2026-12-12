@@ -147,7 +147,7 @@ export default async function BoardOfDirectorsPage() {
               Interested in collaborating with TG MATH?
             </h3>
             <p className="text-muted-foreground mt-2">
-              Reach out to our leadership and programme office at T-Hub, Hyderabad.
+              Reach out to our leadership and programme office in Hyderabad.
             </p>
           </div>
           <PrimaryLink href="/#contact">Contact TG MATH</PrimaryLink>

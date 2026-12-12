@@ -49,7 +49,7 @@ const forCorporates = [
   {
     title: "Ecosystem Access",
     description:
-      "Tap into a vibrant community of startups, mentors, investors, and government partners at T-Hub.",
+      "Tap into a vibrant community of startups, mentors, investors, and government partners at TG MATH.",
   },
 ];
 

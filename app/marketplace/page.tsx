@@ -3,7 +3,7 @@ import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell"
 import { StartupDirectory } from "@/components/marketplace/startup-directory";
 
 export const metadata: Metadata = {
-  title: "Startup Marketplace — MATH at T-Hub",
+  title: "Startup Marketplace — TG MATH",
   description:
     "1 Platform. 100+ AI Based Startups. Unlimited Opportunities. Discover startups across the MATH ecosystem and connect with innovators.",
 };

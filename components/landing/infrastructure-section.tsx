@@ -11,7 +11,7 @@ const services = [
     href: "/programs/nuage",
   },
   {
-    name: "Co-Working Space at T-Hub",
+    name: "TG MATH Co-Working Space",
     detail: "Managed seats, private cabins, meeting rooms & event spaces",
     tag: "Workspace",
     href: "/co-working",

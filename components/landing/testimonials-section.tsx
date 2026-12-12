@@ -12,7 +12,7 @@ const testimonials = [
     url: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
   {
-    quote: "Built 12,000+ AI agent systems with the T-Hub ecosystem.",
+    quote: "Built 12,000+ AI agent systems with the TG MATH ecosystem.",
     author: "Adya",
     role: "MATH Ecosystem",
     company: "Watch Story",

@@ -88,7 +88,7 @@ export default function AboutPage() {
               Public-purpose AI infrastructure built for real-world deployment.
             </p>
             <p className="mt-6 text-muted-foreground leading-relaxed">
-              Operating from T-Hub in Hyderabad, TG MATH bridges public policy, academic
+              Operating from Hyderabad, TG MATH bridges public policy, academic
               research, and venture building. Rather than functioning as a traditional
               incubator alone, the Centre convenes government departments, global cloud
               providers, industry leaders, and early-stage founders around practical AI
@@ -102,7 +102,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-6 text-muted-foreground leading-relaxed">
               Guided by leadership from the Government of Telangana&apos;s Planning
-              Department, DST (GoI), T-Hub, and technology pioneers, TG MATH upholds open
+              Department, DST (GoI), and technology pioneers, TG MATH upholds open
               public-sector governance—publishing board oversight, open tenders, and
               career opportunities transparently.
             </p>

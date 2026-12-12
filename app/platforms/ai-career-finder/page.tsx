@@ -10,7 +10,7 @@ import {
 } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "AI Career Finder — MATH at T-Hub",
+  title: "AI Career Finder — TG MATH",
   description:
     "AI Career Finder connects AI/ML startups with talent and helps candidates discover opportunities, build skills, and connect with the innovation ecosystem.",
 };
@@ -39,7 +39,7 @@ const postings = [
   },
   {
     title: "Data Science Intern",
-    company: "T-Hub Portfolio Startup",
+    company: "TG MATH Portfolio Startup",
     type: "Internship",
     location: "Hyderabad · Hybrid",
     duration: "6 months",

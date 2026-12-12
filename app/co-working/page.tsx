@@ -11,9 +11,9 @@ import {
 import { ApplicationForm } from "@/components/co-working/application-form";
 
 export const metadata: Metadata = {
-  title: "Co-working Space — T-Hub | MATH",
+  title: "Co-working Space | TG MATH",
   description:
-    "A fully managed workspace at T-Hub with plug-and-play infrastructure, cabins, meeting rooms, and a thriving startup community.",
+    "A fully managed AI workspace by TG MATH with plug-and-play infrastructure, cabins, meeting rooms, and a thriving startup community.",
 };
 
 const features = [
@@ -85,14 +85,14 @@ export default function CoWorkingPage() {
           <>
             Work, connect,
             <br />
-            and grow at T-Hub.
+            and grow at TG MATH.
           </>
         }
-        lead="T-Hub offers a fully managed workspace with infrastructure and facilities designed to support startups and teams—plus a vibrant community of founders, mentors, and investors."
+        lead="TG MATH offers a fully managed AI workspace with infrastructure and facilities designed to support startups and teams—plus a vibrant community of founders, mentors, and investors."
         actions={
           <>
             <PrimaryLink href="#apply">Apply now</PrimaryLink>
-            <OutlineLink href="/#contact">Track application status</OutlineLink>
+            <OutlineLink href="/#contact">Contact us</OutlineLink>
           </>
         }
       />
@@ -102,13 +102,13 @@ export default function CoWorkingPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/img6.jpg"
-          alt="Aerial night view of the T-Hub campus in Hyderabad"
+          alt="Aerial night view of the TG MATH innovation campus in Hyderabad"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 max-w-[1400px] mx-auto px-6 lg:px-12 pb-8 lg:pb-12">
           <h2 className="font-display text-3xl lg:text-5xl tracking-tight">
-            India&apos;s largest innovation campus.
+            Telangana&apos;s premier AI innovation hub.
           </h2>
         </div>
       </div>
@@ -149,13 +149,13 @@ export default function CoWorkingPage() {
             </h2>
             <p className="mt-6 text-muted-foreground leading-relaxed">
               Startups, mentors, investors, industry leaders, serial entrepreneurs, and government
-              collaborate, network, and create shared value every day at T-Hub.
+              collaborate, network, and create shared value every day at TG MATH.
             </p>
             <ul className="mt-6 space-y-3">
               {[
                 "Exclusive access to a host of programs and learning opportunities",
                 "Choose from a wide range of networking opportunities & events",
-                "Network with the experienced, resourceful T-Hub team",
+                "Network with the experienced, resourceful TG MATH team",
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-muted-foreground">
                   <Check className="w-4 h-4 mt-1 shrink-0" />

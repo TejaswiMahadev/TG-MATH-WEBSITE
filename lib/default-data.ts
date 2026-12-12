@@ -171,7 +171,7 @@ export const defaultTenders: TenderItem[] = [
     status: "Open",
     category: "active",
     scope:
-      "Supply, installation, commissioning, and 3-year comprehensive AMC of enterprise GPU compute nodes, high-speed interconnect, and storage at TG MATH, T-Hub Phase 2, Hyderabad.",
+      "Supply, installation, commissioning, and 3-year comprehensive AMC of enterprise GPU compute nodes, high-speed interconnect, and storage at TG MATH, Hyderabad.",
     submissionEmail: "procurement@mat-hub.ai",
     documents: [
       {
@@ -215,7 +215,7 @@ export const defaultTenders: TenderItem[] = [
     status: "Closed",
     category: "previous",
     scope:
-      "Design, civil, electrical, and acoustic interior fit-out for TG MATH AI Centre of Excellence co-working floor at T-Hub, Hyderabad.",
+      "Design, civil, electrical, and acoustic interior fit-out for TG MATH AI Centre of Excellence co-working floor in Hyderabad.",
     submissionEmail: "procurement@mat-hub.ai",
     documents: [
       {

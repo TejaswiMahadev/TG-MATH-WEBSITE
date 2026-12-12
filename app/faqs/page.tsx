@@ -7,7 +7,7 @@ import {
 } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "FAQs — MATH at T-Hub",
+  title: "FAQs — TG MATH",
   description:
     "Frequently asked questions about the MATH Centre of Excellence, programs, resources, and how to engage.",
 };

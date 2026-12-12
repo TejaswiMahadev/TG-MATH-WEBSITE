@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "Watch Stories — MATH at T-Hub",
+  title: "Watch Stories — TG MATH",
   description:
     "Watch how startups in the TG MATH ecosystem are using AI and collaboration to build solutions and grow.",
 };
@@ -17,7 +17,7 @@ const stories = [
   },
   {
     company: "Adya",
-    headline: "How Adya built 12,000+ AI agent systems with T-Hub.",
+    headline: "How Adya built 12,000+ AI agent systems with TG MATH.",
     focus: "12,000+ agent systems",
     videoUrl: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },

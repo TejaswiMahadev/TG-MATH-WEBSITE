@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Machine Learning",
     "AI Innovation",
     "AI Startups",
-    "T-Hub",
+    "TG MATH",
     "Telangana AI",
   ],
 

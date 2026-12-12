@@ -65,7 +65,7 @@ export function PricingSection() {
             <span className="text-stroke">and grow.</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl">
-            A fully managed workspace at T-Hub with plug-and-play infrastructure,
+            A fully managed workspace at TG MATH with plug-and-play infrastructure,
             cabins, meeting rooms, and a thriving startup community.
           </p>
         </div>

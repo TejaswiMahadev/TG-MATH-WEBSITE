@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     absolute: "AI & Startup Events in Hyderabad | Workshops & Networking | TGMath",
   },
   description:
-    "Explore AI and technology events, startup workshops, networking sessions, masterclasses and innovation showcases at TGMath and T-Hub in Hyderabad. Discover upcoming events and ecosystem opportunities.",
+    "Explore AI and technology events, startup workshops, networking sessions, masterclasses and innovation showcases at TG MATH in Hyderabad. Discover upcoming events and ecosystem opportunities.",
   alternates: {
     canonical: "/events",
   },
   openGraph: {
     title: "AI & Startup Events in Hyderabad | TGMath",
     description:
-      "Discover upcoming AI workshops, startup events, networking sessions and technology innovation programs at TGMath and T-Hub.",
+      "Discover upcoming AI workshops, startup events, networking sessions and technology innovation programs at TG MATH.",
     url: "https://tgmath.org/events",
     siteName: "TGMath",
     type: "website",
@@ -86,10 +86,10 @@ export default function EventsPage() {
           <div>
             <SectionLabel>Explore our Events</SectionLabel>
             <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
-              Host an event of any size at T-Hub.
+              Host an event of any size at TG MATH.
             </h2>
             <p className="mt-4 text-muted-foreground max-w-xl">
-              Get the best in-house help and hands-on support from the T-Hub team, from planning
+              Get the best in-house help and hands-on support from the TG MATH team, from planning
               through to the day itself.
             </p>
             <div className="mt-8 flex gap-4">

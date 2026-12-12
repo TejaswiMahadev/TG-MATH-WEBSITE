@@ -44,7 +44,7 @@ type FormData = {
 };
 
 const initialData: FormData = {
-  program: "T-Hub Space",
+  program: "TG MATH Space",
   founderFirstName: "",
   founderLastName: "",
   founderEmail: "",
@@ -293,8 +293,8 @@ function Slider({ value, onChange }: { value: number; onChange: (v: number) => v
 }
 
 export function ApplicationForm({
-  defaultProgram = "T-Hub Space",
-  programOptions = ["T-Hub Space", "Virtual Incubation"],
+  defaultProgram = "TG MATH Space",
+  programOptions = ["TG MATH Space", "Virtual Incubation"],
 }: {
   defaultProgram?: string;
   programOptions?: string[];

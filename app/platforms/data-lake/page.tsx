@@ -9,7 +9,7 @@ import {
 } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "Data Lake — Datasets & Insights | MATH at T-Hub",
+  title: "Data Lake — Datasets & Insights | TG MATH",
   description:
     "Access a broad range of structured and unstructured datasets to support startup research, experimentation, and innovation.",
 };

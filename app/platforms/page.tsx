@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "Platforms — MATH at T-Hub",
+  title: "Platforms — TG MATH",
   description:
     "MATH platforms: AI Career Finder for talent, CaseLab for innovation partnerships, and Data Lake for datasets and insights.",
 };

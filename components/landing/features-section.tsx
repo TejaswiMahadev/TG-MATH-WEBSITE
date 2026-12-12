@@ -85,21 +85,22 @@ export function FeaturesSection() {
     >
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-end mb-10 lg:mb-12">
-          <div className="lg:col-span-7">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-10 lg:mb-12">
+          <div>
             <h2
-              className={`text-4xl lg:text-6xl font-display tracking-tight transition-all duration-700 ${
+              className={`text-2xl sm:text-3xl lg:text-[clamp(1.45rem,2.3vw,2.25rem)] font-display tracking-tight leading-tight transition-all duration-700 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
             >
-              The Cradle of AI/ML Brilliance.
-              <br />
-              <span className="text-muted-foreground">
+              <span className="block lg:whitespace-nowrap">
+                The Cradle of AI/ML Brilliance.
+              </span>
+              <span className="block text-muted-foreground lg:whitespace-nowrap">
                 A connected path from idea to impact.
               </span>
             </h2>
           </div>
-          <p className="lg:col-span-5 text-lg text-muted-foreground leading-relaxed">
+          <p className="text-base lg:text-lg text-muted-foreground leading-relaxed text-justify">
             Building the next generation of AI innovation from Telangana to the world.
             TG MATH is dedicated to nurturing AI-first startups and accelerating the adoption
             of Artificial Intelligence across sectors through innovation, research, collaboration,

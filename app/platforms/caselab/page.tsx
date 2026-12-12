@@ -9,7 +9,7 @@ import {
 } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "CaseLab — Innovation Partnerships | MATH at T-Hub",
+  title: "CaseLab — Innovation Partnerships | TG MATH",
   description:
     "CaseLab connects corporates seeking solutions to innovation challenges with startups ready to develop and deliver them.",
 };

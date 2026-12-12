@@ -83,7 +83,7 @@ export function CtaSection() {
                 </div>
 
                 <p className="text-sm text-muted-foreground mt-8 font-mono">
-                  Reachus@tgmath.org · T-Hub, Hyderabad
+                  Reachus@tgmath.org · Hyderabad, India
                 </p>
               </div>
 

@@ -14,7 +14,7 @@ const commonQuestions = [
   },
   {
     q: "What kinds of support can startups explore?",
-    a: "Startups can explore virtual and physical incubation (MATH Nuage & Co-working Space at T-Hub), expert mentorship, AI masterclasses, enterprise pilot connections, and investor introductions.",
+    a: "Startups can explore virtual and physical incubation (MATH Nuage & TG MATH Co-working Space), expert mentorship, AI masterclasses, enterprise pilot connections, and investor introductions.",
   },
   {
     q: "Does TG MATH offer technical infrastructure?",

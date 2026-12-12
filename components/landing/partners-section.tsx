@@ -15,9 +15,9 @@ const partnersStrip = [...partners, ...partners, ...partners, ...partners];
 
 export function PartnersSection() {
   return (
-    <section className="relative py-14 lg:py-20 border-t border-foreground/10 overflow-hidden">
+    <section className="relative py-24 lg:py-32 border-t border-foreground/10 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="text-center mb-10">
+        <div className="text-center mb-16">
           <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
             Meet our partners.
           </h2>
