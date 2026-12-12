@@ -44,7 +44,7 @@ export function Navigation() {
         }`}
       >
         <div 
-          className={`flex items-center justify-end md:justify-center transition-all duration-500 px-6 lg:px-8 ${
+          className={`flex items-center justify-end md:justify-center gap-6 lg:gap-8 transition-all duration-500 px-6 lg:px-8 ${
             isScrolled ? "h-14" : "h-20"
           }`}
         >
