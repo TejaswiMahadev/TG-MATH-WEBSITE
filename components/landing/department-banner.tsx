@@ -14,7 +14,11 @@ export function DepartmentBanner() {
           </div>
 
           {/* Center: TG MATH (Enhanced) */}
-          <div className="justify-self-center inline-flex flex-col items-center gap-0.5 sm:gap-1 shrink-0 w-fit">
+          <a
+            href="/"
+            aria-label="TG MATH Home"
+            className="justify-self-center inline-flex flex-col items-center gap-0.5 sm:gap-1 shrink-0 w-fit"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/tg-math-blue.png"
@@ -27,7 +31,7 @@ export function DepartmentBanner() {
             >
               AI Centre of Excellence
             </span>
-          </div>
+          </a>
 
           {/* Right: DST */}
           <div className="justify-self-end">

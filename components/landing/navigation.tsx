@@ -50,6 +50,13 @@ export function Navigation() {
         >
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
+            <a
+              href="/"
+              className="text-sm text-foreground/70 hover:text-foreground transition-colors duration-300 relative group py-2 whitespace-nowrap"
+            >
+              Home
+              <span className="absolute -bottom-1 left-0 w-0 h-px bg-foreground transition-all duration-300 group-hover:w-full" />
+            </a>
             {navGroups.map((group) => (
               <div
                 key={group.title}
@@ -169,6 +176,13 @@ export function Navigation() {
         <div className="flex flex-col h-full px-8 pt-28 pb-8">
           {/* Navigation Links */}
           <div className="flex-1 flex flex-col justify-center gap-4 overflow-y-auto">
+            <a
+              href="/"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="text-3xl sm:text-4xl font-display text-foreground hover:text-muted-foreground transition-colors"
+            >
+              Home
+            </a>
             {navGroups.map((group, i) => (
               <div
                 key={group.title}
