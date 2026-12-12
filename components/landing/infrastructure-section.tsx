@@ -31,14 +31,14 @@ const services = [
   {
     name: "AI Masterclasses & Mentorship",
     detail: "Hands-on AI/ML workshops, seminars & expert guidance",
-    tag: "Learning",
+    tag: "Resources",
     href: "/programs/ai-masterclass",
   },
   {
-    name: "Corporate & Public-Sector Pilots",
-    detail: "Enterprise connections, tenders & commercialization pathways",
+    name: "Enterprise & Public-Sector Pilots",
+    detail: "Industry connections, tenders & commercialization pathways",
     tag: "Adoption",
-    href: "/programs/corporate-innovation",
+    href: "/#contact",
   },
 ];
 

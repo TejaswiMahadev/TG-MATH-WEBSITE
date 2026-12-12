@@ -8,14 +8,14 @@ export const metadata: Metadata = {
     absolute: "AI & Startup Programs | TGMath",
   },
   description:
-    "Explore TGMath programs, including MATH Nuage virtual incubation, AI Masterclass, and Corporate Innovation. Discover opportunities for AI startups, learning and enterprise collaboration.",
+    "Explore TG MATH's flagship MATH Nuage virtual incubation program for AI, machine learning, and deep-tech startups.",
   alternates: {
     canonical: "/programs",
   },
   openGraph: {
     title: "AI & Startup Programs | TGMath",
     description:
-      "Discover TGMath's AI incubation, masterclass and corporate innovation programs for startups, learners and enterprises.",
+      "Discover TG MATH's MATH Nuage virtual incubation program for AI startups.",
     url: "https://tgmath.org/programs",
     siteName: "TGMath",
     type: "website",
@@ -30,20 +30,6 @@ const programs = [
     description:
       "Build, validate, and scale your AI startup—virtually. Access guidance, resources, and ecosystem connections to help your startup progress.",
     href: "/programs/nuage",
-  },
-  {
-    name: "AI Masterclass",
-    tag: "Learning",
-    description:
-      "Hands-on workshops, seminars, and skill-building across AI/ML, entrepreneurship, product development, and business strategy.",
-    href: "/programs/ai-masterclass",
-  },
-  {
-    name: "Corporate Innovation",
-    tag: "Partnerships",
-    description:
-      "Connect enterprises with startups to co-create solutions, accelerate R&D, and bring new approaches to real innovation challenges.",
-    href: "/programs/corporate-innovation",
   },
 ];
 
@@ -63,11 +49,11 @@ export default function ProgramsPage() {
             Many ways to grow.
           </>
         }
-        lead="From virtual incubation to corporate collaboration, MATH programs help founders move from experimentation to implementation and growth."
+        lead="Through MATH Nuage, TG MATH's virtual incubation program, founders move from experimentation to implementation and growth."
       />
 
       <PageSection className="border-b-0">
-        <div className="grid gap-px bg-foreground/10 md:grid-cols-3">
+        <div className="grid gap-px bg-foreground/10 max-w-2xl">
           {programs.map((program, idx) => (
             <a
               key={program.name}

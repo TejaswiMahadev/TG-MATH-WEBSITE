@@ -44,20 +44,10 @@ export function Navigation() {
         }`}
       >
         <div 
-          className={`flex items-center justify-between transition-all duration-500 px-6 lg:px-8 ${
+          className={`flex items-center justify-end md:justify-center transition-all duration-500 px-6 lg:px-8 ${
             isScrolled ? "h-14" : "h-20"
           }`}
         >
-          {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/tg-math-blue.png"
-              alt="TG MATH"
-              className={`w-auto transition-all duration-500 ${isScrolled ? "h-6" : "h-8"}`}
-            />
-          </a>
-
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {navGroups.map((group) => (

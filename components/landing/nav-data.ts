@@ -16,7 +16,6 @@ export const navGroups: NavGroup[] = [
     links: [
       { name: "About MATH", href: "/about" },
       { name: "Board of Directors", href: "/board-of-directors" },
-      { name: "Events", href: "/events" },
     ],
   },
   {
@@ -24,8 +23,6 @@ export const navGroups: NavGroup[] = [
     href: "/programs",
     links: [
       { name: "MATH Nuage", href: "/programs/nuage" },
-      { name: "AI Masterclass", href: "/programs/ai-masterclass" },
-      { name: "Corporate Innovation", href: "/programs/corporate-innovation" },
     ],
   },
   {
@@ -33,19 +30,24 @@ export const navGroups: NavGroup[] = [
     href: null,
     links: [
       { name: "AI Career Finder", href: null },
-      { name: "Careers", href: "/careers" },
-      { name: "CaseLab (Beta)", href: null },
-      { name: "Data Lake", href: null },
+      { name: "CaseLab", href: null },
     ],
   },
   {
     title: "Resources",
-    href: "/resources/impact-stories",
+    href: "/resources/blog",
     links: [
-      { name: "Blog", href: "/resources/blog" },
-      { name: "Watch Stories", href: "/resources/impact-stories" },
+      { name: "Blogs", href: "/resources/blog" },
+      { name: "Data Lake", href: "/platforms/data-lake" },
+      { name: "AI Masterclass", href: "/programs/ai-masterclass" },
+    ],
+  },
+  {
+    title: "Events",
+    href: "/events",
+    links: [
+      { name: "Impact Stories", href: "/resources/impact-stories" },
       { name: "Event Gallery", href: "/events/gallery" },
-      { name: "Startup Directory", href: "/marketplace" },
     ],
   },
 ];
@@ -54,4 +56,5 @@ export const navTabs = [
   { name: "Co-working Space", href: "/co-working" },
   { name: "In the News", href: "/media" },
   { name: "Tenders", href: "/tenders" },
+  { name: "Careers", href: "/careers" },
 ];

@@ -7,7 +7,7 @@ const testimonials = [
     quote: "The AI-powered GTM co-founder helping startups launch faster.",
     author: "Rava AI",
     role: "MATH Ecosystem",
-    company: "Watch Story",
+    company: "Impact Story",
     metric: "AI GTM platform",
     url: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
@@ -15,7 +15,7 @@ const testimonials = [
     quote: "Built 12,000+ AI agent systems with the TG MATH ecosystem.",
     author: "Adya",
     role: "MATH Ecosystem",
-    company: "Watch Story",
+    company: "Impact Story",
     metric: "12,000+ agent systems",
     url: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },
@@ -23,7 +23,7 @@ const testimonials = [
     quote: "The AI hiring copilot transforming recruitment.",
     author: "Hire++",
     role: "MATH Ecosystem",
-    company: "Watch Story",
+    company: "Impact Story",
     metric: "AI hiring copilot",
     url: "https://www.youtube.com/shorts/Nx-mAfz8hZY",
   },
@@ -52,7 +52,7 @@ export function TestimonialsSection() {
         {/* Section Label */}
         <div className="flex items-center gap-4 mb-10">
           <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            Watch stories
+            Impact stories
           </span>
           <div className="flex-1 h-px bg-foreground/10" />
           <span className="font-mono text-xs text-muted-foreground">

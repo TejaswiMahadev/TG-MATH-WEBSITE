@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 
 function inferTopicFromPath(pathname: string): string {
   if (pathname.includes("/programs/nuage")) return "Startup Incubation";
-  if (pathname.includes("/programs/corporate-innovation")) return "Partnerships & Corporate";
   if (pathname.includes("/tenders")) return "Procurement & Tenders";
   if (pathname.includes("/media")) return "Media & Press";
   return "General Enquiry";

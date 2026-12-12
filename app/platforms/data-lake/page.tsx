@@ -9,9 +9,9 @@ import {
 } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "Data Lake — Datasets & Insights | TG MATH",
+  title: "Data Lake — Big Data Solutions | TG MATH",
   description:
-    "Access a broad range of structured and unstructured datasets to support startup research, experimentation, and innovation.",
+    "A literal ‘lake’ where you can get access to a wide range of structured and unstructured data for your startup’s market research.",
 };
 
 const sectors = [
@@ -74,19 +74,33 @@ export default function DataLakePage() {
         ]}
         title={
           <>
-            Explore data.
+            Data Lake.
             <br />
-            Discover insights.
+            Centralized data repository.
           </>
         }
-        lead="The Data Lake is a centralized repository designed to store, process, manage, and secure structured, semi-structured, and unstructured data at scale—helping organizations unlock value from diverse data resources."
+        lead="A literal ‘lake’ where you can get access to a wide range of structured and unstructured data for your startup’s market research."
         actions={
           <>
-            <PrimaryLink href="/#contact">Explore data</PrimaryLink>
-            <OutlineLink href="/#contact">Apply now</OutlineLink>
+            <PrimaryLink href="/#contact">Apply now</PrimaryLink>
+            <OutlineLink href="/#contact">Request dataset access</OutlineLink>
           </>
         }
       />
+
+      <PageSection>
+        <div className="max-w-3xl">
+          <SectionLabel>Overview</SectionLabel>
+          <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
+            A centralised repository designed to store, monetise, process, and secure large
+            amounts of structured, semi-structured, and unstructured data at any scale. This
+            data lake enables startups to store data as-is, without the need to structure it
+            beforehand, and provides a platform for analysing large volumes of data from
+            various sources—empowering startups to harness the full potential of their data
+            resources.
+          </p>
+        </div>
+      </PageSection>
 
       <PageSection>
         <SectionLabel>Sectors</SectionLabel>

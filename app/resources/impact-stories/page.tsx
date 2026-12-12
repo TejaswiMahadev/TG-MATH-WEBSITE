@@ -3,27 +3,27 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 
 export const metadata: Metadata = {
-  title: "Watch Stories — TG MATH",
+  title: "Impact Stories — TG MATH",
   description:
-    "Watch how startups in the TG MATH ecosystem are using AI and collaboration to build solutions and grow.",
+    "Explore startup success journeys and see how AI-first startups in the TG MATH ecosystem build, scale, and transform industries.",
 };
 
 const stories = [
   {
     company: "Rava AI",
-    headline: "The AI-powered GTM co-founder helping startups launch faster.",
+    headline: "Rava AI: The AI-Powered GTM Co-Founder Helping Startups Launch Faster",
     focus: "AI GTM platform",
     videoUrl: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
   {
     company: "Adya",
-    headline: "How Adya built 12,000+ AI agent systems with TG MATH.",
+    headline: "How Adya Built 12,000+ AI Agent Systems | TG MATH",
     focus: "12,000+ agent systems",
     videoUrl: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },
   {
     company: "Hire++",
-    headline: "The AI hiring copilot transforming recruitment.",
+    headline: "Hireplusplus (Hire++): The AI Hiring Copilot Transforming Recruitment",
     focus: "AI hiring copilot",
     videoUrl: "https://www.youtube.com/shorts/Nx-mAfz8hZY",
   },
@@ -33,15 +33,15 @@ export default function ImpactStoriesPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Watch Stories"
+        eyebrow="Impact Stories"
         title={
           <>
-            Watch
+            Impact
             <br />
             stories.
           </>
         }
-        lead="Watch how startups in the TG MATH ecosystem are using technology and collaboration to build solutions and grow."
+        lead="Startup success journeys from the TG MATH ecosystem—highlighting how AI-first founders leverage compute, mentorship, and data infrastructure to build real-world solutions."
       />
 
       <PageSection className="border-b-0">
@@ -67,7 +67,7 @@ export default function ImpactStoriesPage() {
                 {story.headline}
               </h2>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all">
-                Watch story
+                View impact story
                 <ArrowUpRight className="w-4 h-4" />
               </span>
             </a>
