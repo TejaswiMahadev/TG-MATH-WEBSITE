@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import {
   PageShell,
   PageHero,
   PageSection,
   SectionLabel,
-  PrimaryLink,
-  OutlineLink,
 } from "@/components/pages/page-shell";
 
+const TELANGANA_OPEN_DATA_URL = "https://data.telangana.gov.in/";
+
 export const metadata: Metadata = {
-  title: "Data Lake — Big Data Solutions | TG MATH",
+  title: "Data Lake — Data for the Next Generation | TG MATH",
   description:
-    "A literal ‘lake’ where you can get access to a wide range of structured and unstructured data for your startup’s market research.",
+    "Explore public datasets from across Telangana to support research, market understanding, and new product ideas.",
 };
 
 const sectors = [
   "Administration",
   "Agriculture",
-  "Animal Husbandry & Livestock",
+  "Animal Husbandry and Livestock",
   "Automobile",
   "Energy",
   "Irrigation",
-  "Tourism & Culture",
+  "Tourism and Culture",
   "Transportation",
   "Urban",
   "Water Quality",
@@ -36,7 +37,7 @@ const datasets = [
 ];
 
 const collections = [
-  "Transport Department datasets",
+  "Transport department datasets",
   "General Transit Feed Specification (GTFS) for Hyderabad",
   "Energy consumption data",
 ];
@@ -49,12 +50,20 @@ const apis = [
 
 function ListCard({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="bg-background p-8 lg:p-10">
+    <div className="bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 flex flex-col">
       <SectionLabel>{title}</SectionLabel>
       <ul className="space-y-4">
         {items.map((item) => (
-          <li key={item} className="text-muted-foreground leading-relaxed">
-            {item}
+          <li key={item}>
+            <a
+              href={TELANGANA_OPEN_DATA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-start justify-between gap-2 w-full text-muted-foreground hover:text-foreground transition-colors leading-relaxed"
+            >
+              <span>{item}</span>
+              <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
           </li>
         ))}
       </ul>
@@ -66,65 +75,99 @@ export default function DataLakePage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Data Lake · Data"
-        breadcrumbs={[
-          { name: "Home", href: "/" },
-          { name: "Platforms", href: "/platforms" },
-          { name: "Data Lake", href: "/platforms/data-lake" },
-        ]}
-        title={
-          <>
-            Data Lake.
-            <br />
-            Centralized data repository.
-          </>
-        }
-        lead="A literal ‘lake’ where you can get access to a wide range of structured and unstructured data for your startup’s market research."
+        eyebrow="Data for the Next Generation"
+        title="Data Lake"
+        lead="Explore public datasets from across Telangana to support research, market understanding, and new product ideas."
         actions={
-          <>
-            <PrimaryLink href="/#contact">Apply now</PrimaryLink>
-            <OutlineLink href="/#contact">Request dataset access</OutlineLink>
-          </>
+          <a
+            href={TELANGANA_OPEN_DATA_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 h-14 rounded-full text-base font-medium hover:bg-foreground/90 transition-colors group"
+          >
+            Explore Telangana Open Data
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         }
       />
 
       <PageSection>
         <div className="max-w-3xl">
-          <SectionLabel>Overview</SectionLabel>
-          <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
-            A centralised repository designed to store, monetise, process, and secure large
-            amounts of structured, semi-structured, and unstructured data at any scale. This
-            data lake enables startups to store data as-is, without the need to structure it
-            beforehand, and provides a platform for analysing large volumes of data from
-            various sources—empowering startups to harness the full potential of their data
-            resources.
+          <SectionLabel>Data Lake</SectionLabel>
+          <h2 className="font-display text-3xl lg:text-4xl tracking-tight mb-6">
+            A shared resource for data-led innovation
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            A central repository can bring structured, semi-structured, and unstructured
+            information together for secure storage and analysis. Discover data from
+            different sources and use it to better understand needs, test ideas, and build
+            useful solutions.
           </p>
         </div>
       </PageSection>
 
       <PageSection>
-        <SectionLabel>Sectors</SectionLabel>
-        <div className="flex flex-wrap gap-3">
+        <div className="max-w-2xl mb-10">
+          <SectionLabel>Explore by Sector</SectionLabel>
+          <h2 className="font-display text-3xl lg:text-4xl tracking-tight">
+            Data across Telangana
+          </h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            Browse sector areas represented in the open-data catalogue.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {sectors.map((sector) => (
-            <span
+            <a
               key={sector}
-              className="border border-foreground/15 rounded-full px-5 py-2 text-sm text-muted-foreground hover:border-foreground/40 hover:text-foreground transition-colors"
+              href={TELANGANA_OPEN_DATA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-3 border border-foreground/10 rounded-xl bg-background px-5 py-4 text-sm font-medium text-foreground/85 hover:border-foreground/35 hover:bg-foreground/[0.02] hover:text-foreground transition-colors"
             >
-              {sector}
-            </span>
+              <span>{sector}</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0 text-muted-foreground opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
           ))}
         </div>
       </PageSection>
 
       <PageSection>
-        <div className="grid gap-px bg-foreground/10 md:grid-cols-3">
-          <ListCard title="Featured datasets" items={datasets} />
-          <ListCard title="Featured collections" items={collections} />
+        <div className="max-w-2xl mb-10">
+          <SectionLabel>Open Data Catalogue</SectionLabel>
+          <h2 className="font-display text-3xl lg:text-4xl tracking-tight">
+            Featured data
+          </h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            Open each listing in the Telangana Government data portal.
+          </p>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <ListCard title="Featured Datasets" items={datasets} />
+          <ListCard title="Featured Collections" items={collections} />
           <ListCard title="Featured APIs" items={apis} />
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Dataset and API availability, licensing, and links are confirmed before access is granted.
-        </p>
+      </PageSection>
+
+      <PageSection className="border-b-0">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div>
+            <SectionLabel>Need More Information?</SectionLabel>
+            <h2 className="font-display text-3xl lg:text-4xl tracking-tight">
+              Connect with TG MATH
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl">
+              Contact our team to learn more about data resources for innovation.
+            </p>
+          </div>
+          <a
+            href="mailto:reachus@tgmath.org?subject=Data%20Lake%20enquiry"
+            className="inline-flex items-center justify-center gap-2 bg-foreground text-background px-8 h-14 rounded-full text-base font-medium hover:bg-foreground/90 transition-colors group shrink-0"
+          >
+            Get in touch
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
       </PageSection>
     </PageShell>
   );
