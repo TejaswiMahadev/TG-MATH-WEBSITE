@@ -174,6 +174,31 @@ export function Navigation() {
         style={{ top: 0 }}
       >
         <div className="flex flex-col h-full px-8 pt-28 pb-8">
+          {/* Mobile Logo */}
+          <a
+            href="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            aria-label="TG MATH Home"
+            className={`absolute top-6 left-8 inline-flex flex-col items-center gap-0.5 transition-all duration-500 ${
+              isMobileMenuOpen
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-4"
+            }`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/tg-math-blue.png"
+              alt="TG MATH"
+              className="h-8 w-auto"
+            />
+            <span
+              style={{ fontFamily: "Helvetica, Arial, sans-serif" }}
+              className="text-center leading-none text-[8px] tracking-[0.07em] text-muted-foreground uppercase whitespace-nowrap"
+            >
+              AI Centre of Excellence
+            </span>
+          </a>
+
           {/* Navigation Links */}
           <div className="flex-1 flex flex-col justify-center gap-4 overflow-y-auto">
             <a
