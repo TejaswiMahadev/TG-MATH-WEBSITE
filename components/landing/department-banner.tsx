@@ -9,7 +9,7 @@ export function DepartmentBanner() {
             <img
               src="/brand/planning-color.png"
               alt="Department of Planning, Government of Telangana"
-              className="h-5 sm:h-8 lg:h-10 w-auto shrink-0"
+              className="h-7 sm:h-10 lg:h-14 w-auto shrink-0"
             />
           </div>
 
@@ -39,7 +39,7 @@ export function DepartmentBanner() {
             <img
               src="/brand/dst-white.png"
               alt="Department of Science & Technology, Government of India"
-              className="h-5 sm:h-8 lg:h-10 w-auto shrink-0 invert opacity-75 hover:opacity-100 transition-opacity"
+              className="h-7 sm:h-10 lg:h-14 w-auto shrink-0 invert opacity-75 hover:opacity-100 transition-opacity"
             />
           </div>
         </div>
