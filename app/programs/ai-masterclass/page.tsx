@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import {
   PageShell,
   PageHero,
@@ -109,6 +109,33 @@ const sessions = [
   },
 ];
 
+const videoHighlights = [
+  {
+    session: "Session 01",
+    title: "AI Playbook for Small Business Owners",
+    videoId: "W4Khl4eeWj8",
+    url: "https://www.youtube.com/watch?v=W4Khl4eeWj8",
+  },
+  {
+    session: "Session 02",
+    title: "AI-Driven Business Growth: Leveraging AI as a Revenue Driver",
+    videoId: "MlEiOxnggk8",
+    url: "https://www.youtube.com/watch?v=MlEiOxnggk8",
+  },
+  {
+    session: "Session 03",
+    title: "How to Build Your First AI Agent",
+    videoId: "d1-cugXi4Yw",
+    url: "https://www.youtube.com/watch?v=d1-cugXi4Yw",
+  },
+  {
+    session: "Session 04",
+    title: "How MSMEs Can Use AI to Simplify Finance, Improve Cash Flow & Make Better Decisions",
+    videoId: "EVhiZSaDHMQ",
+    url: "https://www.youtube.com/watch?v=EVhiZSaDHMQ",
+  },
+];
+
 const faqs = [
   {
     q: "What are the AI Masterclasses about?",
@@ -142,6 +169,61 @@ export default function AiMasterclassPage() {
         }
         lead="The AI Masterclasses are designed for startup founders, business leaders, and SMEs who want to make AI work for their business. No jargon, no theory—just simple, practical ways to grow faster, work smarter, and stay competitive."
       />
+
+      <PageSection>
+        <div className="max-w-3xl mb-10">
+          <SectionLabel>Session Recordings</SectionLabel>
+          <h2 className="font-display text-3xl lg:text-4xl tracking-tight">
+            Watch the AI Masterclasses.
+          </h2>
+        </div>
+
+        <div className="-mx-6 lg:-mx-12 overflow-hidden py-2">
+          <div className="flex gap-6 marquee hover:[animation-play-state:paused] w-max">
+            {[...Array(2)].map((_, setIdx) => (
+              <div key={setIdx} className="flex gap-6 shrink-0">
+                {videoHighlights.map((video) => (
+                  <a
+                    key={`${setIdx}-${video.videoId}`}
+                    href={video.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-[300px] sm:w-[340px] shrink-0 bg-background border border-foreground/10 rounded-2xl overflow-hidden group hover:border-foreground/30 transition-colors flex flex-col"
+                  >
+                    <div className="relative aspect-video overflow-hidden bg-foreground/5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`}
+                        alt={video.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-foreground/15 group-hover:bg-foreground/25 transition-colors flex items-center justify-center">
+                        <span className="w-12 h-12 rounded-full bg-background/95 text-foreground flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <Play className="w-5 h-5 fill-current ml-0.5" />
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+                          {video.session}
+                        </span>
+                        <h3 className="font-display text-lg leading-snug mt-1 text-foreground">
+                          {video.title}
+                        </h3>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-muted-foreground group-hover:text-foreground transition-colors">
+                        Watch on YouTube
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </PageSection>
 
       <PageSection>
         <div className="max-w-3xl mb-12">
