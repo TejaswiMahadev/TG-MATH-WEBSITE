@@ -39,13 +39,13 @@ export function Navigation() {
       <nav
         className={`relative z-50 mx-auto transition-all duration-500 ${
           isScrolled || isMobileMenuOpen
-            ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
+            ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1320px]"
             : "bg-transparent max-w-[1400px]"
         }`}
       >
         <div 
-          className={`flex items-center justify-end md:justify-center gap-6 lg:gap-8 transition-all duration-500 px-6 lg:px-8 ${
-            isScrolled ? "h-14" : "h-20"
+          className={`flex items-center justify-end md:justify-center gap-5 lg:gap-7 transition-all duration-500 ${
+            isScrolled ? "h-14 px-8 lg:px-12" : "h-20 px-6 lg:px-8"
           }`}
         >
           {/* Desktop Navigation */}
