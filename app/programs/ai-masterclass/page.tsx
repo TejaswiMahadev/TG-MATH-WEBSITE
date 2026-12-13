@@ -44,6 +44,7 @@ const sessions = [
       name: "Lakshmi Narasimha Moorthy",
       role: "Co-Founder & CEO, nicheBrains | INSEAD Lecturer & Executive Coach",
       linkedin: "https://www.linkedin.com/in/lakshminarasimhamoorthyk/",
+      image: "/niche.jpg",
     },
     videoUrl: "https://youtu.be/W4Khl4eeWj8",
   },
@@ -64,6 +65,7 @@ const sessions = [
       name: "Gopi Krishna Lakkepuram",
       role: "Founder & CEO, Hyperleap AI | Ex-Microsoft, USA, India",
       linkedin: "https://www.linkedin.com/in/gopil/",
+      image: "/hyperleap.png",
     },
     videoUrl: "https://www.youtube.com/watch?v=MlEiOxnggk8",
   },
@@ -84,6 +86,7 @@ const sessions = [
       name: "Pratap Behera",
       role: "Founder & CEO, Nagent.ai",
       linkedin: "https://www.linkedin.com/in/pratapbehera/",
+      image: "/nagentai.png",
     },
     videoUrl: "https://youtu.be/d1-cugXi4Yw",
   },
@@ -104,6 +107,7 @@ const sessions = [
       name: "Sandeep Kunkunuru",
       role: "Co-Founder & CTO, Profintech Technologies",
       linkedin: "https://www.linkedin.com/in/sandeepkunkunuru/",
+      image: "/profintech.png",
     },
     videoUrl: "https://youtu.be/EVhiZSaDHMQ",
   },
@@ -172,7 +176,6 @@ export default function AiMasterclassPage() {
 
       <PageSection>
         <div className="max-w-3xl mb-10">
-          <SectionLabel>Session Recordings</SectionLabel>
           <h2 className="font-display text-3xl lg:text-4xl tracking-tight">
             Watch the AI Masterclasses.
           </h2>
@@ -266,20 +269,28 @@ export default function AiMasterclassPage() {
               </ul>
 
               <div className="border-t border-foreground/10 pt-5 space-y-4">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-1">
-                    Speaker
-                  </span>
-                  <a
-                    href={s.speaker.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
-                  >
-                    {s.speaker.name}
-                    <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" />
-                  </a>
-                  <p className="text-xs text-muted-foreground mt-0.5">{s.speaker.role}</p>
+                <div className="flex items-center gap-3.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={s.speaker.image}
+                    alt={s.speaker.name}
+                    className="w-12 h-12 rounded-full object-cover border border-foreground/10 shrink-0"
+                  />
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block mb-0.5">
+                      Speaker
+                    </span>
+                    <a
+                      href={s.speaker.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium hover:underline"
+                    >
+                      {s.speaker.name}
+                      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" />
+                    </a>
+                    <p className="text-xs text-muted-foreground mt-0.5">{s.speaker.role}</p>
+                  </div>
                 </div>
 
                 <a
