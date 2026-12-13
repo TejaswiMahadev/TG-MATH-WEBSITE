@@ -9,7 +9,7 @@ export function DepartmentBanner() {
             <img
               src="/brand/planning-color.png"
               alt="Department of Planning, Government of Telangana"
-              className="h-7 sm:h-10 lg:h-14 w-auto shrink-0"
+              className="h-9 sm:h-12 lg:h-16 w-auto shrink-0"
             />
           </div>
 
