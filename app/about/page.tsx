@@ -64,13 +64,8 @@ export default function AboutPage() {
           { name: "Home", href: "/" },
           { name: "About", href: "/about" },
         ]}
-        title={
-          <>
-            Telangana&apos;s dedicated
-            <br />
-            AI Centre of Excellence.
-          </>
-        }
+        title="Telangana's dedicated AI Centre of Excellence."
+        singleLineTitle
         lead="Incorporated under Section 8 of the Companies Act, 2013, TG MATH (Telangana Machine Learning and Artificial Intelligence Technology Hub) is established by the Government of Telangana under the Planning Department and supported by DST, GoI (NIDHI initiative) to build a self-sustaining AI ecosystem from Hyderabad."
         actions={
           <>
@@ -111,12 +106,12 @@ export default function AboutPage() {
       </PageSection>
 
       <PageSection>
-        <div className="max-w-2xl mb-16">
+        <div className="mb-16">
           <SectionLabel>What We Focus On</SectionLabel>
-          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight text-balance">
             Four pillars of ecosystem execution.
           </h2>
-          <p className="mt-6 text-muted-foreground leading-relaxed">
+          <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
             How TG MATH turns regional AI ambition into measurable startups, pilots,
             and technical capability.
           </p>
