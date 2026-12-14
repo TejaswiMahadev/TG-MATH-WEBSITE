@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { DepartmentBanner } from "@/components/landing/department-banner";
+import { CentreTagline } from "@/components/landing/centre-tagline";
 import { navGroups, navTabs } from "@/components/landing/nav-data";
 
 export function Navigation() {
@@ -191,12 +192,7 @@ export function Navigation() {
               alt="TG MATH"
               className="h-8 w-auto"
             />
-            <span
-              style={{ fontFamily: "Helvetica, Arial, sans-serif" }}
-              className="text-center leading-none text-[8px] tracking-[0.07em] text-muted-foreground uppercase whitespace-nowrap"
-            >
-              AI Centre of Excellence
-            </span>
+            <CentreTagline className="text-muted-foreground" />
           </a>
 
           {/* Navigation Links */}
