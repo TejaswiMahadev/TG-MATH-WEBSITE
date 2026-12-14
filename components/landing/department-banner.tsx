@@ -1,3 +1,5 @@
+import { CentreTagline } from "./centre-tagline";
+
 export function DepartmentBanner() {
   return (
     <div className="relative w-full bg-background border-b border-foreground/10">
@@ -25,12 +27,7 @@ export function DepartmentBanner() {
               alt="TG MATH"
               className="h-6 sm:h-9 lg:h-11 w-auto opacity-95 hover:opacity-100 transition-opacity"
             />
-            <span
-              style={{ fontFamily: "Helvetica, Arial, sans-serif" }}
-              className="w-full text-center leading-none text-[7px] sm:text-[10px] lg:text-[12px] tracking-[0.05em] sm:tracking-[0.07em] lg:tracking-[0.08em] text-muted-foreground uppercase whitespace-nowrap"
-            >
-              AI Centre of Excellence
-            </span>
+            <CentreTagline className="text-muted-foreground" />
           </a>
 
           {/* Right: DST */}
