@@ -70,13 +70,7 @@ export default async function BoardOfDirectorsPage() {
           { name: "About", href: "/about" },
           { name: "Board of Directors", href: "/board-of-directors" },
         ]}
-        title={
-          <>
-            Board of
-            <br />
-            Directors.
-          </>
-        }
+        title="Board of Directors."
         lead={
           <>
             TG MATH AI Centre of Excellence is governed by a distinguished Board representing the
@@ -90,9 +84,9 @@ export default async function BoardOfDirectorsPage() {
       />
 
       <PageSection className="border-b-0">
-        <div className="max-w-2xl mb-16">
+        <div className="mb-16">
           <SectionLabel>Board members</SectionLabel>
-          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight text-balance">
             Stewarding Telangana&apos;s AI ecosystem.
           </h2>
         </div>
