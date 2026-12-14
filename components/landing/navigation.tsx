@@ -31,7 +31,7 @@ export function Navigation() {
     >
       <div
         className={`overflow-hidden transition-all duration-500 ${
-          isScrolled || isMobileMenuOpen ? "max-h-0 opacity-0" : "max-h-16 sm:max-h-20 lg:max-h-24 opacity-100"
+          isScrolled || isMobileMenuOpen ? "max-h-0 opacity-0" : "max-h-16 sm:max-h-24 lg:max-h-28 opacity-100"
         }`}
       >
         <DepartmentBanner />
