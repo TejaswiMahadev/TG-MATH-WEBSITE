@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { StartupsMarquee } from "./startups-marquee";
 
 const testimonials = [
   {
@@ -147,25 +148,8 @@ export function TestimonialsSection() {
         </div>
       </div>
       
-      {/* Full-width marquee outside container */}
-      <div className="w-full">
-        <div className="flex gap-16 items-center marquee">
-          {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex gap-16 items-center shrink-0">
-              {["ProFinTech", "Sunrisemitra", "RXR Solutions", "Zenflow", "Advait Labs", "Eclatansys", "Makonis AI", "Monitra", "Salubrity Health", "SET V Global", "Twilight", "Vaidhyamegha"].map(
-                (company) => (
-                  <span
-                    key={`${setIdx}-${company}`}
-                    className="font-display text-xl md:text-2xl text-foreground/30 whitespace-nowrap hover:text-foreground transition-colors duration-300"
-                  >
-                    {company}
-                  </span>
-                )
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Full-width startup logo marquee */}
+      <StartupsMarquee />
     </section>
   );
 }
