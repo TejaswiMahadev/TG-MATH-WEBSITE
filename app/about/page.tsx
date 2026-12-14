@@ -111,7 +111,7 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl lg:text-5xl tracking-tight text-balance">
             Four pillars of ecosystem execution.
           </h2>
-          <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed">
+          <p className="mt-6 text-muted-foreground leading-relaxed text-balance">
             How TG MATH turns regional AI ambition into measurable startups, pilots,
             and technical capability.
           </p>
