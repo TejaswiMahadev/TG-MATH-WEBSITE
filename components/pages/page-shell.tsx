@@ -31,17 +31,24 @@ export function PageHero({
   lead,
   breadcrumbs,
   actions,
+  singleLineTitle = false,
 }: {
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
   breadcrumbs?: Crumb[];
   actions?: ReactNode;
+  /** Keep a long title on one line on laptop screens and up (size scales with the page width). */
+  singleLineTitle?: boolean;
 }) {
   return (
     <section className="relative pt-40 lg:pt-48 pb-12 lg:pb-16 border-b border-foreground/10">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <h1 className="font-display text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[0.95] max-w-4xl">
+      <div className={`max-w-[1400px] mx-auto px-6 lg:px-12 ${singleLineTitle ? "@container" : ""}`}>
+        <h1
+          className={`font-display text-5xl md:text-6xl tracking-tight leading-[0.95] ${
+            singleLineTitle ? "lg:text-[4.4cqw]" : "lg:text-7xl max-w-4xl"
+          }`}
+        >
           {title}
         </h1>
 
