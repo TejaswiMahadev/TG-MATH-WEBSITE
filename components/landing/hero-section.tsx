@@ -80,6 +80,7 @@ export function HeroSection() {
                     </span>
                   ))}
                 </span>
+              </span>
             </span>
           </h1>
         </div>
