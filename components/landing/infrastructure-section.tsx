@@ -67,77 +67,106 @@ export function InfrastructureSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-14 lg:py-20 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Left: Content */}
-          <div
-            className={`transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
-            }`}
-          >
-            <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Connecting ideas
-              <br />
-              to opportunity.
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed">
-              TG MATH brings founders, researchers, public institutions, and industry
-              closer together—providing incubation, co-working spaces, GPU compute,
-              curated datasets, masterclasses, and pilot pathways under one roof.
-            </p>
-          </div>
+    <section
+      ref={sectionRef}
+      className="relative py-14 lg:py-20 bg-foreground text-background overflow-hidden"
+    >
+      {/* Diagonal lines pattern */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `repeating-linear-gradient(
+              -45deg,
+              transparent,
+              transparent 40px,
+              currentColor 40px,
+              currentColor 41px
+            )`,
+          }}
+        />
+      </div>
 
-          {/* Right: Services list */}
-          <div
-            className={`transition-all duration-700 delay-200 ${
-              isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"
-            }`}
-          >
-            <div className="border border-foreground/10">
-              <div className="px-6 py-4 border-b border-foreground/10 flex items-center justify-between">
-                <span className="text-sm font-mono text-muted-foreground">
-                  Core Services &amp; Offerings
-                </span>
-                <span className="flex items-center gap-2 text-xs font-mono text-green-600">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  Active
-                </span>
-              </div>
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+        {/* Header */}
+        <div
+          className={`mb-10 lg:mb-12 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+        >
+          <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
+            Connecting ideas
+            <br />
+            <span className="text-background/50">to opportunity.</span>
+          </h2>
+          <p className="mt-6 text-lg text-background/70 max-w-2xl leading-relaxed">
+            TG MATH brings founders, researchers, public institutions, and industry
+            closer together—providing incubation, co-working spaces, GPU compute,
+            curated datasets, masterclasses, and pilot pathways under one roof.
+          </p>
+        </div>
 
-              <div>
-                {services.map((service, index) => (
-                  <a
-                    key={service.name}
-                    href={service.href}
-                    className={`px-6 py-5 border-b border-foreground/5 last:border-b-0 flex items-center justify-between gap-4 transition-all duration-300 hover:bg-foreground/[0.03] group ${
-                      activeIndex === index ? "bg-foreground/[0.02]" : ""
-                    }`}
-                  >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <span
-                        className={`w-2 h-2 rounded-full shrink-0 transition-colors duration-300 ${
-                          activeIndex === index ? "bg-foreground" : "bg-foreground/20"
-                        }`}
-                      />
-                      <div className="min-w-0">
-                        <div className="font-medium group-hover:translate-x-0.5 transition-transform">
-                          {service.name}
-                        </div>
-                        <div className="text-sm text-muted-foreground">{service.detail}</div>
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground shrink-0">
-                      {service.tag}
-                      <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
+        {/* 3x2 Animated Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-background/15 border border-background/15">
+          {services.map((service, index) => {
+            const active = activeIndex === index;
+            return (
+              <a
+                key={service.name}
+                href={service.href}
+                onMouseEnter={() => setActiveIndex(index)}
+                className={`text-left bg-foreground p-8 lg:p-10 transition-all duration-500 group flex flex-col justify-between ${
+                  active ? "opacity-100" : "opacity-60 hover:opacity-90"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-display text-3xl text-background/40">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+                    <span
+                      className="w-2 h-2 rounded-full bg-background/30 data-[active=true]:bg-green-400"
+                      data-active={active}
+                    />
+                  </div>
+                  <h3 className="text-2xl lg:text-3xl font-display mb-3 group-hover:translate-x-1 transition-transform duration-300">
+                    {service.name}
+                  </h3>
+                  <p className="text-background/70 leading-relaxed mb-6">
+                    {service.detail}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-background/60 uppercase tracking-wider">
+                    {service.tag}
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </span>
+                </div>
+
+                <div className="mt-8 h-px bg-background/15 overflow-hidden">
+                  {active && (
+                    <div
+                      className="h-full bg-background w-0"
+                      style={{
+                        animation: "progress 2.2s linear forwards",
+                      }}
+                    />
+                  )}
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes progress {
+          from {
+            width: 0%;
+          }
+          to {
+            width: 100%;
+          }
+        }
+      `}</style>
     </section>
   );
 }
