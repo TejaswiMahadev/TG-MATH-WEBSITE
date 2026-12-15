@@ -21,7 +21,7 @@ const plans = [
   {
     name: "Fixed Seating",
     description: "Dedicated desk, unlimited access",
-    price: 10500,
+    price: 10000,
     features: [
       "Dedicated desk",
       "24/7 access",
