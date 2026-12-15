@@ -11,21 +11,21 @@ export const metadata: Metadata = {
 const stories = [
   {
     company: "Rava AI",
-    initial: "R",
+    image: "/ravaai.jpeg",
     headline: "The AI-Powered GTM Co-Founder Helping Startups Launch Faster",
     focus: "AI GTM platform",
     videoUrl: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
   {
     company: "Adya",
-    initial: "A",
+    image: "/adyaai.jpeg",
     headline: "Building 12,000+ AI Agent Systems Within the TG MATH Ecosystem",
     focus: "12,000+ agent systems",
     videoUrl: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },
   {
     company: "Hire++",
-    initial: "H",
+    image: "/hire==.jpeg",
     headline: "The AI Hiring Copilot Transforming Modern Recruitment",
     focus: "AI hiring copilot",
     videoUrl: "https://www.youtube.com/shorts/Nx-mAfz8hZY",
@@ -55,17 +55,21 @@ export default function ImpactStoriesPage() {
               href={story.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-background border border-foreground/10 rounded-2xl p-8 lg:p-10 group hover:border-foreground/25 hover:bg-foreground/[0.02] transition-all flex flex-col"
+              className="bg-background border border-foreground/10 rounded-2xl p-6 lg:p-8 group hover:border-foreground/25 hover:bg-foreground/[0.02] transition-all flex flex-col"
             >
-              <div className="flex items-center justify-between gap-3 mb-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center font-display text-lg text-foreground group-hover:bg-foreground group-hover:text-background transition-colors">
-                    {story.initial}
-                  </div>
-                  <span className="font-display text-xl text-foreground">
-                    {story.company}
-                  </span>
-                </div>
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-xl mb-6 bg-foreground/[0.03] border border-foreground/10 flex items-center justify-center p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={story.image}
+                  alt={story.company}
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="font-display text-xl text-foreground">
+                  {story.company}
+                </span>
                 <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase border border-foreground/15 rounded-full px-3 py-1 whitespace-nowrap">
                   {story.focus}
                 </span>

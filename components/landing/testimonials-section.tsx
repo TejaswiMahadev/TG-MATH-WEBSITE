@@ -10,6 +10,7 @@ const testimonials = [
     role: "MATH Ecosystem",
     company: "Impact Story",
     metric: "AI GTM platform",
+    image: "/ravaai.jpeg",
     url: "https://www.youtube.com/shorts/gRoiWK79hgs",
   },
   {
@@ -18,6 +19,7 @@ const testimonials = [
     role: "MATH Ecosystem",
     company: "Impact Story",
     metric: "12,000+ agent systems",
+    image: "/adyaai.jpeg",
     url: "https://www.youtube.com/shorts/hM9wETuHMnk",
   },
   {
@@ -26,6 +28,7 @@ const testimonials = [
     role: "MATH Ecosystem",
     company: "Impact Story",
     metric: "AI hiring copilot",
+    image: "/hire==.jpeg",
     url: "https://www.youtube.com/shorts/Nx-mAfz8hZY",
   },
 ];
@@ -88,10 +91,13 @@ export function TestimonialsSection() {
                 isAnimating ? "opacity-0" : "opacity-100"
               }`}
             >
-              <div className="w-16 h-16 rounded-full bg-foreground/5 border border-foreground/10 flex items-center justify-center">
-                <span className="font-display text-2xl text-foreground">
-                  {activeTestimonial.author.charAt(0)}
-                </span>
+              <div className="w-16 h-16 rounded-full bg-foreground/5 border border-foreground/10 overflow-hidden shrink-0 flex items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeTestimonial.image}
+                  alt={activeTestimonial.author}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <p className="text-lg font-medium text-foreground">{activeTestimonial.author}</p>

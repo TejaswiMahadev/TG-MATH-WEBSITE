@@ -13,6 +13,7 @@ const publicRoutes = [
   "/events",
   "/events/gallery",
   "/faqs",
+  "/marketplace",
   "/media",
   "/platforms",
   "/platforms/ai-career-finder",

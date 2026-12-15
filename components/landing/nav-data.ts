@@ -26,14 +26,6 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    title: "Platforms",
-    href: null,
-    links: [
-      { name: "AI Career Finder", href: null },
-      { name: "CaseLab", href: null },
-    ],
-  },
-  {
     title: "Resources",
     href: "/resources/blog",
     links: [
@@ -53,6 +45,7 @@ export const navGroups: NavGroup[] = [
 ];
 
 export const navTabs = [
+  { name: "Startup Directory", href: "/marketplace" },
   { name: "Co-working Space", href: "/co-working" },
   { name: "In the News", href: "/media" },
   { name: "Tenders", href: "/tenders" },
