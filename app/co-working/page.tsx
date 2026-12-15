@@ -35,7 +35,7 @@ const plans = [
   },
   {
     name: "Fixed Seating",
-    price: 10500,
+    price: 10000,
     description: "Dedicated desk, unlimited access",
     perks: ["Dedicated desk", "24/7 access", "Meeting rooms", "Wi-Fi", "Printer & scanner", "Cafeteria & pantry"],
     popular: true,
