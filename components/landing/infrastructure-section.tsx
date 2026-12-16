@@ -82,7 +82,7 @@ export function InfrastructureSection() {
               href={service.href}
               onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
-              className="group flex flex-col justify-between rounded-lg border-2 border-[#3153A0] bg-[#FAFAF9] p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3153A0]"
+              className="group flex flex-col justify-between rounded-2xl border border-[#3153A0] bg-[#FAFAF9] p-8 lg:p-10 min-h-[300px] transition-colors duration-700 hover:bg-[#00085F]/[0.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3153A0]"
             >
               <div>
                 <span className="block font-display text-3xl leading-none text-[#00085F]">
