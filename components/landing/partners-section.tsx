@@ -1,5 +1,3 @@
-"use client";
-
 const partners = [
   { name: "Google", logo: "/partners/google.png" },
   { name: "AWS", logo: "/partners/aws.png" },
@@ -8,10 +6,6 @@ const partners = [
   { name: "Patil Group of Companies", logo: "/partners/patil-group.png" },
   { name: "Pi", logo: "/partners/pi.png" },
 ];
-
-// Repeated enough times that one strip comfortably spans any viewport,
-// so the marquee flows continuously instead of showing a visible seam.
-const partnersStrip = [...partners, ...partners, ...partners, ...partners];
 
 export function PartnersSection() {
   return (
@@ -22,25 +16,19 @@ export function PartnersSection() {
             Meet our partners.
           </h2>
         </div>
-      </div>
 
-      {/* Full-width logo marquee */}
-      <div className="w-full">
-        <div className="flex gap-10 lg:gap-16 marquee">
-          {[...Array(2)].map((_, setIdx) => (
-            <div key={setIdx} className="flex items-center gap-14 lg:gap-20 shrink-0">
-              {partnersStrip.map((partner, i) => (
-                <div
-                  key={`${setIdx}-${i}`}
-                  className="shrink-0 h-16 lg:h-20 flex items-center justify-center"
-                >
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    className="h-full w-auto object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
-                  />
-                </div>
-              ))}
+        {/* Static logo row: the six partners shown once, centered */}
+        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-20">
+          {partners.map((partner) => (
+            <div
+              key={partner.name}
+              className="shrink-0 h-16 lg:h-20 flex items-center justify-center"
+            >
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="h-full w-auto object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
+              />
             </div>
           ))}
         </div>
