@@ -42,16 +42,16 @@ const services = [
 
 export function InfrastructureSection() {
   return (
-    <section className="relative py-14 lg:py-20 bg-white text-black">
+    <section className="relative py-14 lg:py-20 bg-[#FAFAF9] text-[#00085F]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-10 lg:mb-12">
-          <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[#0A5CF0] text-5xl sm:text-6xl lg:text-7xl">
+          <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[#00085F] text-5xl sm:text-6xl lg:text-7xl">
             Connecting ideas
             <br />
-            to opportunity.
+            <span className="text-[#3153A0]">to opportunity.</span>
           </h2>
-          <p className="mt-8 max-w-3xl text-base lg:text-lg leading-snug text-black">
+          <p className="mt-8 max-w-3xl text-base lg:text-lg leading-snug text-[#3153A0]">
             TG MATH brings founders, researchers, public institutions, and
             industry closer together—providing incubation, co-working spaces,
             GPU compute, curated datasets, masterclasses, and pilot pathways
@@ -65,35 +65,35 @@ export function InfrastructureSection() {
             <Link
               key={service.name}
               href={service.href}
-              className="group flex flex-col justify-between rounded-lg border-2 border-[#0A5CF0] bg-white p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CF0]"
+              className="group flex flex-col justify-between rounded-lg border-2 border-[#3153A0] bg-[#FAFAF9] p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3153A0]"
             >
               <div>
                 <div className="flex items-start justify-between">
-                  <span className="font-sans text-4xl lg:text-[2.6rem] font-bold leading-none tracking-tight text-black">
+                  <span className="font-sans text-4xl lg:text-[2.6rem] font-bold leading-none tracking-tight text-[#00085F]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#0A5CF0]"
+                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#3153A0]"
                   />
                 </div>
-                <h3 className="mt-6 font-sans text-2xl lg:text-[1.75rem] font-bold leading-[1.15] tracking-tight text-black">
+                <h3 className="mt-6 font-sans text-2xl lg:text-[1.75rem] font-bold leading-[1.15] tracking-tight text-[#00085F]">
                   {service.name}
                 </h3>
-                <p className="mt-4 text-base lg:text-lg leading-snug text-black">
+                <p className="mt-4 text-base lg:text-lg leading-snug text-[#3153A0]">
                   {service.detail}
                 </p>
               </div>
 
               <div className="mt-8">
-                <span className="inline-flex items-center gap-1.5 font-mono text-sm lg:text-base font-bold uppercase tracking-wide text-[#0A5CF0]">
+                <span className="inline-flex items-center gap-1.5 font-mono text-sm lg:text-base font-bold uppercase tracking-wide text-[#3153A0]">
                   {service.tag}
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={2.5}
                   />
                 </span>
-                <div className="mt-3 h-0.5 w-full bg-[#0A5CF0]" />
+                <div className="mt-3 h-0.5 w-full bg-[#3153A0]" />
               </div>
             </Link>
           ))}
