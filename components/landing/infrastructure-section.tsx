@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const services = [
@@ -18,7 +16,7 @@ const services = [
   },
   {
     name: "GPU & Cloud Compute",
-    detail: "$2M+ cloud credits & GPU training infrastructure",
+    detail: "Scale cloud credits & GPU training infrastructure",
     tag: "Compute",
     href: "/platforms",
   },
@@ -43,130 +41,64 @@ const services = [
 ];
 
 export function InfrastructureSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % services.length);
-    }, 2200);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative py-14 lg:py-20 bg-foreground text-background overflow-hidden"
-    >
-      {/* Diagonal lines pattern */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `repeating-linear-gradient(
-              -45deg,
-              transparent,
-              transparent 40px,
-              currentColor 40px,
-              currentColor 41px
-            )`,
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section className="relative py-14 lg:py-20 bg-white text-black">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
-        <div
-          className={`mb-10 lg:mb-12 transition-all duration-700 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
-        >
-          <h2 className="text-4xl lg:text-6xl font-display tracking-tight">
+        <div className="mb-10 lg:mb-12">
+          <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[#0A5CF0] text-5xl sm:text-6xl lg:text-7xl">
             Connecting ideas
             <br />
-            <span className="text-background/50">to opportunity.</span>
+            to opportunity.
           </h2>
-          <p className="mt-6 text-lg text-background/70 max-w-2xl leading-relaxed">
-            TG MATH brings founders, researchers, public institutions, and industry
-            closer together—providing incubation, co-working spaces, GPU compute,
-            curated datasets, masterclasses, and pilot pathways under one roof.
+          <p className="mt-8 max-w-3xl text-base lg:text-lg leading-snug text-black">
+            TG MATH brings founders, researchers, public institutions, and
+            industry closer together—providing incubation, co-working spaces,
+            GPU compute, curated datasets, masterclasses, and pilot pathways
+            under one roof.
           </p>
         </div>
 
-        {/* 3x2 Animated Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-background/15 border border-background/15">
-          {services.map((service, index) => {
-            const active = activeIndex === index;
-            return (
-              <a
-                key={service.name}
-                href={service.href}
-                onMouseEnter={() => setActiveIndex(index)}
-                className={`text-left bg-foreground p-8 lg:p-10 transition-all duration-500 group flex flex-col justify-between ${
-                  active ? "opacity-100" : "opacity-60 hover:opacity-90"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="font-display text-3xl text-background/40">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className="w-2 h-2 rounded-full bg-background/30 data-[active=true]:bg-green-400"
-                      data-active={active}
-                    />
-                  </div>
-                  <h3 className="text-2xl lg:text-3xl font-display mb-3 group-hover:translate-x-1 transition-transform duration-300">
-                    {service.name}
-                  </h3>
-                  <p className="text-background/70 leading-relaxed mb-6">
-                    {service.detail}
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-background/60 uppercase tracking-wider">
-                    {service.tag}
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+        {/* 3x2 grid */}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <Link
+              key={service.name}
+              href={service.href}
+              className="group flex flex-col justify-between rounded-lg border-2 border-[#0A5CF0] bg-white p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CF0]"
+            >
+              <div>
+                <div className="flex items-start justify-between">
+                  <span className="font-sans text-4xl lg:text-[2.6rem] font-bold leading-none tracking-tight text-black">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#0A5CF0]"
+                  />
                 </div>
+                <h3 className="mt-6 font-sans text-2xl lg:text-[1.75rem] font-bold leading-[1.15] tracking-tight text-black">
+                  {service.name}
+                </h3>
+                <p className="mt-4 text-base lg:text-lg leading-snug text-black">
+                  {service.detail}
+                </p>
+              </div>
 
-                <div className="mt-8 h-px bg-background/15 overflow-hidden">
-                  {active && (
-                    <div
-                      className="h-full bg-background w-0"
-                      style={{
-                        animation: "progress 2.2s linear forwards",
-                      }}
-                    />
-                  )}
-                </div>
-              </a>
-            );
-          })}
+              <div className="mt-8">
+                <span className="inline-flex items-center gap-1.5 font-mono text-sm lg:text-base font-bold uppercase tracking-wide text-[#0A5CF0]">
+                  {service.tag}
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={2.5}
+                  />
+                </span>
+                <div className="mt-3 h-0.5 w-full bg-[#0A5CF0]" />
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes progress {
-          from {
-            width: 0%;
-          }
-          to {
-            width: 100%;
-          }
-        }
-      `}</style>
     </section>
   );
 }
