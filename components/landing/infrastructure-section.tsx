@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -40,7 +43,19 @@ const services = [
   },
 ];
 
+const FILL_MS = 2200;
+
 export function InfrastructureSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Move to the next card once the current card's line has filled.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % services.length);
+    }, FILL_MS);
+    return () => clearTimeout(timer);
+  }, [activeIndex]);
+
   return (
     <section className="relative py-14 lg:py-20 bg-[#FAFAF9] text-[#00085F]">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
@@ -65,6 +80,8 @@ export function InfrastructureSection() {
             <Link
               key={service.name}
               href={service.href}
+              onMouseEnter={() => setActiveIndex(index)}
+              onFocus={() => setActiveIndex(index)}
               className="group flex flex-col justify-between rounded-lg border-2 border-[#3153A0] bg-[#FAFAF9] p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3153A0]"
             >
               <div>
@@ -93,12 +110,30 @@ export function InfrastructureSection() {
                     strokeWidth={2.5}
                   />
                 </span>
-                <div className="mt-3 h-0.5 w-full bg-[#3153A0]" />
+                <div className="mt-3 h-0.5 w-full overflow-hidden bg-[#3153A0]/25">
+                  {activeIndex === index && (
+                    <div className="infra-fill h-full bg-[#00085F]" />
+                  )}
+                </div>
               </div>
             </Link>
           ))}
         </div>
       </div>
+
+      <style>{`
+        @keyframes infra-fill {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+        .infra-fill {
+          width: 0%;
+          animation: infra-fill ${FILL_MS}ms linear forwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .infra-fill { animation: none; width: 100%; }
+        }
+      `}</style>
     </section>
   );
 }
