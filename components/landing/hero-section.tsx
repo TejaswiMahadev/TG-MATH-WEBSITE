@@ -152,8 +152,8 @@ export function HeroSection() {
                 { value: "$2M+", label: "cloud credits disbursed", company: "INFRASTRUCTURE" },
                 { value: "60+", label: "corporate connections", company: "ECOSYSTEM" },
               ].map((stat) => (
-                <div key={`${stat.company}-${i}`} className="flex items-baseline gap-4">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-display">{stat.value}</span>
+                <div key={`${stat.company}-${i}`} className="flex items-center gap-4">
+                  <span className="text-3xl sm:text-4xl lg:text-5xl font-display leading-none">{stat.value}</span>
                   <span className="text-sm text-muted-foreground">
                     {stat.label}
                     <span className="block font-mono text-xs mt-1">{stat.company}</span>
