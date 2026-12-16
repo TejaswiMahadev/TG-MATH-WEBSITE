@@ -61,7 +61,7 @@ export function InfrastructureSection() {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-10 lg:mb-12">
-          <h2 className="font-sans font-bold tracking-[-0.03em] leading-[1.02] text-[#00085F] text-5xl sm:text-6xl lg:text-7xl">
+          <h2 className="font-display tracking-tight text-[#00085F] text-4xl lg:text-6xl">
             Connecting ideas
             <br />
             <span className="text-[#3153A0]">to opportunity.</span>
@@ -85,16 +85,10 @@ export function InfrastructureSection() {
               className="group flex flex-col justify-between rounded-lg border-2 border-[#3153A0] bg-[#FAFAF9] p-6 lg:p-7 min-h-[300px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3153A0]"
             >
               <div>
-                <div className="flex items-start justify-between">
-                  <span className="font-sans text-4xl lg:text-[2.6rem] font-bold leading-none tracking-tight text-[#00085F]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 h-2.5 w-2.5 rounded-full bg-[#3153A0]"
-                  />
-                </div>
-                <h3 className="mt-6 font-sans text-2xl lg:text-[1.75rem] font-bold leading-[1.15] tracking-tight text-[#00085F]">
+                <span className="block font-display text-3xl leading-none text-[#00085F]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-6 font-display text-2xl lg:text-3xl leading-tight text-[#00085F]">
                   {service.name}
                 </h3>
                 <p className="mt-4 text-base lg:text-lg leading-snug text-[#3153A0]">
