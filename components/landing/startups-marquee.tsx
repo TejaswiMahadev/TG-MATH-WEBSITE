@@ -92,7 +92,7 @@ function LogoRow({ items, reverse = false }: { items: Startup[]; reverse?: boole
             {items.map((startup) => (
               <div
                 key={`${copy}-${startup.name}`}
-                className="flex h-24 w-48 shrink-0 items-center justify-center rounded-xl border border-foreground/10 bg-white p-3"
+                className="flex h-24 w-48 shrink-0 items-center justify-center rounded-xl p-3"
               >
                 <img
                   src={startup.logo}

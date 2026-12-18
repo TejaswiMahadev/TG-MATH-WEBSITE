@@ -45,7 +45,7 @@ export const navGroups: NavGroup[] = [
 ];
 
 export const navTabs = [
-  { name: "Startup Directory", href: "/marketplace" },
+  { name: "Marketplace", href: "/marketplace" },
   { name: "Co-working Space", href: "/co-working" },
   { name: "In the News", href: "/media" },
   { name: "Tenders", href: "/tenders" },

@@ -1,26 +1,22 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Heebo, Poppins } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ContactModal } from '@/components/landing/contact-modal'
 import './globals.css'
 
-const instrumentSans = Instrument_Sans({ 
+const heebo = Heebo({
   subsets: ["latin"],
-  variable: '--font-instrument'
+  variable: '--font-heebo',
+  display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({ 
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: "400",
-  variable: '--font-instrument-serif'
+  weight: ["400", "500", "600", "700"],
+  variable: '--font-poppins',
+  display: 'swap',
 });
-
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ["latin"],
-  variable: '--font-jetbrains'
-});
-
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tgmath.org"),
@@ -74,8 +70,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+    <html lang="en" className={`${heebo.variable} ${poppins.variable}`}>
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

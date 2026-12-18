@@ -1,11 +1,30 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Check, ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+
+const sectors = [
+  "Deep Tech",
+  "Enterprise Tech",
+  "Health Tech",
+  "HR Tech",
+  "Ed Tech",
+  "Manufacturing",
+  "Sustainability",
+  "Fin Tech",
+  "Marketing Tech",
+  "Agri Tech",
+  "Legal Tech",
+  "Real Estate",
+  "Consumer Tech",
+] as const;
+
+type Sector = (typeof sectors)[number];
 
 type Startup = {
   name: string;
-  sector?: string;
+  sector: Sector;
   description?: string;
   product?: string;
   founder?: string;
@@ -15,51 +34,85 @@ type Startup = {
 };
 
 const startupLogos: Record<string, string> = {
-  "Shayr Omnichannel Pvt Ltd": "/startups/adya-ai.webp",
+  "90Heal": "/startups/90heal.webp",
+  "Advait Technology Labs Private Limited": "/startups/advait-labs.webp",
+  "Agilean Solutions Private Limited": "/startups/acta.webp",
+  "Andromeida Maritime Solutions Private Limited": "/startups/andromeida-maritime.webp",
+  AppgoLive: "/startups/appgolive.webp",
+  "ARVIS Digital Labs Private Limited": "/startups/automatr.webp",
   "August Devices India Private Limited": "/startups/august-devices.webp",
   "Automaton AI Infosystem Private Limited": "/startups/automaton-ai.webp",
-  "ARVIS Digital Labs Private Limited": "/startups/automatr.webp",
+  "Bizmorphic Research": "/startups/bizmorphic.webp",
+  "Ciberts AI": "/startups/ciberts.webp",
   "Deepnet Labs": "/startups/deepnet-labs.webp",
   "Devorks Solutions Pvt Ltd": "/startups/devorks.webp",
   "Devzery Technologies Pvt Ltd": "/startups/devzery.webp",
+  "DIBR Tech Private Limited": "/startups/agentanalytics.webp",
+  "Digitalfabric Consulting Pvt Ltd": "/startups/digitalfabric.webp",
+  "Drut Technologies": "/startups/corespan-systems.webp",
+  "Eclatansys Information Private Limited": "/startups/eclatansys.webp",
+  "Edgeble AI Technologies Private Limited": "/startups/edgeble.webp",
   Edutechex: "/startups/edutech.svg",
+  "Etalogue Software Private Limited": "/startups/etalogue.webp",
+  "FIO Labs": "/startups/fio-labs.webp",
   Flatmates: "/startups/flatmates.webp",
+  "Futurus FinACE": "/startups/finaceverse.webp",
   "Giggr Technologies Private Limited": "/startups/giggr.webp",
+  "Groat.io": "/startups/groat.webp",
   "Hire plusplus": "/startups/hire-plus-plus.webp",
+  HyperleapAI: "/startups/hyperleap-ai.webp",
+  "Ikonz Studios Private Limited": "/startups/ikonz.webp",
+  "IL TalentFarm LLP": "/startups/talentfarm.webp",
+  "Indo Euro Synchronisation Pvt Ltd": "/startups/indo-euro-synchronisation.webp",
+  "Jivica AI": "/startups/jivica-ai.webp",
+  "Kaashyap Energy Infrastructures Private Limited": "/startups/kaashyap-energy.webp",
+  "KISAI Technologies Private Limited": "/startups/kis-ai.webp",
+  "Legal Byte": "/startups/legal-byte.webp",
+  "LeverLattice Innovations Private Limited": "/startups/vishwa-ai.webp",
+  "Loop Reality Private Limited": "/startups/perspect-ai.webp",
+  "Leeza App": "/startups/leeza.webp",
+  "Makonis AI Solutions Pvt Ltd": "/startups/makonis-ai.webp",
+  "Meeami Technologies": "/startups/meeami.webp",
+  "Meridian Data Labs": "/startups/meridian-data-labs.webp",
+  "Metabrix Labs": "/startups/metabrix-labs.webp",
+  "Monitra Healthcare Private Limited": "/startups/monitra-healthcare.webp",
+  "Nagent.AI": "/startups/nagent-ai.webp",
+  "NicheBrains India Private Limited": "/startups/nichebrains.webp",
+  "NRI PelliGola": "/startups/nri-pelligola.webp",
   "OnFinance AI": "/startups/onfinance.webp",
+  PeoplePilot: "/startups/peoplepilot.webp",
+  "Perceptyne Technologies Pvt Ltd": "/startups/perceptyne.webp",
+  "Piatrika Biosystems Pvt Ltd": "/startups/piatrika-biosystems.webp",
+  "Powerics Private Limited": "/startups/powerics.webp",
   "ProFinTech Technologies Pvt Ltd": "/startups/profintech.webp",
-  "Quadric Information Technology Pvt Ltd": "/startups/quadricit.webp",
+  "Providentia Labs Private Limited": "/startups/aihyr.webp",
+  "Proxzar IT Automation": "/startups/proxzar.webp",
   "Qclairvoyance Quantum Labs Pvt Ltd": "/startups/quantum-labs.webp",
+  "Quadric Information Technology Pvt Ltd": "/startups/quadricit.webp",
+  Quipu: "/startups/quipu.webp",
   "Rava Digital Solutions Private Ltd": "/startups/rava-ai.webp",
+  "ReNote AI Private Limited": "/startups/renote-ai.webp",
+  "Revrr Technologies Pvt Ltd": "/startups/revrr.webp",
   "Salubrity Health": "/startups/salubrity-health.webp",
   "Set V Global Healthcare Technologies": "/startups/set-v-global.webp",
+  "Shayr Omnichannel Pvt Ltd": "/startups/adya-ai.webp",
+  "Smartail Private Limited": "/startups/smartail.webp",
+  "SmartTrak AI Technologies Private Limited": "/startups/smarttrak-ai.webp",
   Sunfox: "/startups/sunfox.webp",
-  "IL TalentFarm LLP": "/startups/talentfarm.webp",
+  "Supervised Learning AI Solutions OPC Pvt Ltd": "/startups/supervised-learning.webp",
+  "Technocrats Horizons": "/startups/technocrats-horizons.webp",
   "Torqoise Technologies Private Limited": "/startups/torqoise.webp",
+  "TrayamBhu Tech Solutions Private Limited": "/startups/trst01.webp",
+  "Twilight IT Professionals Private Limited": "/startups/doctorite.webp",
   "Vaidya Megha": "/startups/vaidhyamegha.webp",
 };
-
-const allStartupLogoFiles = [
-  "ac-cademy.webp", "adya-ai.webp", "aegisops.webp", "alagram.webp", "alpha.webp",
-  "ambernova-ai.webp", "arion.webp", "artizellar.webp", "artyem-care.webp", "attentions.webp",
-  "audic-labs.webp", "augsidius.webp", "august-devices.webp", "automaton-ai.webp", "automatr.webp",
-  "brain-o-vision.webp", "chitral-ai.webp", "contexta-health.webp", "deepnet-labs.webp", "devorks.webp",
-  "devzery.webp", "edutech.svg", "english-gurukul.webp", "ethertech-innovations.webp", "flatmates.webp",
-  "fn7.webp", "giggr.webp", "glymph-tech.webp", "hazel-communications.webp", "hire-plus-plus.webp",
-  "hirelexa.webp", "jobs-iq.webp", "katha.webp", "keyspark-technologies.webp", "kofuku.webp",
-  "lexworth.webp", "madmonk.webp", "neuralix.webp", "oded.webp", "onfinance.webp",
-  "pragya-cyber.webp", "profintech.webp", "quadricit.webp", "quantum-labs.webp", "quantum-school-of-ai.webp",
-  "raamah.webp", "rava-ai.webp", "rects-ai.webp", "replaice.webp", "salubrity-health.webp",
-  "savemom.webp", "scopoid.webp", "scout7-ai.webp", "sentraauth.webp", "set-v-global.webp",
-  "sunfox.webp", "swinfy.webp", "talentfarm.webp", "the-ai-school.webp", "torqoise.webp",
-  "vaidhyamegha.webp", "wizards-tech-global.webp", "zingaro-ai.webp",
-];
 
 const startups: Startup[] = [
   {
     name: "DIBR Tech Private Limited",
+    sector: "Deep Tech",
     description:
-      "Multi Cloud Data Digital Assistant (Autonomous Agent Analytics) — a deeptech B2B product.",
+      "DIBR Tech develops AgentAnalytics.AI, an enterprise platform for searching business data and building AI workflows. WaveflowDB combines semantic and exact-match retrieval across sources such as documents, spreadsheets, and databases. Teams can query indexed material in plain language or with a SQL-like query language. Waveflow Studio provides a visual environment for designing and orchestrating workflows that use that data, with private and multi-cloud deployment options.",
     product: "AnalyticsGPt io",
     founder: "Ranjan Relan",
     businessModel: "B2B",
@@ -68,8 +121,9 @@ const startups: Startup[] = [
   },
   {
     name: "Drut Technologies",
+    sector: "Deep Tech",
     description:
-      "Founded in 2018 by a proven cloud data center development team, Drut Technologies is redefining data center efficiency through photonics and software-defined approaches, with an all-optical switch deployed at hyperscaler data centers, demonstrated PCIe-over-Photonics in 2020, and the Drut DynamicXcelerator Fabric platform now in its second generation.",
+      "Drut Technologies, now operating as Corespan Systems, develops infrastructure that lets data centers pool and assign computing resources through software. Its DynamicXcelerator fabric and photonic components connect resources across systems using optical links. The product portfolio spans fabric interface cards, photonic resource units, and orchestration software for assembling and managing infrastructure for AI and other demanding workloads.",
     product: "Fabric Interface Cards (iFIC, tFIC), Photonic Resource Unit (PRU), Drut Software Platform (DSP)",
     founder: "Jitender Miglani",
     businessModel: "B2B",
@@ -78,8 +132,9 @@ const startups: Startup[] = [
   },
   {
     name: "Deep Element Information Technologies Private Limited",
+    sector: "Deep Tech",
     description:
-      "Tejas is a vector search engine optimized for cost when the volume of data becomes high (higher than 100 million data points).",
+      "Deep Element develops Tejas Vector Search for organizations that need to search large collections of vector embeddings. The engine is designed to control search infrastructure costs as indexes grow past 100 million records. Vector search lets applications retrieve items by similarity, supporting uses such as semantic search across large collections.",
     product: "Tejas Vector Search",
     founder: "Vishwajeet Singh",
     businessModel: "B2B",
@@ -88,18 +143,19 @@ const startups: Startup[] = [
   },
   {
     name: "Deepnet Labs",
+    sector: "Deep Tech",
     description:
-      "DeepSearch is a conversational dashboard and analytics platform that integrates structured and unstructured data from various sources, enabling natural language querying and intelligent co-pilot workflows to streamline analysis and deliver actionable insights.",
+      "Deepnet Labs develops DeepSearch, a conversational analytics platform that combines structured data with unstructured material. Users can ask questions in natural language and explore results through a dashboard. The platform pairs that interface with AI-assisted workflows so analysts and business teams can investigate questions spanning multiple sources.",
     product: "DeepSearch",
     founder: "Waeez Ahmed",
     businessModel: "B2B",
-    subSector: "Enterprise, Data Operations",
     website: "https://deepnetlabs.com/",
   },
   {
     name: "Giggr Technologies Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "Provider of an enterprise collaboration platform for innovation management, fusing data, talent, materials, capital, and infrastructure with cognitive intelligence to help organize workforces and workplaces.",
+      "Giggr builds enterprise software for organizing work, people, and workplace resources around innovation and day-to-day operations. Its platform brings together data about talent, infrastructure, materials, and capital to help teams coordinate work across functions. Giggr also runs programs for developing and testing ideas, including hackathons and structured projects that take a proposal through to a proof of concept.",
     product: "Giggr",
     founder: "Siddharth Patel",
     businessModel: "B2B2C",
@@ -108,8 +164,9 @@ const startups: Startup[] = [
   },
   {
     name: "Quipu",
+    sector: "Deep Tech",
     description:
-      "An AI-powered unified data intelligence platform that contextualizes enterprise data with identity graphs, powering context-aware AI agents with secure data access and democratizing insights through natural language data discovery.",
+      "Quipu builds a data layer that gives business entities such as products, machines, or facilities a live state, a history of events, and relationships to other entities. Its knowledge twin combines an entity graph with a record of how the entity changes over time. Applications and AI agents can query that context to understand what happened, trace related events, and answer questions using enterprise data.",
     product: "Quipu",
     founder: "Naren Meadam",
     businessModel: "B2B",
@@ -118,8 +175,9 @@ const startups: Startup[] = [
   },
   {
     name: "Ikonz Studios Private Limited",
+    sector: "Deep Tech",
     description:
-      "Effortlessly generate video content for creators, agencies, and brands through a smart Q&A interface where they can request specific video content.",
+      "Ikonz develops AI-generated video and interactive digital experiences for creators, agencies, brands, and enterprises. Its video concept lets teams describe the content they want through a question-and-answer interface. Its broader work includes conversational agents, digital avatars, and holographic interfaces that can provide real-time assistance in settings such as customer service and education.",
     product: "Ikonz",
     founder: "Abhinav Varma",
     businessModel: "B2B",
@@ -128,8 +186,9 @@ const startups: Startup[] = [
   },
   {
     name: "Inception R & D Operations",
+    sector: "Deep Tech",
     description:
-      "Utilizes AutoML to analyze e-commerce data and deliver real-time insights and recommendations through an inbuilt bot.",
+      "Inception R & D Operations developed Bicycle to help e-commerce teams analyze operational data. It uses automated machine learning to surface insights and recommendations, with a built-in bot that makes results available conversationally. The product was designed to give teams timely feedback from their e-commerce data.",
     product: "Bicycle",
     founder: "Rajiv",
     businessModel: "B2B",
@@ -138,7 +197,9 @@ const startups: Startup[] = [
   },
   {
     name: "NRI PelliGola",
-    description: "AI matchmaker (webapp and mobile app) for Indian arranged marriages.",
+    sector: "Consumer Tech",
+    description:
+      "NRI PelliGola is a web and mobile matchmaking service for people looking for an Indian arranged marriage. It uses AI to help users discover potential matches through the app, with a focus on the needs of the Indian diaspora.",
     product: "NRI PelliGola",
     founder: "Santosh Tandrothu",
     businessModel: "B2B",
@@ -147,8 +208,9 @@ const startups: Startup[] = [
   },
   {
     name: "Meeami Technologies",
+    sector: "Deep Tech",
     description:
-      "Focuses on improving audio clarity, noise cancellation, personalized voice recognition, and spatial audio.",
+      "Meeami Technologies builds audio processing tools for clearer conversations and more immersive sound. Its products address background noise, competing voices, acoustic echo, and speech dropouts. It also develops speaker identification and extraction, spatial audio, and beamforming for multi-microphone devices. The technology serves applications such as contact centers, consumer electronics, automotive audio, and communications software.",
     product: "MVNS",
     founder: "Naveen Krishna",
     businessModel: "B2B",
@@ -157,8 +219,9 @@ const startups: Startup[] = [
   },
   {
     name: "Meridian Data Labs",
+    sector: "Deep Tech",
     description:
-      "Specializes in IoT data management, cloud migration, and data analytics solutions to enhance business operations and decision-making processes.",
+      "Meridian Data Labs helps organizations collect, manage, and analyze data from connected devices. Its work covers IoT data management, cloud migration, and analytics, including geospatial data. These services help teams bring sensor and operational data into environments where they can use it for monitoring and decisions.",
     founder: "Soma Sekhar Vedantam",
     businessModel: "B2G, B2B2C",
     subSector: "IoT, AI, Geospatial",
@@ -166,8 +229,9 @@ const startups: Startup[] = [
   },
   {
     name: "Metabrix Labs",
+    sector: "Deep Tech",
     description:
-      "Generates 3D images from a single 2D picture or prompt, with applications in gaming and virtual try-ons.",
+      "Metabrix Labs has worked on generating 3D representations of objects or people from a single 2D image or a text prompt. The technology has applications in game asset creation and virtual try-ons. The company currently showcases Ultron AI, a separate real-time experience that combines visual input with spoken interaction.",
     product: "Ultron AI",
     founder: "Pratik",
     businessModel: "B2B2C",
@@ -176,8 +240,9 @@ const startups: Startup[] = [
   },
   {
     name: "Pascalcase Software Private Limited",
+    sector: "Deep Tech",
     description:
-      "Builds SaaS products using AI and other Microsoft technologies such as Dynamics 365, Power Platform, and Azure.",
+      "Pascalcase Software builds SaaS products that combine AI with Microsoft business and cloud tools. Its development work draws on Dynamics 365 for business applications, Power Platform for low-code development and automation, and Azure for cloud infrastructure. Pascalcase AI is the product listed for this entry.",
     product: "Pascalcase AI",
     founder: "Satish Reddy",
     businessModel: "B2B2C",
@@ -186,8 +251,9 @@ const startups: Startup[] = [
   },
   {
     name: "Predictml AIDATATech Pvt Ltd",
+    sector: "Deep Tech",
     description:
-      "A document custom chatbot suite that lets users upload data and perform answer retrieval, plus an interview bot that prompts questions on a selected subject and adjusts difficulty based on answers.",
+      "PredictML develops a document chatbot suite that lets users upload files or connect other data sources and ask questions about the material. Its separate Interview Bot presents questions on a chosen subject and adjusts the difficulty in response to the user's answers. The two tools address document lookup and adaptive interview practice.",
     product: "Chatbots",
     founder: "Prabha Sunder",
     businessModel: "B2C",
@@ -196,13 +262,20 @@ const startups: Startup[] = [
   },
   {
     name: "Pushpaktech Private Limited",
+    sector: "Deep Tech",
     description:
-      "Object detection models with tracking and an application platform that deploys specific solutions through existing CCTV camera setups, typically in a week, over IP or analog cameras.",
+      "Pushpaktech builds AI video analytics for existing CCTV and video management systems. Its computer vision models detect and track objects and events in video feeds, with edge processing for applications that need quick alerts. Teams can use dashboards, reports, and workflow notifications for tasks such as workplace safety monitoring, people counting, and traffic management.",
+    product: "Object Detection Platform",
+    founder: "Raj Samala, Anurag",
+    businessModel: "B2B",
+    subSector: "Computer Vision",
+    website: "https://www.pushpak.ai/",
   },
   {
     name: "Revrr Technologies Pvt Ltd",
+    sector: "Deep Tech",
     description:
-      "RevSec provides end-to-end security for the generative AI era, including LLM monitoring and observability, real-time detection and alerting, and shadow AI discovery.",
+      "Revrr Technologies developed RevSec to help organizations monitor the use of generative AI across their systems. It gives teams visibility into language model activity and alerts them when its monitoring detects an issue. It also helps organizations discover shadow AI, such as tools used outside approved or inventoried workflows.",
     product: "RevSec",
     founder: "Jayanth Meka",
     businessModel: "B2B",
@@ -211,8 +284,9 @@ const startups: Startup[] = [
   },
   {
     name: "Setuserv Informatics Private Limited",
+    sector: "Deep Tech",
     description:
-      "Builds Setubot (a ChatGPT-like assistant that reads PDFs, docs, and websites), Webextract (aggregates product reviews across 110+ e-commerce sites from 30 countries), and Pharmasignals (an AI-powered engine tracking pharmaceutical industry metrics in real time).",
+      "Setuserv develops tools for extracting and analyzing information from documents and the web. Setubot answers questions using material such as PDFs, documents, and webpages. Webextract collects product reviews from e-commerce sites without requiring users to write scraping code. PharmaSignals monitors digital indicators relevant to the pharmaceutical industry through a dedicated analytics interface.",
     product: "Setu Bot, Pharma Signals, Web Extracts",
     founder: "Srikanth Reddy",
     subSector: "SaaS Platform",
@@ -220,8 +294,9 @@ const startups: Startup[] = [
   },
   {
     name: "Andromeida Maritime Solutions Private Limited",
+    sector: "Deep Tech",
     description:
-      "Provides autonomous underwater robots; its Pool-Buddy is an artificially intelligent, human-friendly robot that cleans pools using nanomembranes for cleaning and water treatment.",
+      "Andromeida Maritime Solutions develops autonomous underwater robots. Its Pool-Buddy robot is designed to clean swimming pools and incorporates nanomembranes for filtration and water treatment. The product combines underwater robotics with routine pool maintenance.",
     product: "Pool Buddy",
     founder: "Siddhant Bajpai, Thomas Kuruvila",
     subSector: "Robotics & Drones",
@@ -229,8 +304,9 @@ const startups: Startup[] = [
   },
   {
     name: "OnFinance AI",
+    sector: "Fin Tech",
     description:
-      "NeoGPT, the flagship product, harnesses Generative AI to provide secure, explainable AI agents tailored for the BFSI industry, serving functions like equity research, credit underwriting, regulatory compliance, and wealth advisory for clients including NSE, HDFC Mutual Fund, and ICICI Bank.",
+      "OnFinance AI builds financial services software for banks, asset managers, brokers, and other regulated institutions. Its NeoGPT work focused on domain-specific copilots for tasks including equity research, credit underwriting, wealth advisory, and regulatory compliance. Its current ComplianceOS platform converts regulatory changes into obligations and tasks, connects them to policies, and helps compliance and audit teams assemble evidence. The company also offers tools for investigations and financial research.",
     product: "NeoGPT",
     founder: "Ashutosh",
     businessModel: "B2B",
@@ -239,8 +315,9 @@ const startups: Startup[] = [
   },
   {
     name: "Devzery Technologies Pvt Ltd",
+    sector: "Enterprise Tech",
     description:
-      "Building a single-click workflow automation tool for software testing at the API level, helping companies go live faster with a 99% bug-free rate.",
+      "Devzery helps software teams automate testing at the API level. Its workflow automates repetitive test runs so developers can check how services behave as code changes, flag defects before release, and reduce the amount of manual regression testing. The product is aimed at teams building and releasing API-driven software.",
     product: "Devzery",
     founder: "Hemnaa Subburaj",
     businessModel: "B2B",
@@ -249,8 +326,9 @@ const startups: Startup[] = [
   },
   {
     name: "Qclairvoyance Quantum Labs Pvt Ltd",
+    sector: "Deep Tech",
     description:
-      "A deep-tech startup developing next-generation applications that leverage post-Moore computing architectures, specifically quantum computing hardware.",
+      "Qclairvoyance develops applications for computing architectures beyond conventional semiconductor scaling, with a focus on quantum hardware. Its work explores how quantum systems can be used to run applications designed for these architectures. The directory identifies the product area as quantum applications.",
     product: "Quantum Application",
     founder: "Sai Shankar",
     businessModel: "B2B",
@@ -259,8 +337,9 @@ const startups: Startup[] = [
   },
   {
     name: "Torqoise Technologies Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "An AI suite transforming the hospitality industry — optimizing pricing based on demand and seasonality, analyzing guest feedback, and automating bookings, ads, and outreach, alongside ESG scoring for hotels.",
+      "Torqoise builds an AI suite for hotels and tourism operators. Its tools help teams adjust prices using demand and seasonal patterns, review guest feedback, and automate parts of booking, advertising, and outreach. It also tracks the return on marketing activity and provides a way to assess environmental practices such as waste handling and emissions.",
     product: "Torqoise Agentic AI Suite for Hotels and Tourism",
     founder: "Kaustuv Basak",
     businessModel: "B2B",
@@ -269,8 +348,9 @@ const startups: Startup[] = [
   },
   {
     name: "Perceptyne Technologies Pvt Ltd",
+    sector: "Manufacturing",
     description:
-      "Developer of dual-arm robots with 3D image sensors, articulate hands, and AI-enabled tactile sensing for applications such as product assembly, packaging, and machine tending.",
+      "Perceptyne develops industrial robots for tasks such as assembly, packaging, and loading or unloading machines. Its dual-arm systems use visual and tactile sensing to handle objects, with articulated hands for manipulation. The company offers several robot configurations, including the pr-duo, for production workflows where a robot must work with varied parts or equipment.",
     product: "Dual Arm Robots",
     founder: "Jagga Raju",
     businessModel: "B2B",
@@ -279,8 +359,9 @@ const startups: Startup[] = [
   },
   {
     name: "Agilean Solutions Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "ACTA is a virtual assistant that automates meeting minutes — recording conversations, taking notes, documenting action items, and creating summaries.",
+      "Agilean Solutions develops Acta AI, an assistant that turns meetings into notes, summaries, and action items. It captures conversations so participants can review decisions and follow-up tasks afterward. Its current offering also supports meeting transcription without requiring a separate notetaker bot to join the call.",
     product: "Acta AI",
     founder: "BKP Sarma",
     businessModel: "B2B",
@@ -289,8 +370,9 @@ const startups: Startup[] = [
   },
   {
     name: "ARVIS Digital Labs Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "AutomatR is an end-to-end automation platform with a low-code, natural language designer that automates complex processes in minutes, with pre-built integrations into major apps.",
+      "ARVIS Digital Labs builds AutomatR, a low-code platform for connecting applications and automating business processes. A natural-language design interface and prebuilt connectors help teams assemble multi-step workflows. Those workflows can move data among systems and reduce manual work such as copying records between applications.",
     product: "AutomatR",
     founder: "Venkateshwarlu Kakkireni",
     businessModel: "B2B",
@@ -299,8 +381,9 @@ const startups: Startup[] = [
   },
   {
     name: "AppgoLive",
+    sector: "Enterprise Tech",
     description:
-      "UtilBox is a mobile utility platform providing everyday utility apps as a one-stop solution, so users don't need to install separate apps.",
+      "AppgoLive developed UtilBox, a mobile platform that brings everyday digital utilities into one place. Its approach gives users a single entry point for accessing multiple tools and avoids requiring a separate installation for each supported utility.",
     product: "UtilBox",
     founder: "Shahshikanth Kulala",
     businessModel: "B2C",
@@ -309,18 +392,20 @@ const startups: Startup[] = [
   },
   {
     name: "Automaton AI Infosystem Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "A full-stack AI company building ADVIT Studio, a no-code, self-hosted AI Operations (DLOps/LLMOps) platform that speeds up model development with capabilities for data labeling, management, training, and serving.",
+      "Automaton AI builds ADVIT Studio, a self-hosted, no-code platform for managing deep-learning and language-model development. Developers and data scientists can use it to label and manage datasets, train models, and serve them from one environment. Human reviewers can participate in automated workflows, giving research and engineering teams a way to inspect data and review work during development.",
     product: "ADVIT Studio",
     founder: "Bhushan Muthiyan",
     businessModel: "B2B",
-    subSector: "Deployment Platform",
+    subSector: "Deployment Platform; Business Intelligence",
     website: "https://automatonai.com/",
   },
   {
     name: "Bizmorphic Research",
+    sector: "Deep Tech",
     description:
-      "Simplifies access to research papers, helping researchers and students efficiently find and summarize papers relevant to their needs.",
+      "Bizmorphic Research develops Wisemelon to help students and researchers find and review academic papers. Users can discover publications relevant to a topic and read AI-generated summaries to decide which papers warrant closer reading. The product focuses on the early stages of literature discovery and review.",
     product: "Wisemelon",
     founder: "Mayur",
     businessModel: "B2B2C",
@@ -329,8 +414,9 @@ const startups: Startup[] = [
   },
   {
     name: "Ciberts AI",
+    sector: "Enterprise Tech",
     description:
-      "Builds data bots for business that collect data and apply AI algorithms to clean, analyze, visualize, and make decisions — covering language processing, cognitive analytics, fraud detection, customer support, and social media services.",
+      "Ciberts AI builds data bots that collect, clean, analyze, and visualize business information. The company describes applications in language processing, fraud detection, customer support, and social media analysis. Its Azure and AI services also include infrastructure security and extracting structured information from unstructured text.",
     product: "Cyber Security",
     founder: "Venkateswarulu Maddala",
     businessModel: "B2B2C",
@@ -339,16 +425,18 @@ const startups: Startup[] = [
   },
   {
     name: "Digitalfabric Consulting Pvt Ltd",
+    sector: "Enterprise Tech",
     description:
-      "A boutique research and enterprise governance consulting firm with expertise in ICT service management, digital business strategy, transformational marketing, and emerging technologies.",
+      "Digitalfabric Consulting advises organizations on enterprise governance, ICT service management, digital strategy, marketing transformation, and emerging technology. The firm works across the full course of a project, from researching and designing an initiative to developing the strategy and helping put it into practice. Its clients include large or fast-growing organizations with complex operations.",
     founder: "Ashwin Gaidhani",
     businessModel: "B2B",
     website: "https://digitalfabric.in/",
   },
   {
     name: "Etalogue Software Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "Offers a unique product experience covering all types of work management with minimal administration, with AI recommendations and actions for efficient work management.",
+      "Etalogue develops a work management platform that helps teams organize tasks and activities with less manual administration. It supports different kinds of work in a shared environment and uses AI to suggest recommendations and actions. The platform is intended for teams that want to manage work without creating a separate process for each activity.",
     product: "Etalogue",
     founder: "Shiva Rama Krishna Nyshadham",
     businessModel: "B2B2C",
@@ -357,8 +445,9 @@ const startups: Startup[] = [
   },
   {
     name: "GenZ Technologies",
+    sector: "Enterprise Tech",
     description:
-      "eLLMo is a private LLM equipped with Retrieval-Augmented Generation (RAG) that efficiently retrieves insights from unstructured data while maintaining client privacy, with advanced AI-powered search and multilingual support.",
+      "GenZ Technologies develops eLLMo, a private language model that uses retrieval-augmented generation to answer questions from an organization's own unstructured data. It supports enterprise search, question answering, voice, and multiple languages. The platform can be integrated with existing systems and is designed for deployment on different infrastructure or delivery as a managed service.",
     product: "eLLMo",
     founder: "Karthik Upadrasta",
     businessModel: "B2B",
@@ -367,8 +456,9 @@ const startups: Startup[] = [
   },
   {
     name: "HyperleapAI",
+    sector: "Marketing Tech",
     description:
-      "Offers a seamless AI integration platform with user-friendly tools that facilitate swift AI adoption, elevating productivity and fostering innovation across diverse industries.",
+      "HyperleapAI builds an AI front desk for small businesses. The agent uses a business's own content to answer inquiries on websites, WhatsApp, Instagram, and Facebook Messenger. It can ask follow-up questions to qualify leads, handle bookings when configured with a supported calendar, and send the business a summary for follow-up.",
     product: "HyperleapAI",
     founder: "Gopi Krishna",
     businessModel: "B2B",
@@ -377,8 +467,9 @@ const startups: Startup[] = [
   },
   {
     name: "KISAI Technologies Private Limited",
+    sector: "Enterprise Tech",
     description:
-      "Kis.ai transforms how businesses create, deploy, and manage AI-powered applications, offering access to foundational models, training new models, fine-tuning open-source LLMs, and deterministic code generation.",
+      "KISAI builds a platform for developing, deploying, and managing AI applications. Developers can access foundation models, train models, fine-tune open-source language models, and use tools for deterministic code generation. The company's current positioning emphasizes application development and operations for regulated industries.",
     product: "KIS.AI",
     founder: "Anand Prabhala",
     businessModel: "B2B",
@@ -387,8 +478,9 @@ const startups: Startup[] = [
   },
   {
     name: "LeverLattice Innovations Private Limited",
+    sector: "Fin Tech",
     description:
-      "An easy-to-use AI automation platform for small businesses that handles model selection and training, seamlessly integrating AI into business processes to automate repetitive tasks and improve customer engagement.",
+      "LeverLattice Innovations develops Vishwa AI, a platform for credit and underwriting teams. It supports deal screening, due diligence, underwriting, and ongoing monitoring for lenders such as private credit funds, commercial banks, and real estate lenders. The company has also described earlier work on integrating AI into repetitive workflows for smaller businesses.",
     product: "Vishwai.Ai",
     founder: "Sai Sharan",
     businessModel: "B2C",
@@ -397,8 +489,9 @@ const startups: Startup[] = [
   },
   {
     name: "Nostradamus Technologies Private Limited",
+    sector: "Legal Tech",
     description:
-      "Counsello AI is a SaaS platform that simplifies legal research and document drafting with smart search, summarization, Q&A, legal assistants, and automated drafting tools using NLP and generative AI.",
+      "Nostradamus Technologies develops Counsello AI, a legal research and drafting platform. Its tools combine search, summarization, and question answering to help users navigate legal material. Lawyers and other legal professionals can also use its drafting tools and assistants to prepare initial documents for review.",
     product: "Counsello AI",
     founder: "Mallikarjuna",
     businessModel: "B2C",
@@ -407,8 +500,9 @@ const startups: Startup[] = [
   },
   {
     name: "Quadric Information Technology Pvt Ltd",
+    sector: "Enterprise Tech",
     description:
-      "Trains an AI/ML model on financial reconciliation issues — comparing bank statements and financial records — to identify problems and suggest solutions, alongside a chatbot for finance teams.",
+      "Quadric Information Technology develops Clo Fast to assist finance teams with reconciliation. Its machine-learning approach is designed to identify discrepancies between bank statements and internal records and suggest ways to investigate or resolve them. A conversational interface lets finance staff ask questions about specific reconciliation issues.",
     product: "Clo Fast",
     founder: "Raghu Ram",
     businessModel: "B2B",
@@ -417,7 +511,9 @@ const startups: Startup[] = [
   },
   {
     name: "Rava Digital Solutions Private Ltd",
-    description: "Rava.ai is an AI-powered SaaS platform that enables go-to-market (GTM) strategies for businesses.",
+    sector: "Marketing Tech",
+    description:
+      "Rava Digital Solutions develops Rava AI, subscription software for go-to-market planning. It gives businesses an AI-assisted environment for developing their go-to-market strategy, with a focus on the work involved in taking products or services to market.",
     product: "Rava AI",
     founder: "Kiran Babu",
     businessModel: "B2B",
@@ -426,7 +522,9 @@ const startups: Startup[] = [
   },
   {
     name: "Technocrats Horizons",
-    description: "A resource management, knowledge base management, and employee onboarding platform.",
+    sector: "Enterprise Tech",
+    description:
+      "Technocrats Horizons works on software for organizing internal resources, maintaining knowledge bases, and onboarding employees. These tools help teams centralize operating information and give new hires a consistent way to find materials and get started. The company also provides digital development and technology services.",
     founder: "Tarvinder Singh",
     businessModel: "B2B",
     subSector: "IT Services, B&FC, Home Care, Health Care, Education",
@@ -434,7 +532,9 @@ const startups: Startup[] = [
   },
   {
     name: "Flatmates",
-    description: "AI application to find flatmates using user details and preferences.",
+    sector: "Consumer Tech",
+    description:
+      "Flatmates develops HomeMates AI, a matchmaking tool for people looking for someone to share a home with. It uses personal details and preferences to surface potential flatmates based on compatibility.",
     product: "HomeMates AI",
     founder: "Didigam Pavan",
     businessModel: "B2B2C",
@@ -443,8 +543,9 @@ const startups: Startup[] = [
   },
   {
     name: "Shayr Omnichannel Pvt Ltd",
+    sector: "Enterprise Tech",
     description:
-      "Adya is an ONDC technology provider supporting enterprise customers like HUL, Canara Bank, HSBC, and Aditya Birla to launch apps on ONDC across retail, financial services, logistics, and mobility.",
+      "Shayr Omnichannel develops Adya, a technology provider for India's Open Network for Digital Commerce, or ONDC. It helps enterprises launch applications that take part in the network in areas including retail, finance, logistics, and mobility. Its work covers applications for buyers and sellers as well as grievance handling and financial services.",
     product: "Adya",
     founder: "Shayak Muzmuder",
     businessModel: "B2B",
@@ -453,8 +554,9 @@ const startups: Startup[] = [
   },
   {
     name: "Makonis AI Solutions Pvt Ltd",
+    sector: "Health Tech",
     description:
-      "MakoPlus streamlines appointment scheduling to optimize doctors' time and support documentation, giving patients direct digital access to health records, designed for easy tablet use in clinical environments.",
+      "Makonis AI Solutions develops MakoPlus for clinical scheduling and documentation. The software helps doctors manage appointments, review patient complaints, and work with records from a tablet in clinical settings. Patients can access their health records digitally, while clinicians can use the same workflow to organize information from visits.",
     product: "Mako Plus",
     founder: "Krishna Samanth Lella",
     businessModel: "B2B",
@@ -463,7 +565,9 @@ const startups: Startup[] = [
   },
   {
     name: "Monitra Healthcare Private Limited",
-    description: "Provides remote cardiac monitoring services.",
+    sector: "Health Tech",
+    description:
+      "Monitra Healthcare develops upBeat for remote, continuous cardiac monitoring. Its Holter monitoring service records heart activity outside a clinic so clinicians can review patterns over an extended period. The company provides services for both patients and care teams using ambulatory cardiac monitoring.",
     product: "UpBeat",
     founder: "Aparna Bhogu, Ravi Bhogu",
     businessModel: "B2B",
@@ -472,8 +576,9 @@ const startups: Startup[] = [
   },
   {
     name: "Salubrity Health",
+    sector: "Health Tech",
     description:
-      "A Discord chatbot that analyzes food photos to provide personalized nutrition insights, expert advice, and community support for those seeking healthier hair.",
+      "Salubrity Health develops a wellness service focused on nutrition and hair care. Its Discord chatbot accepts food photos and uses them to provide nutrition insights. The service also brings together expert guidance and community support for people seeking to understand how their eating habits relate to hair wellness.",
     product: "Salubrity Health",
     founder: "K. Varun Kumar",
     businessModel: "B2B2C",
@@ -482,8 +587,9 @@ const startups: Startup[] = [
   },
   {
     name: "Set V Global Healthcare Technologies",
+    sector: "Health Tech",
     description:
-      "SETV.W AI integrates with existing medical imaging equipment to provide precise, real-time analysis and personalized treatment plans, reducing diagnostic errors and time for patients, doctors, and radiologists.",
+      "Set V Global Healthcare Technologies develops SETV.W AI, which is designed to work with existing medical imaging equipment. The software is intended to analyze imaging information in real time and support clinicians as they review results and consider treatment options. It is designed for use in existing radiology workflows.",
     product: "SETV",
     founder: "Vaibhav Ram",
     businessModel: "B2B2C",
@@ -491,8 +597,9 @@ const startups: Startup[] = [
   },
   {
     name: "Twilight IT Professionals Private Limited",
+    sector: "Health Tech",
     description:
-      "A behavioral health solution designed to support practitioners across settings in delivering whole-person care with minimal disruption to existing workflows.",
+      "Twilight IT Professionals develops Doctorite, a behavioral health product designed around the workflows of practicing clinicians. The company describes its approach as helping practitioners in different settings coordinate whole-person care while fitting into the processes they already use.",
     product: "Doctorite",
     founder: "Rajani Kasu",
     subSector: "Behavioural Health",
@@ -500,8 +607,9 @@ const startups: Startup[] = [
   },
   {
     name: "Vaidya Megha",
+    sector: "Health Tech",
     description:
-      "A healthcare technology company developing data-driven tools for clinical research, diagnostics, and patient management, with a presence in India and the United States across cloud, AI, and software solutions for healthcare.",
+      "Vaidya Megha develops healthcare technology for clinical research, diagnostics, and patient management. Its work combines cloud infrastructure, data tooling, and AI-enabled software tailored to healthcare organizations. The company describes operating in India and the United States and collaborating with hospitals, research institutions, and technology providers.",
     product: "BI Mrigator",
     founder: "Y. Gopi Chand",
     businessModel: "B2B2C",
@@ -510,8 +618,9 @@ const startups: Startup[] = [
   },
   {
     name: "Sunfox",
+    sector: "Health Tech",
     description:
-      "Developer of a portable ECG solution — a lightweight, pocket-sized device for the early detection and effective management of heart conditions.",
+      "Sunfox develops portable electrocardiogram devices for capturing heart rhythm readings outside a conventional clinic setup. Its pocket-sized approach is designed to make ECG recording more accessible for people and healthcare teams that need a compact device. The readings can support clinical assessment and follow-up.",
     founder: "Rajat Jain",
     businessModel: "B2C",
     subSector: "Medical Devices & Equipment",
@@ -519,8 +628,9 @@ const startups: Startup[] = [
   },
   {
     name: "Devorks Solutions Pvt Ltd",
+    sector: "HR Tech",
     description:
-      "Spryple delivers affordable, simple HR solutions for SMEs across three products: Spryple Lite (mobile attendance with AI face recognition and payroll), Spryple HR (full employee lifecycle management), and Spryple CRM (field force tracking and reporting).",
+      "Devorks Solutions develops Spryple, a suite of HR, payroll, and field operations tools for small and midsize businesses. Spryple Lite covers mobile attendance, facial recognition, geofencing, and payroll. Spryple HR adds leave management and tools for the employee lifecycle from onboarding to separation. Spryple CRM supports field staff location, customer visit updates, payroll integration, and activity reporting.",
     product: "SprypleHR",
     founder: "Venkateswarlu Boora",
     businessModel: "B2B",
@@ -529,8 +639,9 @@ const startups: Startup[] = [
   },
   {
     name: "Loop Reality Private Limited",
+    sector: "HR Tech",
     description:
-      "A high-volume hiring platform using games and video assessments; its product perspect.ai offers a mobile platform with AI proctoring capability without requiring any app download.",
+      "Loop Reality develops Perspect AI for high-volume hiring. It uses game-based and video assessments to help employers evaluate candidates consistently at scale. Candidates can complete assessments on a mobile device without installing a dedicated app, and recruiting teams can use the results during screening.",
     product: "perspect.ai",
     founder: "Jignesh",
     businessModel: "B2B",
@@ -539,8 +650,9 @@ const startups: Startup[] = [
   },
   {
     name: "NicheBrains India Private Limited",
+    sector: "HR Tech",
     description:
-      "A consulting platform for SMEs, connecting them with experts such as independent consultants, freelance business experts, and CXO-level advisors.",
+      "NicheBrains connects small and midsize businesses with independent consultants, freelance specialists, and experienced executives. The platform helps companies find external expertise for specific business problems or growth projects, from advisory work to digital transformation.",
     product: "NicheBrains",
     founder: "Lakshmi Moorthy K",
     businessModel: "B2B",
@@ -548,7 +660,9 @@ const startups: Startup[] = [
   },
   {
     name: "Providentia Labs Private Limited",
-    description: "An AI-powered talent identification platform.",
+    sector: "HR Tech",
+    description:
+      "Providentia Labs develops AI.HYR for recruiting teams that need to identify and screen candidates. The platform supports resume screening and automated interviews, giving recruiters a way to review applicants before moving them to the next stage. Its tools are intended to support hiring workflows that handle many applications.",
     product: "AI.HYR",
     founder: "Nishtha Rohatgi",
     businessModel: "B2B",
@@ -557,8 +671,9 @@ const startups: Startup[] = [
   },
   {
     name: "Hire plusplus",
+    sector: "HR Tech",
     description:
-      "A cloud-based applicant tracking system for the tech sector, using AI for applicant aggregation, shortlisting, and skills verification, with tools for sourcing, resume parsing, and interview tracking.",
+      "Hire plusplus builds a cloud applicant tracking platform for technology recruitment. It helps teams aggregate applications, parse resumes, shortlist candidates, and check skills. Recruiters can also source candidates, run or track interviews and assessments, and use recruiting assistance to coordinate the process.",
     product: "Hire++",
     founder: "Piyush Raj Akhouri, Sravan Akhil Madira, Shobhit Prakash",
     businessModel: "B2B",
@@ -567,7 +682,9 @@ const startups: Startup[] = [
   },
   {
     name: "Indo Euro Synchronisation Pvt Ltd",
-    description: "Upskilling startup employees, students, and corporate employees between the ages of 12 and 35.",
+    sector: "Ed Tech",
+    description:
+      "Indo Euro Synchronisation provides education and upskilling programs for students and for employees at startups and established companies. Its programs serve learners at different stages, from school-age participants to early-career professionals, and the organization also works on international education opportunities.",
     product: "AI School",
     founder: "Srinath Reddy Ganta",
     businessModel: "B2B, B2C",
@@ -576,8 +693,9 @@ const startups: Startup[] = [
   },
   {
     name: "IL TalentFarm LLP",
+    sector: "Ed Tech",
     description:
-      "An AI-enabled platform letting students solve industry-sourced problem statements with mentor support, generating insights that help employers make hiring decisions based on learning behaviour and personality traits.",
+      "TalentFarm connects students with practical problems sourced from industry and mentors who help them work through those projects. Its platform examines how learners progress, using signals from their project work to offer timely recommendations and support. Employers can use the resulting evidence of learning behavior and problem-solving when evaluating candidates.",
     product: "Talent Farm",
     founder: "Sudarsan Thyagarajan",
     businessModel: "B2B2C",
@@ -586,8 +704,9 @@ const startups: Startup[] = [
   },
   {
     name: "Naavi",
+    sector: "Ed Tech",
     description:
-      "A personalized path engine for education and careers, guiding individuals based on their passion using data on education-related trajectories, similar to a navigation tool for career decisions.",
+      "Naavi is a personalized education and career navigation platform. It uses information about education pathways and changes in the world of work to help users connect their interests with relevant institutions, industries, and career options. The platform is intended to help learners understand the steps between what they want to do and the opportunities available to them.",
     product: "Naavi Network",
     founder: "Aditya AS",
     businessModel: "B2B2C",
@@ -596,8 +715,9 @@ const startups: Startup[] = [
   },
   {
     name: "Supervised Learning AI Solutions OPC Pvt Ltd",
+    sector: "Ed Tech",
     description:
-      "Started as an edutech company in 2018 training data science talent, now building an AI-based product for content creators and social media influencers under the brand Avani.ai.",
+      "Supervised Learning began by teaching data science and developing talent for its own product teams. Alongside that education work, the company has described developing a data and AI product for content creators and social media influencers under the Avani.ai brand.",
     product: "Growngage / GuageEngage",
     founder: "Prudhvi P",
     businessModel: "B2C",
@@ -606,8 +726,9 @@ const startups: Startup[] = [
   },
   {
     name: "90Heal",
+    sector: "Ed Tech",
     description:
-      "A mobile application focused on undergraduate student mental health and academics, tracking AI-generated reports for colleges, offering QPR support and mock interviews as part of an AI success coach package.",
+      "90Heal develops AI Success Coach, a mobile app for undergraduates preparing for campus placements. It offers mock interviews with feedback on communication and technical knowledge, guidance for academic projects, and tools for tracking progress. The broader program also includes student well-being check-ins, reports for participating colleges, and support through the Question, Persuade, Refer (QPR) training framework.",
     product: "90heal",
     founder: "Sumalatha Naredla",
     businessModel: "B2B2C",
@@ -616,8 +737,9 @@ const startups: Startup[] = [
   },
   {
     name: "Smartail Private Limited",
+    sector: "Ed Tech",
     description:
-      "DeepGrade is an AI product that grades handwritten student answer papers, extracting handwritten text and providing in-depth analysis across subjects like English, science, social studies, and math.",
+      "Smartail develops DeepGrade to help educators assess handwritten student work. Schools scan papers and associate them with students, then the platform extracts the handwriting, supports grading, and produces reports educators can review. The product covers subjects including English, science, social studies, and mathematics.",
     product: "Deepgrade",
     founder: "Aslam Sherieff Jahir Basha",
     businessModel: "B2B",
@@ -625,8 +747,9 @@ const startups: Startup[] = [
   },
   {
     name: "August Devices India Private Limited",
+    sector: "Manufacturing",
     description:
-      "Manufactures AI surveillance and conference cameras, along with other electronics manufacturing and AI-based software solutions.",
+      "August Devices develops electronics and AI-enabled software for camera systems. Its work includes surveillance and conferencing cameras, with computer vision and image processing applied to captured video. The company also undertakes other electronics manufacturing and related software development.",
     product: "Alpha, Workspace",
     founder: "Surya Vamsi",
     businessModel: "B2B2C",
@@ -635,8 +758,9 @@ const startups: Startup[] = [
   },
   {
     name: "Deep Grid",
+    sector: "Manufacturing",
     description:
-      "DeepGrid Semi designs and manufactures domain-specific accelerators for vision and AI edge applications, including the DGRID-SoC and RadarGrid, a non-contact predictive maintenance technology.",
+      "Deep Grid develops domain-specific chips for edge computer vision and AI, including its DGRID system-on-chip. Its RadarGrid work uses non-contact sensing for predictive maintenance. That approach lets industrial teams monitor equipment without mounting conventional vibration sensors directly on the machinery.",
     product: "RadarGrid",
     founder: "Aravind Prasad",
     businessModel: "B2B",
@@ -645,7 +769,9 @@ const startups: Startup[] = [
   },
   {
     name: "Edgeble AI Technologies Private Limited",
-    description: "Pre-trained AI accelerator modules that enhance smart device speed and reliability for faster decision-making.",
+    sector: "Manufacturing",
+    description:
+      "Edgeble AI Technologies develops hardware and software for running computer vision and physical AI on devices. Its work includes neural processing modules and accelerator hardware, along with a runtime designed to check and correct outputs on-device. These components are intended for applications that need local processing and timely decisions.",
     product: "Neural Compute Board",
     founder: "Jagannadha Sutradharudu Teki",
     businessModel: "B2B2C",
@@ -654,8 +780,9 @@ const startups: Startup[] = [
   },
   {
     name: "Vaow Energy Private Limited",
+    sector: "Sustainability",
     description:
-      "Advances the EV industry with predictive AI solutions for battery health monitoring, risk assessment, and maintenance predictions.",
+      "Vaow Energy develops predictive analytics for electric vehicle batteries. Its tools monitor battery health, assess risks, and forecast maintenance needs, helping operators plan service using information about battery condition.",
     product: "VAOW Vehicle Intelligence Platform",
     founder: "Kshitij Anilkumar",
     businessModel: "B2B",
@@ -664,8 +791,9 @@ const startups: Startup[] = [
   },
   {
     name: "Coral Innovations Pvt Ltd",
+    sector: "Sustainability",
     description:
-      "An AI-powered meter reading, billing, and bill optimization SaaS platform offering 100% accurate billing from any smartphone, letting consumers self-generate utility bills and get savings insights.",
+      "Coral Innovations develops a utility billing platform that uses smartphone-based meter reading. It converts readings into billing information and gives utilities tools for issuing bills. The company also describes a consumer workflow for generating utility bills and examining usage for possible savings.",
     product: "Self Meter Read App",
     founder: "Sikernder Reddy",
     businessModel: "B2B",
@@ -674,8 +802,9 @@ const startups: Startup[] = [
   },
   {
     name: "Kaashyap Energy Infrastructures Private Limited",
+    sector: "Sustainability",
     description:
-      "Provider of infrastructure in the realms of environment and energy, specializing in water treatment and methane capture projects.",
+      "Kaashyap Energy Infrastructures develops environmental and energy infrastructure. Its work includes water treatment and methane capture projects, helping organizations address requirements such as treating wastewater or collecting gas generated during operations.",
     founder: "Kiran KK",
     businessModel: "B2B",
     subSector: "Clean Tech",
@@ -683,8 +812,9 @@ const startups: Startup[] = [
   },
   {
     name: "Powerics Private Limited",
+    sector: "Manufacturing",
     description:
-      "Swaps silicon components for Gallium Nitride (GaN) in chargers, making them 50% smaller and 20% more energy efficient — India's first 65W GaN-based chargers designed and manufactured domestically.",
+      "Powerics builds compact chargers that use gallium nitride, or GaN, power components. Its portfolio includes a 65-watt charger designed for powering compatible phones, laptops, and other devices. Its design uses GaN to deliver higher power in a smaller form factor than conventional silicon-based designs.",
     product: "GAN Chargers",
     founder: "Sai Srinivas",
     businessModel: "B2C",
@@ -693,7 +823,9 @@ const startups: Startup[] = [
   },
   {
     name: "ReNote AI Private Limited",
-    description: "Makes a smart reusable notebook that converts handwritten notes to digital text.",
+    sector: "Ed Tech",
+    description:
+      "ReNote AI develops reusable notebooks, a smart pen, and a companion app for working with handwritten notes. The tools capture notes from paper and convert handwriting into digital text that users can revisit without manually retyping it. The product line includes rBook notebooks and the rPen smart pen.",
     product: "Renote",
     founder: "Suman",
     businessModel: "B2B",
@@ -702,17 +834,20 @@ const startups: Startup[] = [
   },
   {
     name: "SmartTrak AI Technologies Private Limited",
-    description: "Advanced AI to predict faults in equipment for solar power plants.",
+    sector: "Sustainability",
+    description:
+      "SmartTrak AI Technologies develops predictive maintenance software for solar power plants. It applies AI to equipment data to look for early signs of faults, helping operators decide what to inspect or service before problems interrupt generation.",
     product: "PowerOptix",
     founder: "Bhagawan Gnanapa",
     businessModel: "B2B",
-    subSector: "Renewable Energy",
+    subSector: "Renewable (Energy)",
     website: "https://www.smarttrak.co/",
   },
   {
     name: "TrayamBhu Tech Solutions Private Limited",
+    sector: "Sustainability",
     description:
-      "Provides blockchain-based traceability solutions for the agricultural supply chain, using autonomous robots to collect farm data and AI to deliver real-time insights, including end-to-end seed and food traceability.",
+      "TrayamBhu Tech Solutions develops TRST01 for tracking agricultural and other supply chains. It combines farm and supply-chain records with traceability tools, including blockchain-based records for following products such as seed and food through the chain. Its current offering supports deforestation-related compliance and sustainability reporting workflows.",
     product: "Trst01",
     founder: "Impan Prateek",
     businessModel: "B2B",
@@ -721,8 +856,9 @@ const startups: Startup[] = [
   },
   {
     name: "FIO Labs",
+    sector: "Fin Tech",
     description:
-      "SpendWise gives SMBs an accessible AI-driven tool for optimizing spending with industry-specific insights, AI-powered expense analysis, and anomaly detection.",
+      "FIO Labs developed SpendWise to help small and midsize businesses understand where their money goes. It analyzes expenses, compares patterns against industry context, and flags unusual spending for review. It also offers recommendations to help business owners investigate anomalies and identify opportunities to control costs.",
     product: "SpendWise",
     founder: "Sunayana Pulusani",
     businessModel: "B2B",
@@ -731,8 +867,9 @@ const startups: Startup[] = [
   },
   {
     name: "Fracty Financial Solutions Private Limited",
+    sector: "Fin Tech",
     description:
-      "A fintech platform facilitating online transactions for fractional ownership of commercial real estate units, aggregating traditionally unregulated brokerage firms.",
+      "Fracty Financial Solutions developed a platform for buying and selling fractional interests in commercial real estate. It brings property offerings and brokerage participants into a single online workflow so investors can review and transact on a portion of an asset.",
     product: "Fracty",
     founder: "Praveen Gorakavi",
     businessModel: "B2C",
@@ -741,8 +878,9 @@ const startups: Startup[] = [
   },
   {
     name: "ProFinTech Technologies Pvt Ltd",
+    sector: "Fin Tech",
     description:
-      "Provider of AI and marketplace-based financial solutions for businesses, offering tailored financing solutions to help access capital for growth and manage day-to-day operations.",
+      "ProFinTech Technologies develops financing tools for businesses that need working capital or funding for growth. Its approach combines a marketplace with AI-assisted matching to help businesses find financing options suited to their operations and funding needs.",
     product: "Fintech",
     founder: "Amit Singh",
     businessModel: "B2B",
@@ -751,8 +889,9 @@ const startups: Startup[] = [
   },
   {
     name: "Sunrisemitra Global Technologies",
+    sector: "Fin Tech",
     description:
-      "Sunrisemitra AEPS is an Aadhaar-enabled payment system enhancing financial inclusion in rural areas, enabling cash withdrawals, deposits, and fund transfers through local merchants acting as banking facilitators.",
+      "Sunrisemitra Global Technologies developed Sunrisemitra AEPS, a banking service that uses Aadhaar biometric authentication. Through local merchants acting as banking facilitators, customers can access services such as withdrawals, deposits, balance inquiries, transfers, and mini statements. The service is designed for communities where branches and ATMs are less accessible.",
     product: "Sunrisemitra AEPS",
     founder: "Sai Krishna Chanda",
     businessModel: "B2B2C",
@@ -761,18 +900,20 @@ const startups: Startup[] = [
   },
   {
     name: "RXR Solutions Pvt Ltd",
+    sector: "Fin Tech",
     description:
-      "A real estate investment, development, and management firm focused on revitalizing commercial and residential properties with an emphasis on innovation and sustainable real estate solutions.",
-    product: "RXR",
+      "RXR Solutions operates fn7, an AI-assisted product development platform based in Hyderabad. Its Helix tool guides founders and teams through refining an idea and turning it into a clickable app prototype. The workflow helps teams make a concept concrete enough to share, test, and improve before committing to full development.",
+    product: "fn7 Helix",
     founder: "Lakshmi NG",
     businessModel: "B2B",
     subSector: "Wealth Tech / Investment Tech; Credit / Lending",
-    website: "https://rxr.com/our-company",
+    website: "https://fn7.io/",
   },
   {
     name: "Zenflow Systems Pvt Ltd",
+    sector: "Fin Tech",
     description:
-      "A platform for accounting firms to streamline services to multiple clients and automate tasks using an AI copilot.",
+      "Zenflow Systems develops Toola for accounting firms that work with multiple clients. The platform uses an AI copilot to automate routine tasks and helps teams coordinate client accounting work across engagements.",
     product: "Toola",
     founder: "Manoj Raju Gokaraju",
     businessModel: "B2B",
@@ -781,8 +922,9 @@ const startups: Startup[] = [
   },
   {
     name: "Advait Technology Labs Private Limited",
+    sector: "Health Tech",
     description:
-      "An AI-based funnel optimizer that integrates real-time customer interactions with a data warehouse, enabling personalized experiences at scale to launch, scale, and optimize marketing funnels.",
+      "Advait Technology Labs has described funnelpad.ai, an AI tool for optimizing marketing funnels and personalizing customer experiences. The concept connects real-time data about customer interactions with a company data warehouse so different teams can use consistent information across channels. That data can then support tailored experiences at different stages of the customer journey.",
     product: "funnelpad.ai",
     founder: "Swaroop ESD",
     businessModel: "B2B",
@@ -791,8 +933,9 @@ const startups: Startup[] = [
   },
   {
     name: "Eclatansys Information Private Limited",
+    sector: "Marketing Tech",
     description:
-      "An AI-powered digital marketing solution covering ad creation, performance analysis, spend prediction, and lead generation to reduce CPA and improve ROAS and lead quality.",
+      "Eclatansys has described an AI marketing suite for creating ads, analyzing campaign results, forecasting spend, and generating leads. It is designed to reduce manual campaign work and help teams compare performance using measures such as acquisition cost, return on ad spend, lead quality, and conversion rate.",
     product: "Eclatansys",
     founder: "Umapathi Sakirevupalle",
     businessModel: "B2B",
@@ -801,8 +944,9 @@ const startups: Startup[] = [
   },
   {
     name: "Piatrika Biosystems Pvt Ltd",
+    sector: "Agri Tech",
     description:
-      "An online data-as-a-service platform for farmers, offering bioinformatics solutions, data science, data management, cloud infrastructure design, and digitization services.",
+      "Piatrika Biosystems builds data tools for agricultural research, commercial breeding, and field trials. Its work covers collecting, digitizing, storing, and analyzing agricultural data. It also provides bioinformatics, data science, and cloud infrastructure services so research and field teams can share and use results across projects.",
     product: "Piatrika",
     founder: "Phani Gopal Yarlagadda",
     businessModel: "B2C",
@@ -811,7 +955,9 @@ const startups: Startup[] = [
   },
   {
     name: "Jivica AI",
-    description: "Automates medical coding, reducing costs and improving accuracy.",
+    sector: "Health Tech",
+    description:
+      "Jivica AI builds medical coding software focused on Hierarchical Condition Category (HCC) risk adjustment. Its platform applies AI to clinical records to identify coding candidates and prepare results for review and audit workflows. It supports organizations that need to process large volumes of clinical charts systematically.",
     product: "Jivica",
     founder: "Anand Pavan Mandala",
     businessModel: "B2B",
@@ -820,7 +966,9 @@ const startups: Startup[] = [
   },
   {
     name: "Leeza App",
-    description: "Provides AI-powered early autism detection, therapy support, and caregiver training.",
+    sector: "Health Tech",
+    description:
+      "Leeza provides tools for people exploring autism and for families looking for support. Its services include separate assessment pathways for adults and children, resources for caregivers, and help finding a specialist. The app also describes therapy support and caregiver training.",
     product: "Leeza.app",
     founder: "Mohammed Ibrahim Raza",
     businessModel: "B2C",
@@ -829,8 +977,9 @@ const startups: Startup[] = [
   },
   {
     name: "Ace Foundation – HearSight Audio Vision",
+    sector: "Health Tech",
     description:
-      "An AI-powered wearable device assisting visually impaired individuals with daily activities even without internet connectivity, using AI for object detection, text recognition, and voice command processing.",
+      "HearSight Audio Vision develops an assistive wearable for people who are blind or have low vision. It uses AI to identify objects, recognize text, and respond to voice commands to support everyday activities. The device is designed to provide core assistance when an internet connection is unavailable.",
     product: "HearSight",
     founder: "SV Krishnan",
     businessModel: "B2B2C",
@@ -839,7 +988,9 @@ const startups: Startup[] = [
   },
   {
     name: "Nagent.AI",
-    description: "An agentic AI platform helping enterprises harness the power of AI agents.",
+    sector: "Deep Tech",
+    description:
+      "Nagent builds AI agents that can work together on business growth and customer-facing tasks. The platform organizes agents around functions such as marketing and responding to customer conversations, with different roles coordinating across a shared workflow. Its approach is intended to let teams assign recurring tasks to specialized agents.",
     product: "Nagent.AI",
     founder: "Pratap Behera",
     businessModel: "B2B",
@@ -848,8 +999,9 @@ const startups: Startup[] = [
   },
   {
     name: "Threel Technologies Private Limited",
+    sector: "Real Estate",
     description:
-      "AI-based location search for retail real estate leasing, enabling smooth, high-scale leasing transactions with AI-enabled features planned ahead.",
+      "Threel Technologies develops Lokation.in to help retailers find sites and move through the process of leasing commercial space. The application focuses on location discovery and the steps involved in coordinating a lease at scale. The company described AI-assisted site selection as part of its planned feature set.",
     product: "Lokation.in",
     founder: "Raghuram Pillarisetty",
     businessModel: "B2B",
@@ -858,8 +1010,9 @@ const startups: Startup[] = [
   },
   {
     name: "Proxzar IT Automation",
+    sector: "Deep Tech",
     description:
-      "A technology-driven AI platform launched in 2018 on AWS with a B2B model for expert proxies, upgraded through deep learning and, by 2024, generative AI and custom AI model development.",
+      "Proxzar began as an AWS-based platform for businesses to create AI representatives of domain experts. It later added deep-learning and generative AI capabilities and expanded into custom model development. The company now describes its services as private AI solutions, including selecting and adapting technology for enterprise use cases.",
     product: "Proxzar.ai",
     founder: "Srikanth Thirumalasetti",
     businessModel: "B2B",
@@ -868,8 +1021,9 @@ const startups: Startup[] = [
   },
   {
     name: "Edutechex",
+    sector: "Ed Tech",
     description:
-      "A personalized path engine for education and careers, guiding individuals based on their passion using data on education-related trajectories and future transformations.",
+      "Edutechex develops Naavi Network to help users navigate education and career choices. It brings together information about learning paths, institutions, industries, and roles so users can explore options connected to their interests. The platform is designed to help learners plan the steps from education to work as the labor market changes.",
     product: "NAAVI NETWORK",
     founder: "Ram K Aluru",
     businessModel: "B2B2C",
@@ -878,8 +1032,9 @@ const startups: Startup[] = [
   },
   {
     name: "Groat.io",
+    sector: "Ed Tech",
     description:
-      "Transforms textbooks into AI-powered audio lessons and provides an AI-driven chatbot for instant doubt resolution.",
+      "Groat.io began with an education product that turned textbooks into audio lessons and used a chatbot to answer students' questions. Its current site focuses on teaching formal verification with Lean. Developers and students can work through guided courses and interactive proofs and get feedback from an AI tutor.",
     product: "Groat.io",
     founder: "Sanket Sharma",
     businessModel: "B2C",
@@ -888,7 +1043,9 @@ const startups: Startup[] = [
   },
   {
     name: "PeoplePilot",
-    description: "An AI-powered HR analytics platform providing actionable insights for strategic decision-making.",
+    sector: "HR Tech",
+    description:
+      "PeoplePilot builds a people analytics platform for HR teams. It combines employee surveys and sentiment analysis with learning management, candidate tools, and organizational reporting. Teams can review survey responses, identify workforce trends, and use the results to guide follow-up actions across recruiting, learning, and employee engagement.",
     product: "Insights Generator",
     founder: "Vamshi Chinda",
     businessModel: "B2B",
@@ -897,17 +1054,20 @@ const startups: Startup[] = [
   },
   {
     name: "Futurus FinACE",
+    sector: "Fin Tech",
     description:
-      "FinACEverse automates accounting workflows, provides AI assistance, and ensures easy compliance with global standards.",
+      "Futurus FinACE builds FinACEverse, a suite for accounting, tax, audit, and advisory teams. The tools cover bookkeeping support, workflow automation, process analysis, and AI-assisted research. Teams can use the software to coordinate repeatable finance work, review relevant information, and retain evidence as work moves between people and tools.",
     product: "Fin(Ai)d",
     founder: "Deepthi Bobba",
     businessModel: "B2B",
     subSector: "AI / ML",
-    website: "http://www.finace.io/",
+    website: "https://finaceverse.io/",
   },
   {
     name: "Legal Byte",
-    description: "Automates legal workflows in property transactions using AI.",
+    sector: "Legal Tech",
+    description:
+      "Legal Byte helps property buyers and businesses in Bengaluru review documents before a transaction. Its AI-assisted workflow reads material such as title records, encumbrance certificates, and approvals, and a lawyer reviews the findings. Reports highlight issues such as missing records or breaks in the ownership chain and identify items that need further checking before purchase.",
     product: "Legal Byte",
     founder: "Rajat R Achar",
     businessModel: "B2B",
@@ -920,22 +1080,163 @@ type Tab = "Startups" | "Advertise";
 
 const PAGE_SIZE = 6;
 
+type StartupFilter = { sector: Sector; subsector?: string };
+
+function getSubsectors(startup: Startup) {
+  return startup.subSector?.split(";").map((label) => label.trim()) ?? [];
+}
+
+const subsectorsBySector = new Map(
+  sectors.map((sector) => [
+    sector,
+    [...new Set(startups.filter((startup) => startup.sector === sector).flatMap(getSubsectors))]
+      .sort((a, b) => a.localeCompare(b)),
+  ]),
+);
+
+function MarketplaceFilter({
+  filter,
+  onChange,
+}: {
+  filter: StartupFilter | null;
+  onChange: (filter: StartupFilter | null) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [browsedSector, setBrowsedSector] = useState<Sector>(filter?.sector ?? sectors[0]);
+
+  function applyFilter(next: StartupFilter | null) {
+    onChange(next);
+    setOpen(false);
+  }
+
+  function optionClass(selected: boolean) {
+    return selected
+      ? "bg-accent font-medium text-accent-foreground"
+      : "text-foreground hover:bg-accent/60";
+  }
+
+  const options = subsectorsBySector.get(browsedSector) ?? [];
+
+  return (
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setBrowsedSector(filter?.sector ?? sectors[0]);
+        setOpen(next);
+      }}
+    >
+      <PopoverTrigger className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-foreground/15 bg-background px-4 text-sm font-medium hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2">
+        <SlidersHorizontal className="size-4" aria-hidden="true" />
+        Filter
+        <ChevronDown className="size-3.5" aria-hidden="true" />
+      </PopoverTrigger>
+      <PopoverContent
+        align="end"
+        sideOffset={8}
+        aria-label="Filter startups by sector"
+        className="flex max-h-[min(33rem,var(--radix-popover-content-available-height))] w-[min(42rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-foreground/10 p-0 shadow-xl"
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-foreground/10 px-5 py-3">
+          <h2 className="text-sm font-semibold">Filter by sector</h2>
+          <button
+            type="button"
+            className="rounded-sm text-sm font-medium underline underline-offset-4 disabled:opacity-40"
+            onClick={() => applyFilter(null)}
+            disabled={!filter}
+          >
+            Clear filter
+          </button>
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col sm:grid sm:grid-cols-[11rem_minmax(0,1fr)]">
+          <div className="border-b border-foreground/10 p-3 sm:hidden">
+            <label className="block text-xs font-medium text-muted-foreground" htmlFor="marketplace-sector">
+              Sector
+            </label>
+            <select
+              id="marketplace-sector"
+              value={browsedSector}
+              onChange={(event) => {
+                const sector = sectors.find((item) => item === event.target.value);
+                if (sector) setBrowsedSector(sector);
+              }}
+              className="mt-1 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+            >
+              {sectors.map((sector) => <option key={sector}>{sector}</option>)}
+            </select>
+          </div>
+          <div className="hidden overflow-y-auto border-r border-foreground/10 bg-muted/40 p-2 sm:block" aria-label="Sectors" role="group">
+            {sectors.map((sector) => (
+              <button
+                key={sector}
+                type="button"
+                aria-pressed={browsedSector === sector}
+                onClick={() => setBrowsedSector(sector)}
+                className={`block w-full rounded-lg px-3 py-2 text-left text-sm ${optionClass(browsedSector === sector)}`}
+              >
+                {sector}
+              </button>
+            ))}
+          </div>
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-5">
+            <h3 className="px-2 pb-2 text-base font-semibold">{browsedSector}</h3>
+            <div className="grid items-start gap-1 sm:grid-cols-2">
+              <button
+                type="button"
+                aria-pressed={filter?.sector === browsedSector && !filter.subsector}
+                onClick={() => applyFilter({ sector: browsedSector })}
+                className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm sm:col-span-2 ${optionClass(filter?.sector === browsedSector && !filter.subsector)}`}
+              >
+                All {browsedSector}
+                {filter?.sector === browsedSector && !filter.subsector && <Check className="size-4 shrink-0" aria-hidden="true" />}
+              </button>
+              {options.map((subsector) => {
+                const selected = filter?.sector === browsedSector && filter.subsector === subsector;
+                return (
+                  <button
+                    key={subsector}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => applyFilter({ sector: browsedSector, subsector })}
+                    className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-sm ${optionClass(selected)}`}
+                  >
+                    {subsector}
+                    {selected && <Check className="size-4 shrink-0" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 export function StartupDirectory() {
   const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<StartupFilter | null>(null);
   const [tab, setTab] = useState<Tab>("Startups");
   const [page, setPage] = useState(1);
   const [activeStartup, setActiveStartup] = useState<Startup | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return startups;
-    return startups.filter(
-      (s) =>
-        s.name.toLowerCase().includes(q) ||
-        s.sector?.toLowerCase().includes(q) ||
-        s.description?.toLowerCase().includes(q)
-    );
-  }, [query]);
+    const subSectorQuery = q.replace(/\s*\/\s*/g, "/");
+    const list = startups.filter((startup) => {
+      if (filter && startup.sector !== filter.sector) return false;
+      if (filter?.subsector && !getSubsectors(startup).includes(filter.subsector)) return false;
+      return !q ||
+        startup.name.toLowerCase().includes(q) ||
+        startup.sector.toLowerCase().includes(q) ||
+        startup.subSector?.toLowerCase().replace(/\s*\/\s*/g, "/").includes(subSectorQuery) ||
+        startup.description?.toLowerCase().includes(q);
+    });
+    return list.sort((a, b) => {
+      const aHas = startupLogos[a.name] ? 1 : 0;
+      const bHas = startupLogos[b.name] ? 1 : 0;
+      return bHas - aHas;
+    });
+  }, [filter, query]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -943,6 +1244,11 @@ export function StartupDirectory() {
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE
   );
+
+  function handleFilterChange(value: StartupFilter | null) {
+    setFilter(value);
+    setPage(1);
+  }
 
   function handleQueryChange(value: string) {
     setQuery(value);
@@ -969,21 +1275,36 @@ export function StartupDirectory() {
         </div>
 
         {tab === "Startups" && (
-          <div className="relative w-full sm:w-72">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Search startups…"
-              className="w-full h-11 pl-11 pr-4 rounded-full border border-foreground/15 bg-background text-sm focus:outline-none focus:border-foreground/40 transition-colors"
-            />
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <MarketplaceFilter filter={filter} onChange={handleFilterChange} />
+            <div className="relative min-w-0 flex-1 sm:w-64">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+              <input
+                type="text"
+                aria-label="Search startups"
+                value={query}
+                onChange={(e) => handleQueryChange(e.target.value)}
+                placeholder="Search startups…"
+                className="w-full h-11 pl-11 pr-4 rounded-full border border-foreground/15 bg-background text-sm focus:outline-none focus:border-foreground/40 transition-colors"
+              />
+            </div>
           </div>
         )}
       </div>
 
       {tab === "Startups" ? (
         <>
+          {filter && (
+            <button
+              type="button"
+              aria-label="Remove sector filter"
+              onClick={() => handleFilterChange(null)}
+              className="-mt-6 mb-4 inline-flex max-w-full items-center gap-2 rounded-full bg-accent px-3 py-2 text-left text-sm text-accent-foreground hover:bg-muted"
+            >
+              {filter.sector}{filter.subsector && ` / ${filter.subsector}`}
+              <X className="size-4 shrink-0" aria-hidden="true" />
+            </button>
+          )}
           <div className="grid gap-px bg-foreground/10 md:grid-cols-2 lg:grid-cols-3">
             {paginated.map((startup) => (
               <button
@@ -992,7 +1313,7 @@ export function StartupDirectory() {
                 className="bg-background p-8 group hover:bg-foreground/[0.02] transition-colors flex flex-col text-left"
               >
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-12 h-12 rounded-lg bg-foreground/5 border border-foreground/10 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
                     {startupLogos[startup.name] ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
@@ -1004,17 +1325,19 @@ export function StartupDirectory() {
                       <span className="font-display text-lg">{startup.name.charAt(0)}</span>
                     )}
                   </div>
-                  <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-                    {startup.sector ?? "MATH Ecosystem"}
-                  </span>
+                  {startup.subSector && (
+                    <span className="min-w-0 break-words font-mono text-xs leading-relaxed text-muted-foreground">
+                      {startup.subSector}
+                    </span>
+                  )}
                 </div>
                 <h2 className="font-display text-xl mb-3">{startup.name}</h2>
                 {startup.description && (
-                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                  <p className="line-clamp-4 text-sm text-muted-foreground leading-relaxed">
                     {startup.description}
                   </p>
                 )}
-                <span className="mt-5 text-xs font-medium text-foreground/60 group-hover:text-foreground transition-colors">
+                <span className="mt-auto pt-5 text-xs font-medium text-foreground/60 group-hover:text-foreground transition-colors">
                   View details →
                 </span>
               </button>
@@ -1022,7 +1345,7 @@ export function StartupDirectory() {
           </div>
           {filtered.length === 0 && (
             <p className="text-center text-muted-foreground py-16">
-              No startups match &ldquo;{query}&rdquo;.
+              No startups match your current search and filters.
             </p>
           )}
 
@@ -1058,38 +1381,11 @@ export function StartupDirectory() {
             </div>
           )}
 
-          <p className="mt-6 text-sm text-muted-foreground text-center">
+          <p className="mt-6 text-sm text-muted-foreground text-center" role="status">
             Showing {paginated.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–
             {(currentPage - 1) * PAGE_SIZE + paginated.length} of {filtered.length} startups
-            across the TG MATH directory. Company descriptions are editorial summaries, confirmed
-            with each startup before publication.
+            across the TG MATH Marketplace.
           </p>
-
-          <div className="mt-16 pt-12 border-t border-foreground/10">
-            <h3 className="font-display text-2xl lg:text-3xl mb-2">Ecosystem Startup Logos</h3>
-            <p className="text-sm text-muted-foreground mb-8">
-              Startups across the TG MATH AI innovation ecosystem.
-            </p>
-            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 gap-4">
-              {allStartupLogoFiles.map((file) => {
-                const label = file.replace(/\.[^.]+$/, "").replace(/-/g, " ");
-                return (
-                  <div
-                    key={file}
-                    title={label}
-                    className="aspect-[4/3] rounded-xl border border-foreground/10 bg-background p-3 flex items-center justify-center hover:border-foreground/25 transition-colors"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/startups/${file}`}
-                      alt={label}
-                      className="max-h-full max-w-full object-contain"
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </>
       ) : (
         <div className="border border-foreground/10 p-10 lg:p-16 text-center">
@@ -1124,19 +1420,18 @@ export function StartupDirectory() {
               <X className="w-5 h-5" />
             </button>
 
-            {startupLogos[activeStartup.name] && (
-              <div className="w-14 h-14 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center p-2 mb-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="w-14 h-14 rounded-xl flex items-center justify-center p-2 mb-4">
+              {startupLogos[activeStartup.name] ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={startupLogos[activeStartup.name]}
                   alt={activeStartup.name}
                   className="w-full h-full object-contain"
                 />
-              </div>
-            )}
-            <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-              {activeStartup.subSector ?? activeStartup.sector ?? "MATH Ecosystem"}
-            </span>
+              ) : (
+                <span className="font-display text-xl">{activeStartup.name.charAt(0)}</span>
+              )}
+            </div>
             <h2 className="font-display text-2xl lg:text-3xl mt-3 pr-8">
               {activeStartup.name}
             </h2>
@@ -1150,6 +1445,7 @@ export function StartupDirectory() {
             {(activeStartup.product ||
               activeStartup.founder ||
               activeStartup.businessModel ||
+              activeStartup.subSector ||
               activeStartup.website) && (
               <dl className="mt-6 pt-6 border-t border-foreground/10 grid grid-cols-2 gap-x-6 gap-y-4">
                 {activeStartup.product && (
@@ -1174,6 +1470,14 @@ export function StartupDirectory() {
                       Business model
                     </dt>
                     <dd className="text-sm mt-1">{activeStartup.businessModel}</dd>
+                  </div>
+                )}
+                {activeStartup.subSector && (
+                  <div>
+                    <dt className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
+                      Subsector
+                    </dt>
+                    <dd className="text-sm mt-1">{activeStartup.subSector}</dd>
                   </div>
                 )}
                 {activeStartup.website && (
