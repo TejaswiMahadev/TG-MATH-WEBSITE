@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     status,
     category,
     scope: body.scope.trim(),
-    submissionEmail: body.submissionEmail?.trim() || "procurement@mat-hub.ai",
+    submissionEmail: body.submissionEmail?.trim() || "tenders@tgmath.org",
     documents: [],
   };
 
