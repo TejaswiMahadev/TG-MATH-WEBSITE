@@ -2,6 +2,7 @@ const partners = [
   { name: "Google", logo: "/partners/google.png" },
   { name: "AWS", logo: "/partners/aws.png" },
   { name: "USM", logo: "/partners/usm.png" },
+  { name: "NVIDIA", logo: "/partners/nvidia.png" },
   { name: "Microsoft Azure", logo: "/partners/microsoft-azure.png" },
   { name: "Patil Group of Companies", logo: "/partners/patil-group.png" },
   { name: "Pi", logo: "/partners/pi.png" },
