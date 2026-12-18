@@ -14,6 +14,47 @@ type Startup = {
   website?: string;
 };
 
+const startupLogos: Record<string, string> = {
+  "Shayr Omnichannel Pvt Ltd": "/startups/adya-ai.webp",
+  "August Devices India Private Limited": "/startups/august-devices.webp",
+  "Automaton AI Infosystem Private Limited": "/startups/automaton-ai.webp",
+  "ARVIS Digital Labs Private Limited": "/startups/automatr.webp",
+  "Deepnet Labs": "/startups/deepnet-labs.webp",
+  "Devorks Solutions Pvt Ltd": "/startups/devorks.webp",
+  "Devzery Technologies Pvt Ltd": "/startups/devzery.webp",
+  Edutechex: "/startups/edutech.svg",
+  Flatmates: "/startups/flatmates.webp",
+  "Giggr Technologies Private Limited": "/startups/giggr.webp",
+  "Hire plusplus": "/startups/hire-plus-plus.webp",
+  "OnFinance AI": "/startups/onfinance.webp",
+  "ProFinTech Technologies Pvt Ltd": "/startups/profintech.webp",
+  "Quadric Information Technology Pvt Ltd": "/startups/quadricit.webp",
+  "Qclairvoyance Quantum Labs Pvt Ltd": "/startups/quantum-labs.webp",
+  "Rava Digital Solutions Private Ltd": "/startups/rava-ai.webp",
+  "Salubrity Health": "/startups/salubrity-health.webp",
+  "Set V Global Healthcare Technologies": "/startups/set-v-global.webp",
+  Sunfox: "/startups/sunfox.webp",
+  "IL TalentFarm LLP": "/startups/talentfarm.webp",
+  "Torqoise Technologies Private Limited": "/startups/torqoise.webp",
+  "Vaidya Megha": "/startups/vaidhyamegha.webp",
+};
+
+const allStartupLogoFiles = [
+  "ac-cademy.webp", "adya-ai.webp", "aegisops.webp", "alagram.webp", "alpha.webp",
+  "ambernova-ai.webp", "arion.webp", "artizellar.webp", "artyem-care.webp", "attentions.webp",
+  "audic-labs.webp", "augsidius.webp", "august-devices.webp", "automaton-ai.webp", "automatr.webp",
+  "brain-o-vision.webp", "chitral-ai.webp", "contexta-health.webp", "deepnet-labs.webp", "devorks.webp",
+  "devzery.webp", "edutech.svg", "english-gurukul.webp", "ethertech-innovations.webp", "flatmates.webp",
+  "fn7.webp", "giggr.webp", "glymph-tech.webp", "hazel-communications.webp", "hire-plus-plus.webp",
+  "hirelexa.webp", "jobs-iq.webp", "katha.webp", "keyspark-technologies.webp", "kofuku.webp",
+  "lexworth.webp", "madmonk.webp", "neuralix.webp", "oded.webp", "onfinance.webp",
+  "pragya-cyber.webp", "profintech.webp", "quadricit.webp", "quantum-labs.webp", "quantum-school-of-ai.webp",
+  "raamah.webp", "rava-ai.webp", "rects-ai.webp", "replaice.webp", "salubrity-health.webp",
+  "savemom.webp", "scopoid.webp", "scout7-ai.webp", "sentraauth.webp", "set-v-global.webp",
+  "sunfox.webp", "swinfy.webp", "talentfarm.webp", "the-ai-school.webp", "torqoise.webp",
+  "vaidhyamegha.webp", "wizards-tech-global.webp", "zingaro-ai.webp",
+];
+
 const startups: Startup[] = [
   {
     name: "DIBR Tech Private Limited",
@@ -951,8 +992,17 @@ export function StartupDirectory() {
                 className="bg-background p-8 group hover:bg-foreground/[0.02] transition-colors flex flex-col text-left"
               >
                 <div className="flex items-center gap-4 mb-5">
-                  <div className="w-12 h-12 rounded-lg bg-foreground/5 border border-foreground/10 flex items-center justify-center shrink-0">
-                    <span className="font-display text-lg">{startup.name.charAt(0)}</span>
+                  <div className="w-12 h-12 rounded-lg bg-foreground/5 border border-foreground/10 flex items-center justify-center shrink-0 overflow-hidden">
+                    {startupLogos[startup.name] ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={startupLogos[startup.name]}
+                        alt={startup.name}
+                        className="w-full h-full object-contain p-1.5"
+                      />
+                    ) : (
+                      <span className="font-display text-lg">{startup.name.charAt(0)}</span>
+                    )}
                   </div>
                   <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
                     {startup.sector ?? "MATH Ecosystem"}
@@ -1011,9 +1061,35 @@ export function StartupDirectory() {
           <p className="mt-6 text-sm text-muted-foreground text-center">
             Showing {paginated.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}–
             {(currentPage - 1) * PAGE_SIZE + paginated.length} of {filtered.length} startups
-            across the MATH marketplace. Company descriptions are editorial summaries, confirmed
+            across the TG MATH directory. Company descriptions are editorial summaries, confirmed
             with each startup before publication.
           </p>
+
+          <div className="mt-16 pt-12 border-t border-foreground/10">
+            <h3 className="font-display text-2xl lg:text-3xl mb-2">Ecosystem Startup Logos</h3>
+            <p className="text-sm text-muted-foreground mb-8">
+              Startups across the TG MATH AI innovation ecosystem.
+            </p>
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9 gap-4">
+              {allStartupLogoFiles.map((file) => {
+                const label = file.replace(/\.[^.]+$/, "").replace(/-/g, " ");
+                return (
+                  <div
+                    key={file}
+                    title={label}
+                    className="aspect-[4/3] rounded-xl border border-foreground/10 bg-background p-3 flex items-center justify-center hover:border-foreground/25 transition-colors"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/startups/${file}`}
+                      alt={label}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </>
       ) : (
         <div className="border border-foreground/10 p-10 lg:p-16 text-center">
@@ -1048,6 +1124,16 @@ export function StartupDirectory() {
               <X className="w-5 h-5" />
             </button>
 
+            {startupLogos[activeStartup.name] && (
+              <div className="w-14 h-14 rounded-xl bg-foreground/5 border border-foreground/10 flex items-center justify-center p-2 mb-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={startupLogos[activeStartup.name]}
+                  alt={activeStartup.name}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+            )}
             <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
               {activeStartup.subSector ?? activeStartup.sector ?? "MATH Ecosystem"}
             </span>
