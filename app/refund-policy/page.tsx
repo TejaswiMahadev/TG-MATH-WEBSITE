@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "1. Program & Cohort Fees",
-    body: "Fees paid towards acceleration or cohort programs (such as MATH Nuage or AI Masterclasses) are generally non-refundable once the cohort or programme has commenced, except where a programme is cancelled or rescheduled by TG MATH.",
+    body: "Fees paid towards acceleration or cohort programs (such as Nuage or AI Masterclasses) are generally non-refundable once the cohort or programme has commenced, except where a programme is cancelled or rescheduled by TG MATH.",
   },
   {
     title: "2. Co-Working Space & Facility Bookings",
