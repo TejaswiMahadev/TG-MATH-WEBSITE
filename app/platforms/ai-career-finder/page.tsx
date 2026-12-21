@@ -32,7 +32,7 @@ const forCandidates = [
 const postings = [
   {
     title: "AI/ML Engineering Intern",
-    company: "MATH Nuage Cohort Startup",
+    company: "Nuage Cohort Startup",
     type: "Internship",
     location: "Hyderabad · On-site",
     duration: "3-6 months",
