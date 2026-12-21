@@ -3,7 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 
 const integrations = [
-  { name: "MATH Nuage", category: "Program" },
+  { name: "Nuage", category: "Program" },
   { name: "AI Masterclass", category: "Program" },
   { name: "Corporate Innovation", category: "Program" },
   { name: "AI Career Finder", category: "Platform" },
