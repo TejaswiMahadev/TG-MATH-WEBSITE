@@ -110,7 +110,7 @@ export const defaultJobs: JobOpening[] = [
     type: "Full-time",
     posted: "25 Nov 2026",
     summary:
-      "Manage flagship acceleration cohorts including MATH Nuage and corporate innovation challenges, connecting startups with mentors and investors.",
+      "Manage flagship acceleration cohorts including Nuage and corporate innovation challenges, connecting startups with mentors and investors.",
     responsibilities: [
       "Own end-to-end execution of startup selection, onboarding, and demo days.",
       "Curate AI masterclasses, mentor office hours, and enterprise pilot engagements.",
