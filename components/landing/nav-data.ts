@@ -22,7 +22,9 @@ export const navGroups: NavGroup[] = [
     title: "Programs",
     href: "/programs",
     links: [
-      { name: "MATH Nuage", href: "/programs/nuage" },
+      { name: "Nuage", href: "/programs/nuage" },
+      { name: "Ignite", href: "/programs#ignite" },
+      { name: "AI Impact Challenge", href: "/programs#ai-impact-challenge" },
     ],
   },
   {

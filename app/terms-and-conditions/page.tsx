@@ -27,4 +27,51 @@ const sections = [
   },
   {
     title: "4. User Submissions",
-    body: "You are responsible for ensuring that all information, applications, resumes, and tender documents submitted through this website are accurate, lawful, and free
+    body: "You are responsible for ensuring that all information, applications, resumes, and tender documents submitted through this website are accurate, lawful, and free of infringing or malicious content.",
+  },
+  {
+    title: "5. Governing Law & Jurisdiction",
+    body: "These Terms and Conditions are governed by the laws of India, and any disputes arising in connection with them shall be subject to the exclusive jurisdiction of the courts in Hyderabad, Telangana.",
+  },
+];
+
+export default function TermsAndConditionsPage() {
+  return (
+    <PageShell>
+      <PageHero
+        eyebrow="Legal · Terms"
+        breadcrumbs={[
+          { name: "Home", href: "/" },
+          { name: "Terms & Conditions", href: "/terms-and-conditions" },
+        ]}
+        title={
+          <>
+            Terms &amp;
+            <br />
+            Conditions.
+          </>
+        }
+        lead="Terms governing access to the TG MATH AI Centre of Excellence website, programs, facilities, and procurement portal."
+      />
+
+      <PageSection className="border-b-0">
+        <div className="max-w-3xl space-y-12">
+          <div>
+            <SectionLabel>Effective 2026</SectionLabel>
+            <p className="text-muted-foreground leading-relaxed">
+              Please read these Terms and Conditions carefully before using our website or
+              submitting applications for programs, co-working seats, careers, or tenders.
+            </p>
+          </div>
+
+          {sections.map((section) => (
+            <div key={section.title} className="pt-8 border-t border-foreground/10">
+              <h2 className="font-display text-2xl lg:text-3xl mb-3">{section.title}</h2>
+              <p className="text-muted-foreground leading-relaxed">{section.body}</p>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+    </PageShell>
+  );
+}

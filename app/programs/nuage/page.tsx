@@ -1,96 +1,213 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
+import { Check } from "lucide-react";
+import {
+  PageShell,
+  PageHero,
+  PageSection,
+  SectionLabel,
+  PrimaryLink,
+  OutlineLink,
+  FeatureGrid,
+} from "@/components/pages/page-shell";
+import { ApplicationForm } from "@/components/co-working/application-form";
 
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI & Startup Programs | TGMath",
+    absolute: "Nuage | Virtual AI Startup Incubation Program",
   },
   description:
-    "Explore TG MATH's flagship Nuage virtual incubation program for AI, machine learning, and deep-tech startups.",
+    "Explore Nuage, a virtual incubation program for AI, machine learning and deep-tech startups. Access expert mentorship, technology resources, investor exposure and startup ecosystem connections.",
   alternates: {
-    canonical: "/programs",
+    canonical: "/programs/nuage",
   },
   openGraph: {
-    title: "AI & Startup Programs | TGMath",
+    title: "Nuage | Virtual AI Startup Incubation Program",
     description:
-      "Discover TG MATH's Nuage virtual incubation program for AI startups.",
-    url: "https://tgmath.org/programs",
+      "Build, validate and scale your AI startup with virtual incubation, expert mentorship, technology resources and investor connections from Nuage.",
+    url: "https://tgmath.org/programs/nuage",
     siteName: "TGMath",
     type: "website",
   },
 };
 
 
-const programs = [
+const whyNuage = [
   {
-    name: "Nuage",
-    tag: "Virtual Incubation",
+    title: "Cutting-Edge Resources",
     description:
-      "Build, validate, and scale your AI startup—virtually. Access guidance, resources, and ecosystem connections to help your startup progress.",
-    href: "/programs/nuage",
+      "Access AI/ML tools, cloud computing, specialized frameworks, and technology infrastructure to support development and deployment.",
   },
   {
-    id: "ignite",
-    name: "Ignite",
-    tag: "Program",
-    description: "Details coming soon.",
+    title: "Expert Guidance",
+    description:
+      "Receive mentorship on product strategy, technical implementation, market positioning, and fundraising.",
   },
   {
-    id: "ai-impact-challenge",
-    name: "AI Impact Challenge",
-    tag: "Challenge",
-    description: "Details coming soon.",
+    title: "Funding & Investor Exposure",
+    description:
+      "Present your progress through pitch sessions and demo days and connect with potential investors.",
+  },
+  {
+    title: "A Vibrant Community",
+    description:
+      "Connect with entrepreneurs, investors, mentors, and industry experts to share knowledge and build relationships.",
   },
 ];
 
-export default function ProgramsPage() {
+const offerings = [
+  {
+    title: "Expert Mentorship & Guidance",
+    description:
+      "Personalized support in product strategy, technical implementation, market positioning, and fundraising.",
+  },
+  {
+    title: "Technology Resources & Infrastructure",
+    description:
+      "AI/ML tools, cloud resources, specialized frameworks, and hardware to support experimentation and development.",
+  },
+  {
+    title: "Learning & Skill Development",
+    description:
+      "Build knowledge in AI/ML, entrepreneurship, product development, and business strategy through workshops and hands-on learning.",
+  },
+  {
+    title: "Networking & Community",
+    description:
+      "Connect with entrepreneurs, investors, and industry experts across the innovation ecosystem.",
+  },
+  {
+    title: "Investor Exposure",
+    description:
+      "Showcase your startup through pitch sessions, investor meetings, and demo days.",
+  },
+];
+
+const outcomes = [
+  { label: "Product refinement", detail: "Develop and improve your product or service with guidance and support." },
+  { label: "Funding access", detail: "Opportunities to pitch to investors and pursue funding for growth." },
+  { label: "Visibility", detail: "Build awareness within the startup ecosystem through showcases and pitch sessions." },
+  { label: "Validation & credibility", detail: "Gain ecosystem validation through program participation." },
+  { label: "Pilot opportunities", detail: "Explore pilots to test solutions, gather feedback, and establish credibility." },
+  { label: "Business strategy", detail: "Strengthen go-to-market plans, revenue models, and competitive positioning." },
+  { label: "Network expansion", detail: "Build connections with mentors, advisors, investors, and founders." },
+  { label: "Partnerships", detail: "Explore strategic collaborations with established organizations." },
+];
+
+const eligibility = [
+  { label: "Stage-agnostic growth", detail: "Startups at different stages of development." },
+  { label: "Scalable solutions", detail: "Products with significant market potential and a path to sustainable growth." },
+  { label: "Technical depth", detail: "Strong technology foundations, preferably leveraging advanced AI/ML." },
+  { label: "Active technical engagement", detail: "Commitment from the CTO or key technical leaders to participate." },
+];
+
+const process = [
+  "Complete the online application form.",
+  "The selection committee reviews applications.",
+  "Shortlisted startups are invited for interviews.",
+  "Selected applicants receive an acceptance notification.",
+];
+
+export default function NuagePage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Programs"
+        eyebrow="Nuage · Virtual Incubation"
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Programs", href: "/programs" },
+          { name: "Nuage", href: "/programs/nuage" },
         ]}
         title={
           <>
-            One ecosystem.
+            Build, validate, and scale
             <br />
-            Many ways to grow.
+            your AI startup—virtually.
           </>
         }
-        lead="Through Nuage, TG MATH's virtual incubation program, founders move from experimentation to implementation and growth."
+        lead="Nuage provides a virtual incubation platform for entrepreneurs building machine learning, artificial intelligence, and deep-tech solutions. Access guidance, resources, and ecosystem connections to help your startup progress."
+        actions={<PrimaryLink href="#apply">Apply now</PrimaryLink>}
       />
 
-      <PageSection className="border-b-0">
-        <div className="grid gap-px bg-foreground/10 md:grid-cols-3">
-          {programs.map((program, idx) => (
-            <a
-              key={program.name}
-              id={program.id}
-              href={program.href}
-              className="scroll-mt-40 bg-background p-8 lg:p-12 group hover:bg-foreground/[0.02] transition-colors flex flex-col"
-            >
-              <div className="flex items-center justify-between mb-8">
-                <span className="font-mono text-xs text-muted-foreground">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-                  {program.tag}
-                </span>
-              </div>
-              <h2 className="font-display text-3xl lg:text-4xl mb-4">{program.name}</h2>
-              <p className="text-muted-foreground leading-relaxed flex-1">{program.description}</p>
-              {program.href && (
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all">
-                  Learn more
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              )}
-            </a>
-          ))}
+      <PageSection>
+        <div className="max-w-2xl mb-16">
+          <SectionLabel>Why choose Nuage</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Everything you need, wherever you are.
+          </h2>
+        </div>
+        <FeatureGrid items={whyNuage} columns={4} />
+      </PageSection>
+
+      <PageSection>
+        <div className="max-w-2xl mb-16">
+          <SectionLabel>Program offerings</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Support across every dimension.
+          </h2>
+        </div>
+        <FeatureGrid items={offerings} columns={3} />
+      </PageSection>
+
+      <PageSection>
+        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
+          <div>
+            <SectionLabel>Expected outcomes</SectionLabel>
+            <ul className="space-y-6">
+              {outcomes.map((item) => (
+                <li key={item.label} className="flex gap-4">
+                  <Check className="w-5 h-5 mt-0.5 shrink-0" />
+                  <span>
+                    <span className="font-medium">{item.label}:</span>{" "}
+                    <span className="text-muted-foreground">{item.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <SectionLabel>Eligibility — who we&apos;re looking for</SectionLabel>
+            <ul className="space-y-6 mb-12">
+              {eligibility.map((item) => (
+                <li key={item.label} className="flex gap-4">
+                  <Check className="w-5 h-5 mt-0.5 shrink-0" />
+                  <span>
+                    <span className="font-medium">{item.label}:</span>{" "}
+                    <span className="text-muted-foreground">{item.detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <SectionLabel>Application process</SectionLabel>
+            <ol className="space-y-4">
+              {process.map((step, idx) => (
+                <li key={step} className="flex gap-4">
+                  <span className="font-mono text-xs text-muted-foreground mt-1">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-muted-foreground">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </PageSection>
+
+      <PageSection id="apply" className="border-b-0">
+        <div className="max-w-2xl mb-12">
+          <SectionLabel>Apply to Nuage</SectionLabel>
+          <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+            Tell us about your startup.
+          </h2>
+          <p className="mt-6 text-muted-foreground leading-relaxed">
+            Six quick steps—founder, startup, product, team, market, and funding details—so the
+            selection committee can review your application for virtual incubation.
+          </p>
+        </div>
+        <ApplicationForm defaultProgram="Virtual Incubation" />
+        <div className="mt-12">
+          <OutlineLink href="/programs">All programs</OutlineLink>
         </div>
       </PageSection>
     </PageShell>
