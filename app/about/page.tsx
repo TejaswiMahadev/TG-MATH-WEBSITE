@@ -36,7 +36,7 @@ const focusAreas = [
   {
     title: "Applied AI Venture Building",
     description:
-      "Supporting AI-first founders from early prototype to enterprise-ready product through structured cohort programs like MATH Nuage.",
+      "Supporting AI-first founders from early prototype to enterprise-ready product through structured cohort programs like Nuage.",
   },
   {
     title: "Public-Sector & Enterprise Adoption",
