@@ -1,3 +1,5 @@
+import { backupReference, driveNotice } from "@/lib/drive-backup";
+import { verifyUpload, recoveryHtml } from "@/lib/application-files";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getSupabaseAdmin } from "@/lib/supabase";
@@ -73,7 +75,7 @@ function buildEmailHtml(data: ApplicationPayload) {
 
       <h3 style="margin-bottom:4px;">Founder</h3>
       <table cellpadding="0" cellspacing="0">
-        ${row("Name", `${data.founderFirstName} ${data.founderLastName}`.trim())}
+        ${row("Name", `${data.founderFirstName} ${data.founderLastName || ""}`.trim())}
         ${row("Email", data.founderEmail)}
         ${row("Phone", data.founderPhone)}
         ${row("LinkedIn", data.founderLinkedIn)}
@@ -125,7 +127,7 @@ function buildEmailHtml(data: ApplicationPayload) {
       </table>
 
       <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#555;">
-        This startup submission has been saved to the database. Review all details in the
+        Review stored applications in the
         <a href="${process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org"}/admin">TG MATH Admin Portal</a>.
       </div>
     </div>
@@ -136,7 +138,7 @@ const DEFAULT_SHEETS_WEBHOOK_URL =
   "https://script.google.com/macros/s/AKfycbyk_cp4cEQhU0Dx4WsAoHcM3Ii5LWC1FmIG0a1XHtLY5oiEKirxiDQghJI-5E7Hnrup/exec";
 
 function buildSheetPayload(data: ApplicationPayload) {
-  const fullName = `${data.founderFirstName} ${data.founderLastName}`.trim();
+  const fullName = `${data.founderFirstName} ${data.founderLastName || ""}`.trim();
   const tech = Array.isArray(data.technology) ? data.technology.join(", ") : "";
   const bizModel = Array.isArray(data.businessModel) ? data.businessModel.join(", ") : "";
 
@@ -194,25 +196,52 @@ async function sendToGoogleSheet(data: ApplicationPayload): Promise<boolean> {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildSheetPayload(data)),
       redirect: "follow",
+      signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) return false;
-    const json = await res.json().catch(() => null);
-    return json ? json.ok !== false : true;
-  } catch {
+    // Apps Script may serve an HTML error page with HTTP 200.
+    const body = res.ok ? await res.json().catch(() => null) : null;
+    if (
+      body && !body.error && body.ok !== false && body.success !== false &&
+      (body.ok === true || body.success === true || body.result === "success")
+    ) return true;
+
+    // Never log the webhook URL, response body or applicant details.
+    console.error("Sheets write unconfirmed", {
+      status: res.status,
+      contentType: res.headers.get("content-type"),
+    });
+    return false;
+  } catch (error) {
+    console.error("Sheets request failed", error instanceof Error ? error.name : "Unknown");
     return false;
   }
 }
 
 export async function POST(request: Request) {
   let data: ApplicationPayload;
+  const supabase = getSupabaseAdmin();
+  let files: string[];
+  let backup: string | null;
+  let missingFiles: boolean;
   try {
-    data = await request.json();
+    const form = await request.formData();
+    backup = backupReference(form, "startup");
+    const details = JSON.parse(String(form.get("details")));
+    if (!details || typeof details.program !== "string") throw new Error();
+    const [deck, report] = await Promise.all([
+      verifyUpload(supabase, form.get("pitchDeck"), "deck"),
+      form.has("testReport") ? verifyUpload(supabase, form.get("testReport"), "report") : null,
+    ]);
+    missingFiles = !deck || (form.has("testReport") && !report);
+    files = [deck?.path || "", report?.path || ""];
+    data = { ...details, pitchDeck: deck?.name || "Missing",
+      testReport: report?.name || (form.has("testReport") ? "Missing" : "") };
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
   for (const field of requiredFields) {
-    if (!data[field]) {
+    if (typeof data[field] !== "string" || !data[field].trim()) {
       return NextResponse.json(
         { error: `Missing required field: ${field}` },
         { status: 400 }
@@ -220,12 +249,13 @@ export async function POST(request: Request) {
     }
   }
 
-  // Persist application to Supabase if configured
-  const supabase = getSupabaseAdmin();
+  const id = crypto.randomUUID();
   let savedToDb = false;
-  if (supabase) {
+  if (supabase && !missingFiles) {
     try {
       const { error: dbError } = await supabase.from("applications").insert({
+        id,
+        sheet_status: "pending",
         program: data.program || "co-working",
         founder_first_name: data.founderFirstName,
         founder_last_name: data.founderLastName || "",
@@ -237,13 +267,13 @@ export async function POST(request: Request) {
         startup_description: data.startupDescription,
         hq_city: data.hqCity || "",
         incorporated: data.incorporated || "",
-        pitch_deck: data.pitchDeck || "",
+        pitch_deck: files[0],
         product_name: data.productName || "",
         product_description: data.productDescription || "",
         core_technology: data.coreTechnology || "",
         technology: Array.isArray(data.technology) ? data.technology : [],
         trl: Number.isFinite(data.trl) ? data.trl : 1,
-        test_report: data.testReport || "",
+        test_report: files[1] || "",
         has_ip: data.hasIp || "",
         first_time_founder: data.firstTimeFounder || "",
         accomplishments: data.accomplishments || "",
@@ -259,27 +289,27 @@ export async function POST(request: Request) {
         annual_revenue: data.annualRevenue || "",
         raised_funding: data.raisedFunding || "",
       });
-      if (!dbError) {
-        savedToDb = true;
-      }
+      savedToDb = !dbError;
     } catch {
-      // Continue to send email alert even if DB insert fails
+      console.error("Application insert unavailable", id);
     }
   }
-
-  // Persist application to Google Sheet webhook if configured
   const savedToSheet = await sendToGoogleSheet(data);
-
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    if (savedToDb || savedToSheet) {
-      return NextResponse.json({ ok: true, savedToDb, savedToSheet });
-    }
-    return NextResponse.json(
-      { error: "Email service and database are not configured." },
-      { status: 500 }
-    );
+  if (supabase && savedToDb) try {
+    const { error } = await supabase.from("applications")
+      .update({ sheet_status: savedToSheet ? "confirmed" : "unconfirmed" }).eq("id", id);
+    if (error) console.error("Sheets status update failed", id);
+  } catch {
+    console.error("Sheets status update failed", id);
   }
+  const apiKey = process.env.RESEND_API_KEY;
+  function finish(emailSent: boolean) {
+    if (!savedToDb && !emailSent) return NextResponse.json({
+      error: "We could not confirm your submission. Please retry.",
+    }, { status: 502 });
+    return NextResponse.json({ ok: true, savedToDb, savedToSheet, emailSent, driveBackedUp: !!backup, missingFiles: missingFiles && !backup });
+  }
+  if (!apiKey) return finish(false);
 
   const resend = new Resend(apiKey);
   const to = process.env.APPLICATIONS_EMAIL_TO ?? "Reachus@tgmath.org";
@@ -295,25 +325,15 @@ export async function POST(request: Request) {
       from,
       to,
       replyTo: data.founderEmail,
-      subject: `Startup Submission Alert — ${data.startupName} (${data.program})`,
-      html: buildEmailHtml(data),
+      subject: `${savedToDb ? "" : "[BACKUP] "}Startup Submission Alert — ${data.startupName} (${data.program})`,
+      html: driveNotice(backup) + (savedToDb ? "" : recoveryHtml(files.filter(Boolean), missingFiles && !backup)) +
+        (savedToSheet ? "" : "<p>Google Sheets sync unconfirmed. Check the admin portal before retrying.</p>") + buildEmailHtml(data),
     });
 
-    if (error) {
-      if (savedToDb || savedToSheet) {
-        return NextResponse.json({ ok: true, savedToDb, savedToSheet, emailWarning: error.message });
-      }
-      return NextResponse.json({ error: error.message }, { status: 502 });
-    }
-
-    return NextResponse.json({ ok: true, savedToDb, savedToSheet });
+    if (error) console.error("Application email failed", id);
+    return finish(!error);
   } catch {
-    if (savedToDb || savedToSheet) {
-      return NextResponse.json({ ok: true, savedToDb, savedToSheet, emailWarning: "Email delivery failed." });
-    }
-    return NextResponse.json(
-      { error: "Failed to send application email." },
-      { status: 500 }
-    );
+    console.error("Application email failed", id);
+    return finish(false);
   }
 }

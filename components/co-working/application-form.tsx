@@ -1,5 +1,12 @@
 "use client";
 
+import { uploadApplicationFile, backupApplication } from "@/lib/upload-client";
+import { validUpload } from "@/lib/upload-limits";
+
+function reportKind(file: File): "video" | "report" {
+  return /\.(mp4|mov|webm|m4v)$/i.test(file.name) ? "video" : "report";
+}
+
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 
@@ -16,14 +23,14 @@ type FormData = {
   startupDescription: string;
   hqCity: string;
   incorporated: string;
-  pitchDeck: string;
+  pitchDeck: File | null;
 
   productName: string;
   productDescription: string;
   coreTechnology: string;
   technology: string[];
   trl: number;
-  testReport: string;
+  testReport: File | null;
   hasIp: string;
 
   firstTimeFounder: string;
@@ -56,14 +63,14 @@ const initialData: FormData = {
   startupDescription: "",
   hqCity: "",
   incorporated: "",
-  pitchDeck: "",
+  pitchDeck: null,
 
   productName: "",
   productDescription: "",
   coreTechnology: "",
   technology: [],
   trl: 1,
-  testReport: "",
+  testReport: null,
   hasIp: "",
 
   firstTimeFounder: "",
@@ -256,15 +263,15 @@ function Select({
   );
 }
 
-function FileInput({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function FileInput({ value, onChange }: { value: File | null; onChange: (v: File | null) => void }) {
   return (
     <label className="flex items-center justify-between border border-dashed border-foreground/20 px-4 py-4 text-sm text-muted-foreground cursor-pointer hover:border-foreground/40 transition-colors">
-      <span>{value || "Choose file(s)"}</span>
+      <span>{value?.name || "Choose file"}</span>
       <span className="text-xs font-mono uppercase">Upload</span>
       <input
         type="file"
         className="hidden"
-        onChange={(e) => onChange(e.target.files?.[0]?.name ?? "")}
+        onChange={(e) => onChange(e.target.files?.[0] ?? null)}
       />
     </label>
   );
@@ -303,6 +310,7 @@ export function ApplicationForm({
   const [isOpen, setIsOpen] = useState(false);
   const [data, setData] = useState<FormData>({ ...initialData, program: defaultProgram });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const [missingFiles, setMissingFiles] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -351,7 +359,7 @@ export function ApplicationForm({
     const nextErrors: Record<string, boolean> = {};
     for (const key of required) {
       const val = data[key];
-      if (val === "" || val === undefined || (Array.isArray(val) && val.length === 0)) {
+      if (val === "" || val == null || (Array.isArray(val) && val.length === 0)) {
         nextErrors[key] = true;
       }
     }
@@ -360,20 +368,40 @@ export function ApplicationForm({
   };
 
   const handleNext = async () => {
-    if (!validateStep()) return;
+    if (submitting || !validateStep()) return;
+    setSubmitError("");
+    if (step === 1 && data.pitchDeck && !validUpload("deck", data.pitchDeck.size, data.pitchDeck.name)) {
+      setSubmitError("Select a non-empty deck up to 25 MB.");
+      return;
+    }
+    if (step === 2 && data.testReport &&
+        !validUpload(reportKind(data.testReport), data.testReport.size, data.testReport.name)) {
+      setSubmitError("Select a non-empty report up to 25 MB or a demo video up to 100 MB.");
+      return;
+    }
     if (step === steps.length - 1) {
       setSubmitting(true);
-      setSubmitError("");
       try {
-        const res = await fetch("/api/apply", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
+        const { pitchDeck, testReport, ...details } = data;
+        if (!pitchDeck) throw new Error("Please select a pitch deck.");
+        const body = new FormData();
+        const [deck, report] = await Promise.all([
+          uploadApplicationFile("deck", pitchDeck),
+          testReport ? uploadApplicationFile(reportKind(testReport), testReport) : null,
+          backupApplication("startup", details, [
+            { kind: "deck", file: pitchDeck },
+            ...(testReport ? [{ kind: reportKind(testReport), file: testReport }] : []),
+          ], body),
+        ]);
+        body.set("details", JSON.stringify(details));
+        body.set("pitchDeck", deck);
+        if (report) body.set("testReport", report);
+        const res = await fetch("/api/apply", { method: "POST", body });
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
           throw new Error(body.error || "Failed to submit application.");
         }
+        setMissingFiles((await res.json()).missingFiles);
         setSubmitted(true);
       } catch (err) {
         setSubmitError(err instanceof Error ? err.message : "Failed to submit application.");
@@ -392,7 +420,8 @@ export function ApplicationForm({
       <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-foreground text-background mb-8">
         <Check className="w-7 h-7" />
       </span>
-      <h3 className="font-display text-3xl lg:text-4xl mb-4">Application received.</h3>
+      <h3 className="font-display text-3xl lg:text-4xl mb-4">{missingFiles ? "Details emailed. File upload incomplete." : "Application received."}</h3>
+      {missingFiles && <p role="alert">We could not confirm all files. Please keep them ready for follow-up.</p>}
       <p className="text-muted-foreground max-w-md mx-auto mb-8">
         Thanks, {data.founderFirstName || "founder"}. The TG MATH team will review your application
         for {data.startupName || "your startup"} and get back to you at {data.founderEmail || "your email"}.
@@ -490,7 +519,7 @@ export function ApplicationForm({
               <RadioGroup value={data.incorporated} onChange={(v) => set("incorporated", v)} />
               {errors.incorporated && <p className="text-xs text-red-500 mt-1">Required</p>}
             </Field>
-            <Field label="Pitch Deck" required>
+            <Field label="Pitch Deck (up to 25 MB)" required>
               <FileInput value={data.pitchDeck} onChange={(v) => set("pitchDeck", v)} />
               {errors.pitchDeck && <p className="text-xs text-red-500 mt-1">Required</p>}
             </Field>
@@ -521,7 +550,8 @@ export function ApplicationForm({
             <Field label="Technology Readiness Level (TRL; 1-9)" required>
               <Slider value={data.trl} onChange={(v) => set("trl", v)} />
             </Field>
-            <Field label="Please Upload: Lab/Field/Environment Test Report OR Demo Images/Video">
+            <Field label="Test report or images (25 MB) or demo video (100 MB, MP4/MOV/WebM/M4V)">
+              {data.testReport && <button type="button" className="text-sm underline" onClick={() => set("testReport", null)}>Remove report</button>}
               <FileInput value={data.testReport} onChange={(v) => set("testReport", v)} />
             </Field>
             <Field label="Do you have any IP/Patents?" required>

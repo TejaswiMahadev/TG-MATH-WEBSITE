@@ -321,3 +321,16 @@ values
   ('telangana-today-splink-pro', 'MATH at T-Hub launches Splink Pro, India''s first AI-led wellbeing platform', 'Telangana Today', 'News Publications', '2024', 'MATH hosted the launch of Splink Pro, an AI-driven human performance and wellbeing platform combining cognition, nutrition, and movement insights.', 'The platform delivers personalized assessments targeting learning, focus, and fitness, showcasing applied AI innovation emerging from the MATH ecosystem.', '/events/awards-backdrop.jpg', 'https://telanganatoday.com/math-at-t-hub-launches-splink-pro-indias-first-ai-led-wellbeing-platform', 5),
   ('nie-worlds-largest-hackathon', 'World''s largest hackathon in Hyderabad''s T-Hub: Over 2,000 take part', 'The New Indian Express', 'Press Coverage', '07 Sep 2024', 'Over 2,000 AI engineers, students, and startup builders participated in the mega AI hackathon hosted at T-Hub as part of the Global AI Summit initiatives.', 'The event challenged teams to design and deploy scalable AI/ML applications across healthcare, urban mobility, and civic governance.', '/mathhack.avif', 'https://www.newindianexpress.com/cities/hyderabad/2024/Sep/07/worlds-largest-hackathon-in-hyderabads-t-hub-over-2000-take-part', 6)
 on conflict (id) do nothing;
+begin;
+alter table public.applications add column if not exists sheet_status text
+  check (sheet_status in ('pending','confirmed','unconfirmed'));
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('application-files', 'application-files', false, 50000000)
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit;
+-- Keep public job descriptions separate from confidential submissions.
+drop policy if exists "Private application files" on storage.objects;
+create policy "Private application files" on storage.objects as restrictive
+  for all to anon, authenticated
+  using (bucket_id <> 'application-files')
+  with check (bucket_id <> 'application-files');
+commit;

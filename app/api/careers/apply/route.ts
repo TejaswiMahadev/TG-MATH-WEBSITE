@@ -1,7 +1,9 @@
+import { backupReference, driveNotice } from "@/lib/drive-backup";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { STORAGE_BUCKETS, getSupabaseAdmin } from "@/lib/supabase";
+import { verifyUpload, recoveryHtml } from "@/lib/application-files";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 function escapeHtml(value: string) {
   return value
@@ -47,44 +49,17 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let careerId = "";
-  let jobTitle = "";
-  let name = "";
-  let email = "";
-  let phone = "";
-  let linkedinUrl = "";
-  let coverNote = "";
-  let resumeFile: File | null = null;
-
-  const contentType = request.headers.get("content-type") || "";
-  if (contentType.includes("multipart/form-data")) {
-    const fd = await request.formData();
-    careerId = String(fd.get("careerId") || "").trim();
-    jobTitle = String(fd.get("jobTitle") || "").trim();
-    name = String(fd.get("name") || "").trim();
-    email = String(fd.get("email") || "").trim();
-    phone = String(fd.get("phone") || "").trim();
-    linkedinUrl = String(fd.get("linkedinUrl") || "").trim();
-    coverNote = String(fd.get("coverNote") || "").trim();
-    const file = fd.get("resume");
-    if (file instanceof File && file.size > 0) {
-      resumeFile = file;
-    }
-  } else {
-    try {
-      const body = (await request.json()) as Record<string, unknown>;
-      careerId = String(body.careerId || "").trim();
-      jobTitle = String(body.jobTitle || "").trim();
-      name = String(body.name || "").trim();
-      email = String(body.email || "").trim();
-      phone = String(body.phone || "").trim();
-      linkedinUrl = String(body.linkedinUrl || "").trim();
-      coverNote = String(body.coverNote || "").trim();
-    } catch {
-      return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
-    }
-  }
-
+  const supabase = getSupabaseAdmin();
+  const fd = await request.formData().catch(() => null);
+  if (!fd) return NextResponse.json({ error: "Invalid form." }, { status: 400 });
+  const field = (key: string) => String(fd.get(key) || "").trim();
+  const careerId = field("careerId");
+  const jobTitle = field("jobTitle");
+  const name = field("name");
+  const email = field("email");
+  const phone = field("phone");
+  const linkedinUrl = field("linkedinUrl");
+  const coverNote = field("coverNote");
   if (!jobTitle || !name || !email || !phone) {
     return NextResponse.json(
       { error: "Role, name, email, and phone are required." },
@@ -92,48 +67,14 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!resumeFile) {
-    return NextResponse.json(
-      { error: "Resume / CV (PDF) is required." },
-      { status: 400 }
-    );
+  let resume;
+  try {
+    resume = await verifyUpload(supabase, fd.get("resume"), "resume");
+  } catch {
+    return NextResponse.json({ error: "Select a valid PDF up to 10 MB." }, { status: 400 });
   }
-
-  if (
-    resumeFile.type !== "application/pdf" &&
-    !resumeFile.name.toLowerCase().endsWith(".pdf")
-  ) {
-    return NextResponse.json(
-      { error: "Please upload a valid PDF resume (.pdf)." },
-      { status: 400 }
-    );
-  }
-
-  const resumeBuffer = Buffer.from(await resumeFile.arrayBuffer());
-  const supabase = getSupabaseAdmin();
-  let resumeUrl = "";
   let savedToDb = false;
-
-  if (supabase) {
-    try {
-      const safeName = resumeFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storagePath = `applications/${Date.now()}-${safeName}`;
-      const { error: upErr } = await supabase.storage
-        .from(STORAGE_BUCKETS.careers)
-        .upload(storagePath, resumeBuffer, {
-          contentType: "application/pdf",
-          upsert: false,
-        });
-      if (!upErr) {
-        const { data: urlData } = supabase.storage
-          .from(STORAGE_BUCKETS.careers)
-          .getPublicUrl(storagePath);
-        resumeUrl = urlData.publicUrl;
-      }
-    } catch {
-      // Continue even if storage upload fails; PDF is still attached to email
-    }
-
+  if (supabase && resume) {
     try {
       const { error: dbError } = await supabase.from("job_applications").insert({
         career_id: careerId,
@@ -142,20 +83,18 @@ export async function POST(request: Request) {
         applicant_email: email,
         applicant_phone: phone,
         linkedin_url: linkedinUrl,
-        resume_url: resumeUrl,
+        resume_url: resume.path,
         cover_note: coverNote,
       });
-      if (!dbError) {
-        savedToDb = true;
-      }
+      savedToDb = !dbError;
     } catch {
-      // Continue to send email alert even if DB insert fails
+      console.error("Job application insert unavailable");
     }
   }
 
+  const backup = backupReference(fd, "career");
   const apiKey = process.env.RESEND_API_KEY;
   let emailSent = false;
-  let emailErrorMsg: string | null = null;
 
   if (apiKey) {
     const resend = new Resend(apiKey);
@@ -178,14 +117,8 @@ export async function POST(request: Request) {
         from,
         to,
         replyTo: email,
-        subject: `Job Application Alert — ${jobTitle} (${name})`,
-        attachments: [
-          {
-            filename: resumeFile.name,
-            content: resumeBuffer,
-          },
-        ],
-        html: `
+        subject: `${savedToDb ? "" : "[BACKUP] "}Job Application Alert — ${jobTitle} (${name})`,
+        html: driveNotice(backup) + (savedToDb ? "" : recoveryHtml(resume ? [resume.path] : [], !resume && !backup)) + `
           <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;color:#111827;">
             <h2 style="margin-bottom:4px;">New Job Application Received</h2>
             <p style="color:#6b7280;margin-top:0;font-size:13px;">
@@ -197,8 +130,6 @@ export async function POST(request: Request) {
               ${row("Email", `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`)}
               ${row("Phone", `<a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>`)}
               ${linkedinUrl ? row("LinkedIn / Portfolio", `<a href="${escapeHtml(linkedinUrl)}">${escapeHtml(linkedinUrl)}</a>`) : ""}
-              ${row("Resume File", escapeHtml(resumeFile.name))}
-              ${resumeUrl ? row("Resume Link", `<a href="${escapeHtml(resumeUrl)}">Download Resume (PDF)</a>`) : ""}
             </table>
 
             ${
@@ -211,33 +142,20 @@ export async function POST(request: Request) {
             }
 
             <div style="margin-top:20px;font-size:13px;color:#4b5563;">
-              The applicant's Resume PDF is attached to this email${resumeUrl ? " and available via the download link above" : ""}.<br />
-              Manage all jobs and applicants in the <a href="${siteUrl}/admin">TG MATH Admin Portal</a>.
+              Manage stored applications in the <a href="${siteUrl}/admin">TG MATH Admin Portal</a>.
             </div>
           </div>
         `,
       });
-      if (mailError) {
-        emailErrorMsg = mailError.message;
-      } else {
-        emailSent = true;
-      }
-    } catch (err) {
-      emailErrorMsg = err instanceof Error ? err.message : "Failed to send email alert.";
+      emailSent = !mailError;
+    } catch {
+      emailSent = false;
     }
-  } else {
-    emailErrorMsg = "RESEND_API_KEY is not configured.";
   }
 
-  if (!savedToDb && !emailSent) {
-    return NextResponse.json(
-      { error: emailErrorMsg || "Unable to submit job application." },
-      { status: 500 }
-    );
-  }
-
-  return NextResponse.json(
-    { ok: true, savedToDb, emailSent, emailError: emailErrorMsg },
-    { status: 201 }
-  );
+  if (!emailSent) console.error("Job application notification failed");
+  if (!savedToDb && !emailSent) return NextResponse.json({
+    error: "We could not confirm your submission. Please retry.",
+  }, { status: 502 });
+  return NextResponse.json({ ok: true, savedToDb, emailSent, driveBackedUp: !!backup, missingFiles: !resume && !backup }, { status: 201 });
 }

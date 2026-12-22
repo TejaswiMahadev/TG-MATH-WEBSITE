@@ -47,6 +47,7 @@ type EnquiryRow = {
 };
 
 type ApplicationRow = {
+  sheet_status?: "pending" | "confirmed" | "unconfirmed" | null;
   id: string;
   program: string;
   founder_first_name: string;
@@ -1202,7 +1203,7 @@ export function AdminPortal() {
                                 )}
                                 {ja.resume_url && (
                                   <a
-                                    href={ja.resume_url}
+                                    href={`/api/admin/attachment?kind=resume&id=${ja.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     download
@@ -1693,7 +1694,7 @@ export function AdminPortal() {
                         <span>{new Date(ja.created_at).toLocaleDateString()}</span>
                         {ja.resume_url && (
                           <a
-                            href={ja.resume_url}
+                            href={`/api/admin/attachment?kind=resume&id=${ja.id}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 border border-foreground/20 px-2.5 py-1 text-foreground hover:bg-foreground/5"
@@ -1829,6 +1830,7 @@ export function AdminPortal() {
                     <tr className="border-b border-foreground/10 bg-foreground/[0.03] font-mono uppercase tracking-wider text-muted-foreground whitespace-nowrap">
                       <th className="p-3">Date</th>
                       <th className="p-3">Program</th>
+                      <th className="p-3">Sheets</th>
                       <th className="p-3">Startup</th>
                       <th className="p-3">Founder</th>
                       <th className="p-3">Email</th>
@@ -1868,6 +1870,9 @@ export function AdminPortal() {
                           {new Date(app.created_at).toLocaleDateString()}
                         </td>
                         <td className="p-3 whitespace-nowrap">{app.program}</td>
+                        <td className={app.sheet_status && app.sheet_status !== "confirmed" ? "p-3 text-amber-700 font-semibold" : "p-3"}>
+                          {app.sheet_status ?? "Unknown"}
+                        </td>
                         <td className="p-3 font-medium whitespace-nowrap">{app.startup_name}</td>
                         <td className="p-3 whitespace-nowrap">
                           {app.founder_first_name} {app.founder_last_name}
@@ -1905,9 +1910,9 @@ export function AdminPortal() {
                         <td className="p-3 whitespace-nowrap">{app.hq_city || "—"}</td>
                         <td className="p-3 whitespace-nowrap">{app.incorporated || "—"}</td>
                         <td className="p-3 whitespace-nowrap">
-                          {app.pitch_deck ? (
+                          {app.pitch_deck?.startsWith("deck/") ? (
                             <a
-                              href={app.pitch_deck}
+                              href={`/api/admin/attachment?kind=deck&id=${app.id}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="underline hover:opacity-70"
@@ -1915,7 +1920,7 @@ export function AdminPortal() {
                               Deck
                             </a>
                           ) : (
-                            "—"
+                            app.pitch_deck ? "File missing" : "—"
                           )}
                         </td>
                         <td className="p-3">{app.startup_description || "—"}</td>
@@ -1928,7 +1933,9 @@ export function AdminPortal() {
                             : "—"}
                         </td>
                         <td className="p-3 whitespace-nowrap">{app.trl ?? "—"}</td>
-                        <td className="p-3 whitespace-nowrap">{app.test_report || "—"}</td>
+                        <td className="p-3 whitespace-nowrap">{app.test_report?.startsWith("report/") ? (
+                          <a className="underline" href={`/api/admin/attachment?kind=report&id=${app.id}`}>Report</a>
+                        ) : app.test_report ? "File missing" : "—"}</td>
                         <td className="p-3 whitespace-nowrap">{app.has_ip || "—"}</td>
                         <td className="p-3 whitespace-nowrap">{app.first_time_founder || "—"}</td>
                         <td className="p-3">{app.accomplishments || "—"}</td>

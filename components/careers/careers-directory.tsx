@@ -1,5 +1,7 @@
 "use client";
 
+import { uploadApplicationFile, backupApplication } from "@/lib/upload-client";
+
 import { useEffect, useState } from "react";
 import {
   Briefcase,
@@ -33,6 +35,7 @@ export function CareersDirectory() {
   const [appNote, setAppNote] = useState("");
   const [appResume, setAppResume] = useState<File | null>(null);
   const [isApplying, setIsApplying] = useState(false);
+  const [missingResume, setMissingResume] = useState(false);
   const [applyDone, setApplyDone] = useState(false);
   const [applyError, setApplyError] = useState<string | null>(null);
 
@@ -73,8 +76,8 @@ export function CareersDirectory() {
       return;
     }
 
-    if (!appResume) {
-      setApplyError("Please attach your Resume / CV (PDF).");
+    if (!appResume || !appResume.size || appResume.size > 10_000_000) {
+      setApplyError("Please attach a PDF résumé up to 10 MB.");
       return;
     }
 
@@ -90,9 +93,12 @@ export function CareersDirectory() {
       fd.append("phone", appPhone.trim());
       fd.append("linkedinUrl", appLinkedin.trim());
       fd.append("coverNote", appNote.trim());
-      if (appResume) {
-        fd.append("resume", appResume);
-      }
+      if (await appResume.slice(0, 5).text() !== "%PDF-") throw new Error("Please attach a PDF résumé.");
+      const [ticket] = await Promise.all([
+        uploadApplicationFile("resume", appResume),
+        backupApplication("career", Object.fromEntries(fd), [{ kind: "resume", file: appResume }], fd),
+      ]);
+      fd.append("resume", ticket);
 
       const res = await fetch("/api/careers/apply", {
         method: "POST",
@@ -102,17 +108,14 @@ export function CareersDirectory() {
       const result = (await res.json().catch(() => ({}))) as {
         error?: string;
         emailSent?: boolean;
-        emailError?: string | null;
+        missingFiles?: boolean;
       };
 
       if (!res.ok) {
         throw new Error(result.error || "Unable to submit application.");
       }
 
-      if (result.emailSent === false && result.emailError) {
-        throw new Error(`Application saved, but alert email failed: ${result.emailError}`);
-      }
-
+      setMissingResume(!!result.missingFiles);
       setApplyDone(true);
       setAppName("");
       setAppEmail("");
@@ -378,7 +381,8 @@ export function CareersDirectory() {
             {applyDone ? (
               <div className="py-8 text-center space-y-4">
                 <CheckCircle2 className="w-10 h-10 mx-auto text-green-600" />
-                <h3 className="font-display text-2xl">Application submitted</h3>
+                <h3 className="font-display text-2xl">{missingResume ? "Details emailed. Résumé upload incomplete." : "Application submitted"}</h3>
+                {missingResume && <p role="alert">Please keep your résumé ready for follow-up.</p>}
                 <p className="text-sm text-muted-foreground">
                   Thank you for applying to TG MATH. Our hiring team has received your
                   application and will review it shortly.
@@ -456,7 +460,7 @@ export function CareersDirectory() {
                   <label className="flex items-center justify-between gap-4 border border-dashed border-foreground/25 px-4 py-3 cursor-pointer hover:border-foreground/50 transition-colors">
                     <span className="flex items-center gap-2 text-xs text-muted-foreground truncate">
                       <Upload className="w-4 h-4 shrink-0 text-foreground" />
-                      {appResume ? appResume.name : "Attach your resume (.pdf) — required"}
+                      {appResume ? appResume.name : "Attach your resume (PDF up to 10 MB)"}
                     </span>
                     <input
                       type="file"
