@@ -248,10 +248,10 @@ export default function NuagePage() {
             {faqs.map((item, idx) => (
               <details key={item.q} open={idx === 0} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                  <span className="font-display text-xl lg:text-2xl">{item.q}</span>
-                  <ChevronDown className="w-5 h-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" />
+                  <span className="font-display text-base lg:text-lg leading-snug">{item.q}</span>
+                  <ChevronDown className="w-4 h-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-muted-foreground leading-relaxed pr-8">{item.a}</p>
+                <p className="mt-3 text-sm lg:text-base text-muted-foreground leading-relaxed pr-8">{item.a}</p>
               </details>
             ))}
           </div>
