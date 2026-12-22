@@ -196,3 +196,17 @@ test("100 MB videos use two equally sized private uploads", async () => {
   assert.equal(await client.uploadApplicationFile("video",video),"pair");
   assert.deepEqual(sizes,[50000000,50000000]);
 });
+test("uses the exact production Sheet headers and preserves text fields", async () => {
+  const ctx = setup();
+  const details = {...JSON.parse(startup.details), founderPhone: "000123", hqCity:"Test City",
+    startupDescription:"=sample", productDescription:"Example product", numFounders:"2", raisedFunding:"no"};
+  const pitchDeck = await ctx.upload("deck", "deck", "test.pdf");
+  await ctx.post(request({details:JSON.stringify(details), pitchDeck}));
+  assert.equal(ctx.sheet["Name of the Startup"],"Test");
+  assert.equal(ctx.sheet["Pitch Deck "],"test.pdf");
+  assert.equal(ctx.sheet["Head Quarters/Operational place"],"Test City");
+  assert.equal(ctx.sheet["No of Founders"],"2");
+  assert.equal(ctx.sheet["About Your Startup"],"'=sample");
+  assert.equal(ctx.sheet["Raised any Funding?"],"no");
+  assert.equal(ctx.sheet.Phone,"'000123");
+});

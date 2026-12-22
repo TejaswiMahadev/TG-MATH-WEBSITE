@@ -142,7 +142,7 @@ function buildSheetPayload(data: ApplicationPayload) {
   const tech = Array.isArray(data.technology) ? data.technology.join(", ") : "";
   const bizModel = Array.isArray(data.businessModel) ? data.businessModel.join(", ") : "";
 
-  return {
+  const fields = {
     ...data,
     Timestamp: new Date().toISOString(),
     Program: data.program || "co-working",
@@ -155,6 +155,20 @@ function buildSheetPayload(data: ApplicationPayload) {
     "Founder Phone": data.founderPhone,
     LinkedIn: data.founderLinkedIn,
     "Founder LinkedIn": data.founderLinkedIn,
+    // The linked Google Forms response tab maps literal labels, including trailing spaces.
+    "Name of the Startup": data.startupName,
+    "Head Quarters/Operational place": data.hqCity,
+    "About Your Startup": data.startupDescription,
+    "Is your company Incorporated?": data.incorporated,
+    "No of Founders": data.numFounders,
+    "About the Product/Solution (Mention the problem it solves and how does it solve)": data.productDescription,
+    "AI/ML Techniques used by your startup": tech,
+    "Use Case": data.useCases,
+    "Did you file any IP Patents?": data.hasIp,
+    "Pitch Deck ": data.pitchDeck,
+    "Raised any Funding?": data.raisedFunding,
+    "Last year annual revenue (INR)": data.annualRevenue,
+    "Who is your ideal customer? What is his/her persona?": data.idealCustomer,
     "Startup Name": data.startupName,
     Website: data.startupWebsite,
     "Startup Website": data.startupWebsite,
@@ -184,6 +198,12 @@ function buildSheetPayload(data: ApplicationPayload) {
     "Annual Revenue": data.annualRevenue,
     "Raised Funding": data.raisedFunding,
   };
+  // Preserve phone formatting and treat submitted formulas as literal text.
+  return Object.fromEntries(Object.entries(fields).map(([key, value]) => {
+    if (typeof value !== "string") return [key, value];
+    const literal = /^\s*[=+@-]/.test(value) || (/phone/i.test(key) && /^0/.test(value));
+    return [key, literal ? "'" + value : value];
+  }));
 }
 
 async function sendToGoogleSheet(data: ApplicationPayload): Promise<boolean> {
