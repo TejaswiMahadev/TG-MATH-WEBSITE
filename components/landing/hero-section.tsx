@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AnimatedSphere } from "./animated-sphere";
 
-const words = ["tomorrow", "innovation", "impact", "possibility"];
+const words = ["Tomorrow", "Innovation", "Impact", "Possibility"];
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -63,9 +63,9 @@ export function HeroSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="block">Unleashing intelligence</span>
+            <span className="block">Unleashing Intelligence</span>
             <span className="block">
-              unveiling{" "}
+              Unveiling{" "}
               <span className="relative inline-block">
                 <span key={wordIndex} className="inline-flex">
                   {words[wordIndex].split("").map((char, i) => (
