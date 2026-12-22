@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { AnimatedWave } from "./animated-wave";
 import { navGroups } from "./nav-data";
+import { LinkedInIcon, XIcon, InstagramIcon } from "./social-icons";
 
 const socialLinks = [
-  { name: "LinkedIn", href: "#" },
-  { name: "X", href: "#" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/tgmath/posts/", Icon: LinkedInIcon },
+  { name: "X", href: "https://x.com/MATHAIMl", Icon: XIcon },
+  { name: "Instagram", href: "https://www.instagram.com/tg.math/", Icon: InstagramIcon },
 ];
 
 export function FooterSection() {
@@ -43,15 +44,18 @@ export function FooterSection() {
               </p>
 
               {/* Social Links */}
-              <div className="flex gap-6">
-                {socialLinks.map((link) => (
+              <div className="flex items-center gap-4">
+                {socialLinks.map(({ name, href, Icon }) => (
                   <a
-                    key={link.name}
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 group"
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`TG MATH on ${name}`}
+                    title={name}
+                    className="block transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    <Icon className="h-8 w-8" />
                   </a>
                 ))}
               </div>
