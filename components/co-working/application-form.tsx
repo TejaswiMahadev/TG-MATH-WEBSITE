@@ -1,7 +1,7 @@
 "use client";
 
 import { uploadApplicationFile, backupApplication } from "@/lib/upload-client";
-import { validUpload } from "@/lib/upload-limits";
+import { validUpload, isImage, reportError, maxImages } from "@/lib/upload-limits";
 
 function reportKind(file: File): "video" | "report" {
   return /\.(mp4|mov|webm|m4v)$/i.test(file.name) ? "video" : "report";
@@ -30,7 +30,7 @@ type FormData = {
   coreTechnology: string;
   technology: string[];
   trl: number;
-  testReport: File | null;
+  testReport: File[];
   hasIp: string;
 
   firstTimeFounder: string;
@@ -70,7 +70,7 @@ const initialData: FormData = {
   coreTechnology: "",
   technology: [],
   trl: 1,
-  testReport: null,
+  testReport: [],
   hasIp: "",
 
   firstTimeFounder: "",
@@ -277,6 +277,44 @@ function FileInput({ value, onChange }: { value: File | null; onChange: (v: File
   );
 }
 
+function ReportFiles({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+  const [error, setError] = useState("");
+  const canAdd = files.length < maxImages && files.every(file => isImage(file.name));
+  function add(selected: FileList | null) {
+    if (!selected?.length) return;
+    const next = [...files];
+    for (const file of Array.from(selected)) {
+      if (!next.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) {
+        next.push(file);
+      }
+    }
+    const message = reportError(next);
+    setError(message);
+    if (!message) onChange(next);
+  }
+  return (
+    <div className="space-y-2 text-sm">
+      {files.map((file, index) => (
+        <div key={index} className="flex items-center gap-3 border border-foreground/15 px-4 py-3">
+          <span className="min-w-0 flex-1 break-all">{file.name}</span>
+          <button type="button" className="underline" aria-label={`Remove ${file.name}`}
+            onClick={() => { setError(""); onChange(files.filter((_, i) => i !== index)); }}>
+            Remove
+          </button>
+        </div>
+      ))}
+      {canAdd && (
+        <label className="flex items-center justify-between gap-3 border border-dashed border-foreground/20 px-4 py-4 cursor-pointer hover:border-foreground/40 focus-within:ring-2">
+          <span>{files.length ? "Add images" : "Choose a file or multiple images"}</span>
+          <input type="file" multiple className="sr-only" accept={files.length ? "image/*" : undefined}
+            onChange={e => { add(e.currentTarget.files); e.currentTarget.value = ""; }} />
+        </label>
+      )}
+      {error && <p role="alert" className="text-red-600">{error} Your previous selection is unchanged.</p>}
+    </div>
+  );
+}
+
 function Slider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   return (
     <div>
@@ -374,9 +412,8 @@ export function ApplicationForm({
       setSubmitError("Select a non-empty deck up to 25 MB.");
       return;
     }
-    if (step === 2 && data.testReport &&
-        !validUpload(reportKind(data.testReport), data.testReport.size, data.testReport.name)) {
-      setSubmitError("Select a non-empty report up to 25 MB or a demo video up to 100 MB.");
+    if (step === 2 && reportError(data.testReport)) {
+      setSubmitError(reportError(data.testReport));
       return;
     }
     if (step === steps.length - 1) {
@@ -385,17 +422,17 @@ export function ApplicationForm({
         const { pitchDeck, testReport, ...details } = data;
         if (!pitchDeck) throw new Error("Please select a pitch deck.");
         const body = new FormData();
-        const [deck, report] = await Promise.all([
+        const [deck, reports] = await Promise.all([
           uploadApplicationFile("deck", pitchDeck),
-          testReport ? uploadApplicationFile(reportKind(testReport), testReport) : null,
+          Promise.all(testReport.map(file => uploadApplicationFile(reportKind(file), file))),
           backupApplication("startup", details, [
             { kind: "deck", file: pitchDeck },
-            ...(testReport ? [{ kind: reportKind(testReport), file: testReport }] : []),
+            ...testReport.map(file => ({ kind: reportKind(file), file })),
           ], body),
         ]);
         body.set("details", JSON.stringify(details));
         body.set("pitchDeck", deck);
-        if (report) body.set("testReport", report);
+        for (const ticket of reports) body.append("testReport", ticket);
         const res = await fetch("/api/apply", { method: "POST", body });
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
@@ -550,9 +587,8 @@ export function ApplicationForm({
             <Field label="Technology Readiness Level (TRL; 1-9)" required>
               <Slider value={data.trl} onChange={(v) => set("trl", v)} />
             </Field>
-            <Field label="Test report or images (25 MB) or demo video (100 MB, MP4/MOV/WebM/M4V)">
-              {data.testReport && <button type="button" className="text-sm underline" onClick={() => set("testReport", null)}>Remove report</button>}
-              <FileInput value={data.testReport} onChange={(v) => set("testReport", v)} />
+            <Field label={`One test report or up to ${maxImages} images (25 MB total), or one demo video (100 MB, MP4/MOV/WebM/M4V)`}>
+              <ReportFiles files={data.testReport} onChange={files => set("testReport", files)} />
             </Field>
             <Field label="Do you have any IP/Patents?" required>
               <RadioGroup value={data.hasIp} onChange={(v) => set("hasIp", v)} />

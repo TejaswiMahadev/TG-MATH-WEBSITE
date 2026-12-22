@@ -63,6 +63,7 @@ function setup({ response = '{"ok":true}', failEmail = false, admin = true, fail
   const mocks = {
     "next/server": { NextResponse: Response },
     "@/lib/application-files": files,
+    "@/lib/upload-limits": limits,
     "@/lib/drive-backup": load("lib/drive-backup.ts", { "node:crypto": require("node:crypto") }),
     "@/lib/admin-auth": { isAdminAuthenticated: () => admin },
     "@/lib/supabase": { getSupabaseAdmin: () => db },
@@ -209,4 +210,46 @@ test("uses the exact production Sheet headers and preserves text fields", async 
   assert.equal(ctx.sheet["About Your Startup"],"'=sample");
   assert.equal(ctx.sheet["Raised any Funding?"],"no");
   assert.equal(ctx.sheet.Phone,"'000123");
+});
+test("multiple images remain individually downloadable and appear in the alert", async () => {
+  const ctx = setup();
+  const body = new FormData();
+  body.set("details",startup.details);
+  body.set("pitchDeck",await ctx.upload("deck","slide","deck.pdf"));
+  for (const name of ["demo.jpg","lab.PNG"]) body.append("testReport",await ctx.upload("report",name,name));
+  const response = await ctx.post(new Request("https://example.invalid",{method:"POST",body}));
+  assert.equal(response.status,200);
+  const paths = limits.reportPaths(ctx.row.test_report);
+  assert.deepEqual(paths.map(path => ctx.objects.get(path)),["demo.jpg","lab.PNG"]);
+  assert.match(ctx.emails[0].html,/demo.jpg, lab.PNG/);
+  assert.equal(ctx.sheet["Test Report"],"demo.jpg, lab.PNG");
+  for (const index of [0,1,2]) {
+    const download = await ctx.get(new Request("https://example.invalid/?kind=report&id="+ctx.row.id+"&index="+index));
+    if(index===2) assert.equal(download.status,404);
+    else assert.equal(download.headers.get("location"),paths[index]);
+  }
+});
+test("multiple uploads must be images within the combined limit", () => {
+  const photo = {name:"demo.jpeg",size:12500000};
+  assert.equal(limits.reportError([photo,photo]),"");
+  assert.match(limits.reportError([photo,photo,photo]),/25 MB/);
+  for(const name of ["report.pdf","demo.mp4"]) {
+    assert.equal(limits.reportError([{name,size:10}]),"");
+    assert.match(limits.reportError([photo,{name,size:10}]),/one report/);
+  }
+  assert.match(limits.reportError(Array(11).fill(photo)),/10 images/);
+});
+test("Drive issues one upload ticket per deck and image, rejects mixed selections", async () => {
+  const crypto = require("node:crypto");
+  const backup = load("lib/drive-backup.ts", {"node:crypto":crypto});
+  const route = load("app/api/drive-backup/route.ts", {
+    "node:crypto": crypto, "@/lib/drive-backup":backup, "@/lib/upload-limits":limits,
+  }, async () => Response.json({ok:true,sessions:[0,1,2].map(i=>"https://www.googleapis.com/upload/drive/v3/files?upload_id="+i)}));
+  const post = name => route.POST(new Request("https://example.invalid",{method:"POST",body:JSON.stringify({
+    type:"startup",details:JSON.parse(startup.details),files:[
+      {kind:"deck",name:"deck.pdf",size:100},{kind:"report",name:"demo.png",size:100},{kind:"report",name,size:100},
+    ],
+  })}));
+  assert.equal((await (await post("test.jpeg")).json()).tickets.length,3);
+  assert.equal((await post("report.pdf")).status,400);
 });

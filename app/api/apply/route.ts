@@ -1,3 +1,4 @@
+import { maxImages, reportError } from "@/lib/upload-limits";
 import { backupReference, driveNotice } from "@/lib/drive-backup";
 import { verifyUpload, recoveryHtml } from "@/lib/application-files";
 import { NextResponse } from "next/server";
@@ -248,14 +249,18 @@ export async function POST(request: Request) {
     backup = backupReference(form, "startup");
     const details = JSON.parse(String(form.get("details")));
     if (!details || typeof details.program !== "string") throw new Error();
-    const [deck, report] = await Promise.all([
+    const tickets = form.getAll("testReport");
+    if (tickets.length > maxImages) throw new Error("Too many files");
+    const [deck, ...reports] = await Promise.all([
       verifyUpload(supabase, form.get("pitchDeck"), "deck"),
-      form.has("testReport") ? verifyUpload(supabase, form.get("testReport"), "report") : null,
+      ...tickets.map(ticket => verifyUpload(supabase, ticket, "report")),
     ]);
-    missingFiles = !deck || (form.has("testReport") && !report);
-    files = [deck?.path || "", report?.path || ""];
+    const error = reportError(reports.filter(item => item !== null));
+    if (error) return NextResponse.json({ error }, { status: 400 });
+    missingFiles = !deck || reports.some(item => !item);
+    files = [deck?.path || "", ...reports.map(item => item?.path || "")];
     data = { ...details, pitchDeck: deck?.name || "Missing",
-      testReport: report?.name || (form.has("testReport") ? "Missing" : "") };
+      testReport: reports.map(item => item?.name || "Missing").join(", ") };
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
@@ -293,7 +298,7 @@ export async function POST(request: Request) {
         core_technology: data.coreTechnology || "",
         technology: Array.isArray(data.technology) ? data.technology : [],
         trl: Number.isFinite(data.trl) ? data.trl : 1,
-        test_report: files[1] || "",
+        test_report: files.slice(1).join("|"),
         has_ip: data.hasIp || "",
         first_time_founder: data.firstTimeFounder || "",
         accomplishments: data.accomplishments || "",

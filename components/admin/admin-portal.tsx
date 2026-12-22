@@ -1,5 +1,6 @@
 "use client";
 
+import { reportPaths } from "@/lib/upload-limits";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -1933,8 +1934,14 @@ export function AdminPortal() {
                             : "—"}
                         </td>
                         <td className="p-3 whitespace-nowrap">{app.trl ?? "—"}</td>
-                        <td className="p-3 whitespace-nowrap">{app.test_report?.startsWith("report/") ? (
-                          <a className="underline" href={`/api/admin/attachment?kind=report&id=${app.id}`}>Report</a>
+                        <td className="p-3 whitespace-nowrap">{reportPaths(app.test_report).length ? (
+                          <div className="flex flex-col gap-1">
+                            {reportPaths(app.test_report).map((path, index) => (
+                              <a key={index} className="underline" href={`/api/admin/attachment?kind=report&id=${app.id}&index=${index}`}>
+                                {path.slice("report/".length + 37).replace(/:2$/, "")}
+                              </a>
+                            ))}
+                          </div>
                         ) : app.test_report ? "File missing" : "—"}</td>
                         <td className="p-3 whitespace-nowrap">{app.has_ip || "—"}</td>
                         <td className="p-3 whitespace-nowrap">{app.first_time_founder || "—"}</td>

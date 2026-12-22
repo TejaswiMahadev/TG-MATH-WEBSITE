@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { seal, unseal } from "@/lib/drive-backup";
-import { validUpload } from "@/lib/upload-limits";
+import { validUpload, reportError } from "@/lib/upload-limits";
 
 const failure = () => new Response(null, { status: 502 });
 const invalid = () => new Response(null, { status: 400 });
@@ -15,7 +15,8 @@ export async function POST(request: Request) {
         !files.every(f => f.name.length <= 255)) return invalid();
     if (type === "startup") {
       if (!details.founderEmail || !details.startupName || files[0]?.kind !== "deck" ||
-          files.length > 2 || (files.length === 2 && !["report", "video"].includes(files[1].kind))) return invalid();
+          files.slice(1).some((f: { kind: string }) => !["report", "video"].includes(f.kind)) ||
+          reportError(files.slice(1))) return invalid();
     } else if (type !== "career" || !details.email || !details.jobTitle ||
                files.length !== 1 || files[0].kind !== "resume") return invalid();
     const id = crypto.randomUUID();

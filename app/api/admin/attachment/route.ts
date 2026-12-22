@@ -1,3 +1,4 @@
+import { reportPaths } from "@/lib/upload-limits";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import { privateBucket } from "@/lib/application-files";
 import { getSupabaseAdmin } from "@/lib/supabase";
@@ -18,7 +19,8 @@ export async function GET(request: Request) {
     const column = kind === "resume" ? "resume_url" : kind === "deck" ? "pitch_deck" : "test_report";
     const table = kind === "resume" ? "job_applications" : "applications";
     const { data } = await db.from(table).select(`path:${column}`).eq("id", id).maybeSingle();
-    path = data?.path;
+    const index = Number(params.get("index") ?? 0);
+    path = kind === "report" ? reportPaths(data?.path)[index] : data?.path;
     if (!path?.startsWith(kind + "/")) return new Response(null, { status: 404 });
   }
   const split = path.startsWith("report/") && path.endsWith(":2");

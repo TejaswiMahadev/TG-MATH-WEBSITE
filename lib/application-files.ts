@@ -62,7 +62,7 @@ export async function verifyUpload(db: SupabaseClient | null, value: FormDataEnt
   if (total !== size || (kind === "resume" && header.toString("ascii", 0, 5) !== "%PDF-") ||
       (kind === "video" && header.toString("ascii", 4, 8) !== "ftyp" &&
         header.toString("hex", 0, 4) !== "1a45dfa3")) throw new Error("File mismatch");
-  return { path: size > 50_000_000 ? path + ":2" : path as string, name: name as string };
+  return { path: size > 50_000_000 ? path + ":2" : path as string, name: name as string, size: size as number };
 }
 
 export function recoveryHtml(paths: string[], missing: boolean) {
