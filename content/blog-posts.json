@@ -1,6 +1,7 @@
 [
   {
     "slug": "role-of-gpu-cpu-and-data-access-in-ai",
+    "image": "/blog/role-of-gpu-cpu-and-data-access-in-ai.webp",
     "title": "Role of GPU, CPU, and Data Access in AI",
     "paragraphs": [
       "Did you know that AI training powered by Graphics Processing Units (GPUs) can be up to 100 times faster than",
@@ -75,6 +76,7 @@
   },
   {
     "slug": "5-global-problems-ai-can-solve-for-a-better-future",
+    "image": "/blog/5-global-problems-ai-can-solve-for-a-better-future.webp",
     "title": "5 Global Problems AI Can Solve for a Better Future",
     "paragraphs": [
       "The following list highlights five critical global challenges that AI technology is all set to address:",
@@ -143,6 +145,7 @@
   },
   {
     "slug": "how-startups-can-solve-ais-biggest-challenges",
+    "image": "/blog/how-startups-can-solve-ais-biggest-challenges.webp",
     "title": "How Startups Can Solve AIs Biggest Challenges?",
     "paragraphs": [
       "This statement by Andrew Ng, co-founder of Google Brain and Coursera, is indeed true.",
@@ -218,6 +221,7 @@
   },
   {
     "slug": "how-can-india-become-a-global-leader-in-artificial-intelligence",
+    "image": "/blog/how-can-india-become-a-global-leader-in-artificial-intelligence.webp",
     "title": "How Can India Become a Global Leader in Artificial Intelligence?",
     "paragraphs": [
       "The artificial intelligence ecosystem is thriving with all the latest developments worldwide.",
@@ -287,6 +291,7 @@
   },
   {
     "slug": "how-ai-based-startup-ecosystem-is-flourishing-in-india-know-more",
+    "image": "/blog/how-ai-based-startup-ecosystem-is-flourishing-in-india-know-more.webp",
     "title": "How AI-Based Startup Ecosystem is Flourishing in India | Know More",
     "paragraphs": [
       "Startups in India are rapidly evolving, and artificial intelligence has become their core.",
@@ -366,6 +371,7 @@
   },
   {
     "slug": "a-glimpse-into-indias-connected-future-with-v2x-and-smart-infrastructure",
+    "image": "/blog/a-glimpse-into-indias-connected-future-with-v2x-and-smart-infrastructure.webp",
     "title": "A Glimpse into India’s Connected Future with V2X and Smart Infrastructure",
     "paragraphs": [
       "In the hustle and bustle of modern city life, where daily commutes are often synonymous with gridlocked roads",

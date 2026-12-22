@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 import posts from "@/content/blog-posts.json";
 
-type Post = { slug: string; title: string; teaser: string; paragraphs: string[] };
+type Post = { slug: string; image?: string; title: string; teaser: string; paragraphs: string[] };
 
 const allPosts = posts as Post[];
 
@@ -56,10 +56,22 @@ export default function BlogPage() {
               href={`/resources/blog/${post.slug}`}
               className="bg-background p-8 lg:p-10 group hover:bg-foreground/[0.02] transition-colors flex flex-col"
             >
-              <div className="aspect-[16/9] bg-foreground/[0.03] border border-foreground/10 mb-6 flex items-center justify-center">
-                <span className="font-mono text-xs text-muted-foreground">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
+              <div className="aspect-[16/9] bg-foreground/[0.03] border border-foreground/10 mb-6 flex items-center justify-center overflow-hidden">
+                {post.image ? (
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    width={740}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                )}
               </div>
               <h2 className="font-display text-2xl leading-snug mb-3">{post.title}</h2>
               <p className="text-muted-foreground leading-relaxed flex-1">{post.teaser}</p>

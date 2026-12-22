@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell";
 import posts from "@/content/blog-posts.json";
 
-type Post = { slug: string; title: string; teaser: string; paragraphs: string[] };
+type Post = { slug: string; image?: string; title: string; teaser: string; paragraphs: string[] };
 
 const allPosts = posts as Post[];
 
@@ -43,11 +43,13 @@ export async function generateMetadata({
       url: `https://tgmath.org/resources/blog/${slug}`,
       siteName: "TGMath",
       type: "article",
+      ...(post.image && { images: [`https://tgmath.org${post.image}`] }),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: post.teaser,
+      ...(post.image && { images: [`https://tgmath.org${post.image}`] }),
     },
   };
 }
@@ -72,6 +74,7 @@ export default async function BlogPostPage({
   "@type": "Article",
   "headline": post.title,
   "description": post.teaser,
+  ...(post.image && { "image": `https://tgmath.org${post.image}` }),
   "url": `https://tgmath.org/resources/blog/${slug}`,
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -106,6 +109,16 @@ export default async function BlogPostPage({
 
       <PageSection>
         <article className="max-w-3xl mx-auto">
+          {post.image && (
+            <img
+              src={post.image}
+              alt={post.title}
+              width={740}
+              height={540}
+              decoding="async"
+              className="w-full h-auto mb-10 border border-foreground/10"
+            />
+          )}
           {post.paragraphs.map((para, i) =>
             isHeading(para) ? (
               <h2 key={i} className="font-display text-2xl lg:text-3xl mt-12 mb-4 first:mt-0">
