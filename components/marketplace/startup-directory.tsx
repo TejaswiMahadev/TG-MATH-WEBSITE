@@ -1391,7 +1391,7 @@ export function StartupDirectory() {
         <div className="border border-foreground/10 p-10 lg:p-16 text-center">
           <h3 className="font-display text-2xl mb-3">Advertise on the marketplace</h3>
           <p className="text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Reach founders, mentors, and investors across the MATH ecosystem. Get in touch to list
+            Reach founders, mentors, and investors across the TG MATH ecosystem. Get in touch to list
             your startup or feature your product in the marketplace.
           </p>
           <a

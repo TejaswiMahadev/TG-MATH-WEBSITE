@@ -5,7 +5,7 @@ import { StartupDirectory } from "@/components/marketplace/startup-directory";
 export const metadata: Metadata = {
   title: "Marketplace",
   description:
-    "1 Platform. 100+ AI Based Startups. Unlimited Opportunities. Discover startups across the MATH ecosystem and connect with innovators.",
+    "1 Platform. 100+ AI Based Startups. Unlimited Opportunities. Discover startups across the TG MATH ecosystem and connect with innovators.",
 };
 
 export default function MarketplacePage() {
@@ -24,7 +24,7 @@ export default function MarketplacePage() {
             Based Startups.
           </>
         }
-        lead="Unlimited opportunities—explore the solutions built by startups in the MATH ecosystem and connect with the innovators behind them."
+        lead="Unlimited opportunities—explore the solutions built by startups in the TG MATH ecosystem and connect with the innovators behind them."
       />
 
       <PageSection className="border-b-0">

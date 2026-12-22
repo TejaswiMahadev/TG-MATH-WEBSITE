@@ -14,7 +14,7 @@ export const navGroups: NavGroup[] = [
     title: "About",
     href: "/about",
     links: [
-      { name: "About MATH", href: "/about" },
+      { name: "About TG MATH", href: "/about" },
       { name: "Board of Directors", href: "/board-of-directors" },
     ],
   },

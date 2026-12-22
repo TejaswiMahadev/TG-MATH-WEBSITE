@@ -68,7 +68,7 @@ function row(label: string, value: string | number | string[] | undefined) {
 function buildEmailHtml(data: ApplicationPayload) {
   return `
     <div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;">
-      <h2 style="margin-bottom:4px;">New MATH application: ${escapeHtml(data.startupName)}</h2>
+      <h2 style="margin-bottom:4px;">New TG MATH application: ${escapeHtml(data.startupName)}</h2>
       <p style="color:#6b6b6b;margin-top:0;font-size:13px;">Program: ${escapeHtml(data.program)}</p>
 
       <h3 style="margin-bottom:4px;">Founder</h3>

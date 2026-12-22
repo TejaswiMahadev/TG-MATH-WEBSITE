@@ -394,7 +394,7 @@ export function ApplicationForm({
       </span>
       <h3 className="font-display text-3xl lg:text-4xl mb-4">Application received.</h3>
       <p className="text-muted-foreground max-w-md mx-auto mb-8">
-        Thanks, {data.founderFirstName || "founder"}. The MATH team will review your application
+        Thanks, {data.founderFirstName || "founder"}. The TG MATH team will review your application
         for {data.startupName || "your startup"} and get back to you at {data.founderEmail || "your email"}.
       </p>
       <button

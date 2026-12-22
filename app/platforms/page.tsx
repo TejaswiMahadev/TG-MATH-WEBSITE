@@ -5,7 +5,7 @@ import { PageShell, PageHero, PageSection } from "@/components/pages/page-shell"
 export const metadata: Metadata = {
   title: "Platforms — TG MATH",
   description:
-    "MATH platforms: AI Career Finder for talent, CaseLab for innovation partnerships, and Data Lake for datasets and insights.",
+    "TG MATH platforms: AI Career Finder for talent, CaseLab for innovation partnerships, and Data Lake for datasets and insights.",
 };
 
 const platforms = [
@@ -48,7 +48,7 @@ export default function PlatformsPage() {
             ideas into impact.
           </>
         }
-        lead="MATH platforms give founders the talent, partnerships, and data they need to build, validate, and scale AI solutions."
+        lead="TG MATH platforms give founders the talent, partnerships, and data they need to build, validate, and scale AI solutions."
       />
 
       <PageSection className="border-b-0">

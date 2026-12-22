@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const photos = [
-  { src: "/events/stage-keynote.jpg", alt: "Keynote address on stage at a MATH event" },
+  { src: "/events/stage-keynote.jpg", alt: "Keynote address on stage at a TG MATH event" },
   { src: "/events/conference-panel.jpg", alt: "Panel discussion in front of a full conference hall" },
-  { src: "/events/award-ceremony.jpg", alt: "Award presentation moment at a MATH ceremony" },
-  { src: "/events/awards-backdrop.jpg", alt: "Awards stage backdrop at a MATH recognition event" },
+  { src: "/events/award-ceremony.jpg", alt: "Award presentation moment at a TG MATH ceremony" },
+  { src: "/events/awards-backdrop.jpg", alt: "Awards stage backdrop at a TG MATH recognition event" },
 ];
 
 export function PastEventsCarousel() {

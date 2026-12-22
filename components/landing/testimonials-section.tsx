@@ -7,7 +7,7 @@ const testimonials = [
   {
     quote: "The AI-powered GTM co-founder helping startups launch faster.",
     author: "Rava AI",
-    role: "MATH Ecosystem",
+    role: "TG MATH Ecosystem",
     company: "Impact Story",
     metric: "AI GTM platform",
     image: "/ravaai.jpeg",
@@ -16,7 +16,7 @@ const testimonials = [
   {
     quote: "Built 12,000+ AI agent systems with the TG MATH ecosystem.",
     author: "Adya",
-    role: "MATH Ecosystem",
+    role: "TG MATH Ecosystem",
     company: "Impact Story",
     metric: "12,000+ agent systems",
     image: "/adyaai.jpeg",
@@ -25,7 +25,7 @@ const testimonials = [
   {
     quote: "The AI hiring copilot transforming recruitment.",
     author: "Hire++",
-    role: "MATH Ecosystem",
+    role: "TG MATH Ecosystem",
     company: "Impact Story",
     metric: "AI hiring copilot",
     image: "/hire==.jpeg",

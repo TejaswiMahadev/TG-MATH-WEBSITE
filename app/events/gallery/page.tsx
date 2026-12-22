@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     absolute: "AI & Startup Event Gallery in Hyderabad | TGMath",
   },
   description:
-    "Explore highlights from past TGMath events in Hyderabad, including MATHADEMIA 2024, MATH Innovation Gala 2024 and Global AI Summit 2024. Discover AI conferences, startup showcases and innovation events.",
+    "Explore highlights from past TGMath events in Hyderabad, including MATHADEMIA 2024, TG MATH Innovation Gala 2024 and Global AI Summit 2024. Discover AI conferences, startup showcases and innovation events.",
   alternates: {
     canonical: "/events/gallery",
   },
@@ -35,15 +35,15 @@ const events = [
     year: "2024",
     kind: "Flagship",
     blurb:
-      "A gathering of founders, mentors, and partners across the MATH Centre of Excellence to learn, connect, and celebrate the AI/ML community.",
+      "A gathering of founders, mentors, and partners across the TG MATH Centre of Excellence to learn, connect, and celebrate the AI/ML community.",
     image: "/mathademia-2024.jpeg",
   },
   {
-    name: "MATH Innovation Gala 2024",
+    name: "TG MATH Innovation Gala 2024",
     year: "2024",
     kind: "Gala",
     blurb:
-      "An evening recognising standout startups, mentors, and milestones from across the MATH ecosystem.",
+      "An evening recognising standout startups, mentors, and milestones from across the TG MATH ecosystem.",
     image: "/math-innovation-gala-2024.jpeg",
   },
   {
@@ -73,7 +73,7 @@ export default function EventGalleryPage() {
             the ecosystem.
           </>
         }
-        lead="Summits, showcases, hackathons, and galas from across the MATH ecosystem—moments where founders, mentors, and partners came together to build and celebrate."
+        lead="Summits, showcases, hackathons, and galas from across the TG MATH ecosystem—moments where founders, mentors, and partners came together to build and celebrate."
         actions={
           <>
             <PrimaryLink href="/#contact">Host an event</PrimaryLink>
@@ -111,7 +111,7 @@ export default function EventGalleryPage() {
         </div>
 
         <p className="mt-12 text-center text-muted-foreground max-w-2xl mx-auto">
-          Photos and recaps are added as events wrap. Want to bring your event to the MATH
+          Photos and recaps are added as events wrap. Want to bring your event to the TG MATH
           community?
         </p>
         <div className="mt-8 flex justify-center gap-4">

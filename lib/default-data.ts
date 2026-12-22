@@ -273,7 +273,7 @@ export const defaultMediaItems: MediaItem[] = [
     category: "Media Mentions",
     date: "2026",
     summary:
-      "At the MATH Roadshow in collaboration with HyderabadMavericks and Global HealthX, leaders explored the diagnostics gap, clinical decision-making, mental health access, and drug discovery.",
+      "At the TG MATH Roadshow in collaboration with HyderabadMavericks and Global HealthX, leaders explored the diagnostics gap, clinical decision-making, mental health access, and drug discovery.",
     excerpt:
       "Healthcare professionals who know how to work with AI will help define the future of healthcare. CognitiveBotics (Udaya Dintyala) and Healix Engage (Varun Mallapragada) presented practical innovations, alongside panellists Kinjal Saxena, Sarvesh Singh, Dr Sonali Chaturvedi, and Amol Kodag, moderated by Pooja Vidyashankar.",
     image: "/healthcare.jpeg",
@@ -281,12 +281,12 @@ export const defaultMediaItems: MediaItem[] = [
   },
   {
     id: "the-hindu-global-ai-summit",
-    title: "Hyderabad to host Global AI Summit; MATH Centre of Excellence highlighted",
+    title: "Hyderabad to host Global AI Summit; TG MATH Centre of Excellence highlighted",
     publication: "The Hindu",
     category: "Newspaper Articles",
     date: "08 Mar 2024",
     summary:
-      "Coverage of Telangana's AI ecosystem roadmap and the inauguration of the Machine Learning & AI Technology Hub (MATH) at T-Hub.",
+      "Coverage of Telangana's AI ecosystem roadmap and the inauguration of the Machine Learning & AI Technology Hub (TG MATH) at T-Hub.",
     excerpt:
       "The initiative brings together government, academia including IIIT Hyderabad and IIT Hyderabad, and startups to build cross-domain AI solutions and strengthen Telangana's AI infrastructure.",
     image: "/global-ai-summit.jpg",
@@ -294,12 +294,12 @@ export const defaultMediaItems: MediaItem[] = [
   },
   {
     id: "telangana-today-mathack-2",
-    title: "MATH, DST & T-Hub announce MATHack 2.0 in Hyderabad",
+    title: "TG MATH, DST & T-Hub announce MATHack 2.0 in Hyderabad",
     publication: "Telangana Today",
     category: "Press Coverage",
     date: "2024",
     summary:
-      "MATH, in partnership with DST and T-Hub, announced MATHack 2.0—a 36-hour AI-focused hackathon bringing builders together ahead of the Global AI Innovation Summit.",
+      "TG MATH, in partnership with DST and T-Hub, announced MATHack 2.0—a 36-hour AI-focused hackathon bringing builders together ahead of the Global AI Innovation Summit.",
     excerpt:
       "Participants built generative AI and machine learning prototypes addressing real-world public-sector and industry problem statements.",
     image: "/events/conference-panel.jpg",
@@ -307,14 +307,14 @@ export const defaultMediaItems: MediaItem[] = [
   },
   {
     id: "telangana-today-splink-pro",
-    title: "MATH at T-Hub launches Splink Pro, India's first AI-led wellbeing platform",
+    title: "TG MATH at T-Hub launches Splink Pro, India's first AI-led wellbeing platform",
     publication: "Telangana Today",
     category: "News Publications",
     date: "2024",
     summary:
-      "MATH hosted the launch of Splink Pro, an AI-driven human performance and wellbeing platform combining cognition, nutrition, and movement insights.",
+      "TG MATH hosted the launch of Splink Pro, an AI-driven human performance and wellbeing platform combining cognition, nutrition, and movement insights.",
     excerpt:
-      "The platform delivers personalized assessments targeting learning, focus, and fitness, showcasing applied AI innovation emerging from the MATH ecosystem.",
+      "The platform delivers personalized assessments targeting learning, focus, and fitness, showcasing applied AI innovation emerging from the TG MATH ecosystem.",
     image: "/events/awards-backdrop.jpg",
     url: "https://telanganatoday.com/math-at-t-hub-launches-splink-pro-indias-first-ai-led-wellbeing-platform",
   },

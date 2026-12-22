@@ -46,7 +46,7 @@ const postings = [
   },
   {
     title: "Product Design Intern",
-    company: "MATH Ecosystem Partner",
+    company: "TG MATH Ecosystem Partner",
     type: "Internship",
     location: "Remote",
     duration: "3 months",

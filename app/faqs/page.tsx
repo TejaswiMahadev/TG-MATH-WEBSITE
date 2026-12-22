@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "FAQs — TG MATH",
   description:
-    "Frequently asked questions about the MATH Centre of Excellence, programs, resources, and how to engage.",
+    "Frequently asked questions about the TG MATH Centre of Excellence, programs, resources, and how to engage.",
 };
 
 const faqs = [
@@ -18,19 +18,19 @@ const faqs = [
     a: "We provide resources such as mentorship, help raising capital, office space, community and network, corporate partnerships, technical resources, and access to industry experts.",
   },
   {
-    q: "What is the MATH Centre of Excellence (CoE)?",
-    a: "MATH (Machine Learning & Artificial Intelligence Technology Hub) CoE fosters expertise, collaboration, and innovation in AI and ML. It serves as a focal point for knowledge sharing, research, and development.",
+    q: "What is the TG MATH Centre of Excellence (CoE)?",
+    a: "TG MATH (Machine Learning & Artificial Intelligence Technology Hub) CoE fosters expertise, collaboration, and innovation in AI and ML. It serves as a focal point for knowledge sharing, research, and development.",
   },
   {
-    q: "Why should my startup consider joining MATH CoE?",
+    q: "Why should my startup consider joining TG MATH CoE?",
     a: "We provide startups with expertise access, resource availability, infrastructure, and collaboration opportunities—accelerating their growth and development.",
   },
   {
-    q: "What resources and support does MATH CoE offer to startups?",
+    q: "What resources and support does TG MATH CoE offer to startups?",
     a: "Alongside infrastructure and mentorship, we offer cohort and accelerator programs along with workshops.",
   },
   {
-    q: "How do startups benefit from collaboration within MATH CoE?",
+    q: "How do startups benefit from collaboration within TG MATH CoE?",
     a: "Startups have the opportunity to utilize the infrastructure, including the computing lab and data lake.",
   },
   {
@@ -42,15 +42,15 @@ const faqs = [
     a: "Startups gain access to experienced mentors, advisors, and industry experts. Mentorship may cover technical guidance, business strategy, fundraising, and other aspects crucial to startup success.",
   },
   {
-    q: "Does MATH provide funding opportunities?",
+    q: "Does TG MATH provide funding opportunities?",
     a: "We provide access to a network of investors and help startups gain insight into the fundraising process and the variety of financing options available.",
   },
   {
-    q: "How does MATH support intellectual property and patenting?",
-    a: "MATH guides startups toward protecting their innovations, with access to expert advice on IP and patenting as part of the broader support ecosystem.",
+    q: "How does TG MATH support intellectual property and patenting?",
+    a: "TG MATH guides startups toward protecting their innovations, with access to expert advice on IP and patenting as part of the broader support ecosystem.",
   },
   {
-    q: "How can I engage with MATH virtually?",
+    q: "How can I engage with TG MATH virtually?",
     a: "Through remote access to facilities, virtual collaboration platforms, remote mentorship, online workshops and training, virtual networking events, cloud-based infrastructure, online community forums, virtual demo days and pitch sessions, and virtual incubation programs.",
   },
 ];
@@ -65,7 +65,7 @@ export default function FaqsPage() {
           { name: "FAQs", href: "/faqs" },
         ]}
         title={<>Questions, answered.</>}
-        lead="Common questions about the MATH Centre of Excellence, our programs, and how to get involved."
+        lead="Common questions about the TG MATH Centre of Excellence, our programs, and how to get involved."
       />
 
       <PageSection>
@@ -89,7 +89,7 @@ export default function FaqsPage() {
           <h2 className="font-display text-3xl lg:text-4xl tracking-tight max-w-xl">
             Still have questions?
           </h2>
-          <PrimaryLink href="/#contact">Contact the MATH team</PrimaryLink>
+          <PrimaryLink href="/#contact">Contact the TG MATH team</PrimaryLink>
         </div>
       </PageSection>
     </PageShell>
