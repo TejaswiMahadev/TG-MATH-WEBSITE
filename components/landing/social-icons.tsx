@@ -59,14 +59,8 @@ export function InstagramIcon({ className }: IconProps) {
 export function YouTubeIcon({ className }: IconProps) {
   return (
     <svg {...svgProps} className={className}>
-      <defs>
-        <linearGradient id="yt-red" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#F24955" />
-          <stop offset="1" stopColor="#E92D3C" />
-        </linearGradient>
-      </defs>
-      <rect x="2" y="8" width="44" height="32" rx="9" fill="url(#yt-red)" />
-      <path d="M19 16.5 32 24l-13 7.5Z" fill="#fff" />
+      <rect x="0" y="6" width="48" height="36" rx="10" fill="#FF0000" />
+      <path d="M18.5 15 34 24l-15.5 9Z" fill="#fff" />
     </svg>
   );
 }
