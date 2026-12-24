@@ -55,3 +55,13 @@ export function InstagramIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function YouTubeIcon({ className }: IconProps) {
+  return (
+    <svg {...svgProps} className={className}>
+      <rect x="4" y="4" width="40" height="40" rx="9" fill="#FF0000" />
+      <rect x="11" y="15" width="26" height="18" rx="5" fill="#fff" />
+      <path d="M21 19.5 29 24l-8 4.5Z" fill="#FF0000" />
+    </svg>
+  );
+}
