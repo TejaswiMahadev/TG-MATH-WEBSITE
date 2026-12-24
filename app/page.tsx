@@ -2,7 +2,6 @@ import { Navigation } from "@/components/landing/navigation";
 import { HeroSection } from "@/components/landing/hero-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { PartnersSection } from "@/components/landing/partners-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
 import { SecuritySection } from "@/components/landing/security-section";
 import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { FaqHomeSection } from "@/components/landing/faq-home-section";
@@ -16,7 +15,6 @@ export default function Home() {
       <HeroSection />
       <FeaturesSection />
       <PartnersSection />
-      <InfrastructureSection />
       <SecuritySection />
       <TestimonialsSection />
       <FaqHomeSection />
