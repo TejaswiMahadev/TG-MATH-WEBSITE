@@ -2,12 +2,13 @@
 
 import { AnimatedWave } from "./animated-wave";
 import { navGroups } from "./nav-data";
-import { LinkedInIcon, XIcon, InstagramIcon } from "./social-icons";
+import { LinkedInIcon, XIcon, InstagramIcon, YouTubeIcon } from "./social-icons";
 
 const socialLinks = [
   { name: "LinkedIn", href: "https://www.linkedin.com/company/tgmath/posts/", Icon: LinkedInIcon },
   { name: "X", href: "https://x.com/MATHAIMl", Icon: XIcon },
   { name: "Instagram", href: "https://www.instagram.com/tg.math/", Icon: InstagramIcon },
+  { name: "YouTube", href: "https://www.youtube.com/@MATHubAIML", Icon: YouTubeIcon },
 ];
 
 export function FooterSection() {
