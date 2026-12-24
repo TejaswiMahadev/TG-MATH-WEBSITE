@@ -22,17 +22,17 @@ export function PartnersSection() {
         {/* Static logo row: the six partners shown once, centered */}
         <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-20">
           {partners.map((partner) => (
-            <div
-              key={partner.name}
-              className={`shrink-0 ${partner.size ?? "h-16 lg:h-20"} flex items-center justify-center`}
-            >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="h-full w-auto object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
-              />
-            </div>
-          ))}
+  <div
+    key={partner.name}
+    className="h-24 lg:h-28 w-36 lg:w-44 flex items-center justify-center"
+  >
+    <img
+      src={partner.logo}
+      alt={partner.name}
+      className="h-full w-full object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
+    />
+  </div>
+))}
         </div>
       </div>
     </section>
