@@ -19,22 +19,5 @@ export function PartnersSection() {
           </h2>
         </div>
 
-        {/* Static logo grid: four per row on every screen size */}
-        <div className="grid grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-12 lg:gap-y-14 max-w-5xl mx-auto">
-          {partners.map((partner) => (
-            <div
-              key={partner.name}
-              className="h-16 md:h-24 lg:h-28 w-full flex items-center justify-center"
-            >
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                className="h-full w-full max-w-44 object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+        {/* Static logo row: all partners side by side in one line */}
+        <div className="flex flex-nowrap items-center justify-between gap-2 md:gap-6 lg:gap-8">
