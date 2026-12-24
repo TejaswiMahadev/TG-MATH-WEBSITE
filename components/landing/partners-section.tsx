@@ -5,7 +5,8 @@ const partners = [
   { name: "NVIDIA", logo: "/partners/nvidia.png" },
   { name: "Microsoft Azure", logo: "/partners/microsoft-azure.png" },
   { name: "Patil Group of Companies", logo: "/partners/patil-group.png" },
-  { name: "Pi", logo: "/partners/pi.png" },
+  { name: "Pi", logo: "/partners/pi.svg", size: "h-28 lg:h-32" },
+  { name: "TriNet", logo: "/partners/trinet.svg" },
 ];
 
 export function PartnersSection() {
@@ -23,7 +24,7 @@ export function PartnersSection() {
           {partners.map((partner) => (
             <div
               key={partner.name}
-              className="shrink-0 h-16 lg:h-20 flex items-center justify-center"
+              className={`shrink-0 ${partner.size ?? "h-16 lg:h-20"} flex items-center justify-center`}
             >
               <img
                 src={partner.logo}
