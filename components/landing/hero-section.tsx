@@ -147,7 +147,7 @@ export function HeroSection() {
             <div key={i} className="flex gap-10 sm:gap-16">
               {[
                 { value: "80+", label: "startups supported", company: "PROGRAMS" },
-                { value: "50+", label: "mentor sessions", company: "MENTORSHIP" },
+                { value: "100+", label: "mentor sessions", company: "MENTORSHIP" },
                 { value: "140+", label: "investor introductions", company: "FUNDING" },
                 { value: "$2M+", label: "cloud credits disbursed", company: "INFRASTRUCTURE" },
                 { value: "60+", label: "corporate connections", company: "ECOSYSTEM" },
