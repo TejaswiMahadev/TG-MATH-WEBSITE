@@ -5,7 +5,7 @@ const partners = [
   { name: "NVIDIA", logo: "/partners/nvidia.png" },
   { name: "Microsoft Azure", logo: "/partners/microsoft-azure.png" },
   { name: "Patil Group of Companies", logo: "/partners/patil-group.png" },
-  { name: "Pi", logo: "/partners/pi.svg", size: "h-28 lg:h-32" },
+  { name: "Pi", logo: "/partners/pi.svg" },
   { name: "TriNet", logo: "/partners/trinet.svg" },
 ];
 
@@ -19,20 +19,20 @@ export function PartnersSection() {
           </h2>
         </div>
 
-        {/* Static logo row: the six partners shown once, centered */}
-        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-10 lg:gap-x-20">
+        {/* Static logo grid: four per row on every screen size */}
+        <div className="grid grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-12 lg:gap-y-14 max-w-5xl mx-auto">
           {partners.map((partner) => (
-  <div
-    key={partner.name}
-    className="h-24 lg:h-28 w-36 lg:w-44 flex items-center justify-center"
-  >
-    <img
-      src={partner.logo}
-      alt={partner.name}
-      className="h-full w-full object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
-    />
-  </div>
-))}
+            <div
+              key={partner.name}
+              className="h-16 md:h-24 lg:h-28 w-full flex items-center justify-center"
+            >
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="h-full w-full max-w-44 object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>
