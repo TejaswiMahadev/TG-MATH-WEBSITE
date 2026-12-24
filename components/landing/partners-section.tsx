@@ -21,3 +21,20 @@ export function PartnersSection() {
 
         {/* Static logo row: all partners side by side in one line */}
         <div className="flex flex-nowrap items-center justify-between gap-2 md:gap-6 lg:gap-8">
+          {partners.map((partner) => (
+            <div
+              key={partner.name}
+              className="flex-1 min-w-0 h-8 md:h-14 lg:h-16 flex items-center justify-center"
+            >
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                className="h-full w-full object-contain drop-shadow-lg opacity-90 hover:opacity-100 hover:drop-shadow-2xl hover:scale-105 transition-all duration-300"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
