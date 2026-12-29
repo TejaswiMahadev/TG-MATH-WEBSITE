@@ -27,7 +27,7 @@ const sections = [
   },
   {
     title: "4. Duplicate or Erroneous Transactions",
-    body: "In the event of a duplicate payment or technical transaction error, please write to Reachus@tgmath.org within 7 business days with your transaction reference number. Verified refunds are processed to the original payment method within 10–14 working days.",
+    body: "In the event of a duplicate payment or technical transaction error, please write to reachus@tgmath.org within 7 business days with your transaction reference number. Verified refunds are processed to the original payment method within 10–14 working days.",
   },
 ];
 
