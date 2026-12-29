@@ -92,7 +92,7 @@ test("uploads actual bytes and limits downloads to admins", async () => {
   assert.equal((await ctx.post(await ctx.startup())).status, 200);
   assert.equal(ctx.objects.get(ctx.row.pitch_deck), "deck bytes");
   assert.equal(ctx.objects.get(ctx.row.test_report), "report bytes");
-  assert.equal(ctx.sheet.pitchDeck, "deck.pdf");
+  assert.equal(ctx.sheet.pitchDeck, "https://tgmath.org/api/admin/attachment?kind=deck&id=" + ctx.row.id);
   assert.equal(ctx.row.sheet_status, "confirmed");
   for (const kind of ["deck", "report"]) {
     const req = new Request("https://example.invalid/?kind=" + kind + "&id=" + ctx.row.id);
@@ -204,7 +204,7 @@ test("uses the exact production Sheet headers and preserves text fields", async 
   const pitchDeck = await ctx.upload("deck", "deck", "test.pdf");
   await ctx.post(request({details:JSON.stringify(details), pitchDeck}));
   assert.equal(ctx.sheet["Name of the Startup"],"Test");
-  assert.equal(ctx.sheet["Pitch Deck "],"test.pdf");
+  assert.equal(ctx.sheet["Pitch Deck "],"https://tgmath.org/api/admin/attachment?kind=deck&id=" + ctx.row.id);
   assert.equal(ctx.sheet["Head Quarters/Operational place"],"Test City");
   assert.equal(ctx.sheet["No of Founders"],"2");
   assert.equal(ctx.sheet["About Your Startup"],"'=sample");
