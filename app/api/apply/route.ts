@@ -319,7 +319,11 @@ export async function POST(request: Request) {
       console.error("Application insert unavailable", id);
     }
   }
-  const savedToSheet = await sendToGoogleSheet(data);
+  // The sheet gets a link to the deck (admin sign-in required), not just its file name.
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org").replace(/\/$/, "");
+  const savedToSheet = await sendToGoogleSheet(savedToDb && files[0]
+    ? { ...data, pitchDeck: `${siteUrl}/api/admin/attachment?kind=deck&id=${id}` }
+    : data);
   if (supabase && savedToDb) try {
     const { error } = await supabase.from("applications")
       .update({ sheet_status: savedToSheet ? "confirmed" : "unconfirmed" }).eq("id", id);
