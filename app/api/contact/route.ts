@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     const to =
       process.env.CONTACT_EMAIL_TO ??
       process.env.APPLICATIONS_EMAIL_TO ??
-      "Reachus@tgmath.org";
+      "reachus@tgmath.org";
     const rawFrom = process.env.APPLICATIONS_EMAIL_FROM?.trim();
     const from = rawFrom
       ? rawFrom.includes("@")
