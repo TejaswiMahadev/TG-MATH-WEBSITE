@@ -1730,83 +1730,85 @@ export function AdminPortal() {
                   type="button"
                   onClick={() => {
                     const headers = [
-                      "Submitted",
-                      "Program",
-                      "Startup Name",
-                      "Founder Name",
-                      "Email",
-                      "Phone",
-                      "LinkedIn",
-                      "Website",
-                      "HQ City",
-                      "Incorporated",
-                      "Pitch Deck",
-                      "Startup Description",
-                      "Product Name",
-                      "Product Description",
-                      "Core Technology",
-                      "Technology",
-                      "TRL",
-                      "Test Report",
-                      "Has IP",
-                      "First-Time Founder",
-                      "Accomplishments",
-                      "Founders",
-                      "Team Size",
-                      "Sector",
-                      "Ideal Customer",
-                      "Use Cases",
-                      "Business Model",
-                      "Customers",
-                      "Marquee Customers",
-                      "MRR",
-                      "Annual Revenue",
-                      "Raised Funding",
+                      "Date", "Program", "Sheets", "Startup", "Founder", "Email", "Phone",
+                      "LinkedIn", "Website", "City", "Incorporated", "Pitch Deck",
+                      "Startup Description", "Product", "Product Description", "Core Tech",
+                      "Technology", "TRL", "Test Report", "Has IP", "1st Time Founder",
+                      "Accomplishments", "Founders", "Team Size", "Sector", "Ideal Customer",
+                      "Use Cases", "Business Model", "Customers", "Marquee", "MRR",
+                      "Annual Rev", "Funding",
                     ];
+                    const quote = (s: string) => `"${s.replace(/"/g, '""')}"`;
                     const esc = (v: unknown) => {
-                      const s = Array.isArray(v) ? v.join(", ") : String(v ?? "");
-                      return `"${s.replace(/"/g, '""')}"`;
+                      let s = Array.isArray(v) ? v.join(", ") : String(v ?? "");
+                      s = s.replace(/[\r\n]+/g, " ");
+                      // Stop applicant text being run as a spreadsheet formula.
+                      if (/^\s*[=+@-]/.test(s)) s = "'" + s;
+                      return quote(s);
+                    };
+                    // Keeps leading zeros and stops long numbers turning into 9.1E+11.
+                    const phone = (v: string) =>
+                      /^\+?[\d\s()-]+$/.test(v || "") ? quote(`="${v}"`) : esc(v);
+                    // Clickable cell, only for a clean web address.
+                    const hyperlink = (value: string, label?: string) => {
+                      const v = (value || "").trim();
+                      if (!v) return esc("");
+                      const url = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+                      if (!/^https?:\/\/[^\s"]+\.[^\s"]+$/i.test(url) || url.length > 255) return esc(v);
+                      return quote(`=HYPERLINK("${url}","${(label ?? v).replace(/"/g, "")}")`);
+                    };
+                    const file = (kind: string, id: string, index = 0) =>
+                      `${window.location.origin}/api/admin/attachment?kind=${kind}&id=${id}&index=${index}`;
+                    const reports = (id: string, value?: string | null) => {
+                      const paths = reportPaths(value);
+                      if (!paths.length) return esc(value ? "File missing" : "");
+                      if (paths.length === 1) {
+                        const name = paths[0].slice("report/".length + 37).replace(/:2$/, "");
+                        return hyperlink(file("report", id), name);
+                      }
+                      return esc(paths.map((_, n) => file("report", id, n)).join(" "));
                     };
                     const rows = applications.map((a) =>
                       [
-                        new Date(a.created_at).toISOString(),
-                        a.program,
-                        a.startup_name,
-                        `${a.founder_first_name} ${a.founder_last_name || ""}`.trim(),
-                        a.founder_email,
-                        a.founder_phone,
-                        a.founder_linkedin,
-                        a.startup_website,
-                        a.hq_city,
-                        a.incorporated,
-                        a.pitch_deck,
-                        a.startup_description,
-                        a.product_name,
-                        a.product_description,
-                        a.core_technology,
-                        a.technology,
-                        a.trl,
-                        a.test_report,
-                        a.has_ip,
-                        a.first_time_founder,
-                        a.accomplishments,
-                        a.num_founders,
-                        a.team_size,
-                        a.sector,
-                        a.ideal_customer,
-                        a.use_cases,
-                        a.business_model,
-                        a.num_customers,
-                        a.marquee_customers,
-                        a.mrr,
-                        a.annual_revenue,
-                        a.raised_funding,
-                      ]
-                        .map(esc)
-                        .join(",")
+                        esc(new Date(a.created_at).toLocaleDateString()),
+                        esc(a.program),
+                        esc(a.sheet_status ?? "Unknown"),
+                        esc(a.startup_name),
+                        esc(`${a.founder_first_name} ${a.founder_last_name || ""}`.trim()),
+                        esc(a.founder_email),
+                        phone(a.founder_phone || ""),
+                        hyperlink(a.founder_linkedin || "", "Link"),
+                        hyperlink(a.startup_website || ""),
+                        esc(a.hq_city),
+                        esc(a.incorporated),
+                        a.pitch_deck?.startsWith("deck/")
+                          ? hyperlink(file("deck", a.id), "Deck")
+                          : esc(a.pitch_deck ? "File missing" : ""),
+                        esc(a.startup_description),
+                        esc(a.product_name),
+                        esc(a.product_description),
+                        esc(a.core_technology),
+                        esc(a.technology),
+                        esc(a.trl),
+                        reports(a.id, a.test_report),
+                        esc(a.has_ip),
+                        esc(a.first_time_founder),
+                        esc(a.accomplishments),
+                        esc(a.num_founders),
+                        esc(a.team_size),
+                        esc(a.sector),
+                        esc(a.ideal_customer),
+                        esc(a.use_cases),
+                        esc(a.business_model),
+                        esc(a.num_customers),
+                        esc(a.marquee_customers),
+                        esc(a.mrr),
+                        esc(a.annual_revenue),
+                        esc(a.raised_funding),
+                      ].join(",")
                     );
-                    const csv = [headers.map(esc).join(","), ...rows].join("\n");
-                    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                    const csv = [headers.map(esc).join(","), ...rows].join("\r\n");
+                    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
                     const url = URL.createObjectURL(blob);
                     const link = document.createElement("a");
                     link.href = url;
