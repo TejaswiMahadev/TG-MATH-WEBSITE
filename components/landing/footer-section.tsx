@@ -40,7 +40,7 @@ export function FooterSection() {
                 Serilingampally, Hyderabad, Telangana 500081, India.
                 <br />
                 <a href="mailto:reachus@tgmath.org" className="hover:text-foreground transition-colors">
-                  Reachus@tgmath.org
+                  reachus@tgmath.org
                 </a>
               </p>
 
