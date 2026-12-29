@@ -31,7 +31,7 @@ const sections = [
   },
   {
     title: "5. Contact & Data Requests",
-    body: "To request access, correction, or deletion of your personal data, please contact us at Reachus@tgmath.org or visit our office at T-Hub, 7th Floor, Raidurgam, Knowledge City, Hyderabad 500081.",
+    body: "To request access, correction, or deletion of your personal data, please contact us at reachus@tgmath.org or visit our office at T-Hub, 7th Floor, Raidurgam, Knowledge City, Hyderabad 500081.",
   },
 ];
 
