@@ -39,7 +39,7 @@ export function FooterSection() {
                 T-Hub, 7th Floor, Plot No. 1/C, Sy No. 83/1, Raidurgam, Knowledge City,
                 Serilingampally, Hyderabad, Telangana 500081, India.
                 <br />
-                <a href="mailto:Reachus@tgmath.org" className="hover:text-foreground transition-colors">
+                <a href="mailto:reachus@tgmath.org" className="hover:text-foreground transition-colors">
                   Reachus@tgmath.org
                 </a>
               </p>
