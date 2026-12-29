@@ -1,6 +1,6 @@
 import { maxImages, reportError } from "@/lib/upload-limits";
 import { backupReference, driveNotice } from "@/lib/drive-backup";
-import { verifyUpload, recoveryHtml } from "@/lib/application-files";
+import { verifyUpload, recoveryHtml, deckShareKey } from "@/lib/application-files";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getSupabaseAdmin } from "@/lib/supabase";
@@ -319,10 +319,10 @@ export async function POST(request: Request) {
       console.error("Application insert unavailable", id);
     }
   }
-  // The sheet gets a link to the deck (admin sign-in required), not just its file name.
+  // The sheet gets a share link to the deck: it opens without signing in.
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tgmath.org").replace(/\/$/, "");
   const savedToSheet = await sendToGoogleSheet(savedToDb && files[0]
-    ? { ...data, pitchDeck: `${siteUrl}/api/admin/attachment?kind=deck&id=${id}` }
+    ? { ...data, pitchDeck: `${siteUrl}/api/admin/attachment?kind=deck&id=${id}&key=${deckShareKey(id)}` }
     : data);
   if (supabase && savedToDb) try {
     const { error } = await supabase.from("applications")

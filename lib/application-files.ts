@@ -10,6 +10,17 @@ function sign(payload: string) {
   return createHmac("sha256", secret).update("application-upload:" + payload).digest("hex");
 }
 
+// Share links: whoever has one can download that application's pitch deck, without signing in.
+export function deckShareKey(id: string) {
+  return sign("deck-share:" + id);
+}
+
+export function validDeckShareKey(id: string, key: string) {
+  const expected = Buffer.from(deckShareKey(id));
+  const given = Buffer.from(key);
+  return given.length === expected.length && timingSafeEqual(given, expected);
+}
+
 export async function issueUpload(db: SupabaseClient, kind: Kind, size: number, name: string) {
   const safe = name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100);
   const path = `${kind === "video" ? "report" : kind}/${crypto.randomUUID()}-${safe}`;

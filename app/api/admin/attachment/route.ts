@@ -1,13 +1,17 @@
 import { reportPaths } from "@/lib/upload-limits";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { privateBucket } from "@/lib/application-files";
+import { privateBucket, validDeckShareKey } from "@/lib/application-files";
 import { getSupabaseAdmin } from "@/lib/supabase";
 
 export async function GET(request: Request) {
-  if (!(await isAdminAuthenticated())) return new Response(null, { status: 401 });
+  const params = new URL(request.url).searchParams;
+  // A valid share key opens only the saved deck of that one application.
+  const key = params.get("key");
+  const shared = !!key && !params.has("recovery") && params.get("kind") === "deck" &&
+    validDeckShareKey(params.get("id") ?? "", key);
+  if (!shared && !(await isAdminAuthenticated())) return new Response(null, { status: 401 });
   const db = getSupabaseAdmin();
   if (!db) return new Response(null, { status: 503 });
-  const params = new URL(request.url).searchParams;
   let path = params.get("recovery");
   if (!path) {
     const id = params.get("id");
