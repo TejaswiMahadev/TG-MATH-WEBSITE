@@ -35,7 +35,8 @@ const programs = [
     id: "ignite",
     name: "Ignite",
     tag: "Program",
-    description: "Details coming soon.",
+    description: "Idea-to-PoC accelerator: validate your AI idea, find the right people and build it.",
+    href: "/programs/ignite",
   },
   {
     id: "ai-impact-challenge",

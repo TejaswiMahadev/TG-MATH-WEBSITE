@@ -22,6 +22,7 @@ const publicRoutes = [
   "/programs",
   "/programs/ai-masterclass",
   "/programs/nuage",
+  "/programs/ignite",
   "/resources/blog",
   "/resources/impact-stories",
   "/tenders",
