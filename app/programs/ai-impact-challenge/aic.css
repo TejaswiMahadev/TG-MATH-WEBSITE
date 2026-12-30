@@ -41,3 +41,7 @@
 #aic #net{filter:brightness(0);opacity:.15}
 #aic .hero :not(.btn){color:#00085F!important;border-color:#00085F22}
 #aic .hero text{fill:#00085F!important}
+#aic h1,#aic h2,#aic h3,#aic h4{font-family:var(--font-display),serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+#aic :is(b,strong,dt,dd,label,legend,summary,button,a,li,figcaption,span,em){font-weight:500!important}
+#aic :is(h1,h2,h3,h4) *{font-weight:400!important}
+#aic svg text{font-weight:500!important}
