@@ -42,7 +42,8 @@ const programs = [
     id: "ai-impact-challenge",
     name: "AI Impact Challenge",
     tag: "Challenge",
-    description: "Details coming soon.",
+    description: "Choose a real problem from government or industry and build a Proof of Concept.",
+    href: "/programs/ai-impact-challenge",
   },
 ];
 
