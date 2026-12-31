@@ -115,41 +115,8 @@ addEventListener('hashchange',detail);
 $('#dg').onclose=()=>{if(location.hash.startsWith('#challenge-'))history.replaceState(null,'','#challenges')};
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-privacy]')){e.preventDefault();$('#privacy').showModal()}else if(t.closest('[data-close]')||t.tagName=='DIALOG')t.closest('dialog').close()});
 
-/* ---------- Lifecycle point cloud: one shape for each stage ---------- */
-const cv=$('#cloud'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const N=264,T=6.2832;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-const pt=Array.from({length:N},()=>({a:rnd()*2-1,b:rnd()*2-1,p:rnd()*T,s:3+rnd()*4,x:0,y:0,r:2,l:.5}));
-const sun=(i,n,R)=>{const q=R*Math.sqrt((i+.5)/n),a=i*2.39996;return[q*Math.cos(a),q*Math.sin(a)]};
-const pick=new Set([37,68,94,127,151,180,205,226]);
-// Each returns x, y (-1 to 1), radius and brightness
-const shape=[
- (i,t,o)=>{const x=o.a*.95+Math.sin(t*.5+o.p)*.03,y=o.b*.9+Math.cos(t*.4+o.p)*.03,m=Math.hypot(x-Math.sin(t*.5)*.5,y-Math.cos(t*.37)*.4)<.34;return[x,y,m?4.4:2.2,m?1:.38]},
- (i,t)=>{const k=i%6,[x,y]=sun(i/6|0,44,.23),w=(t*.5|0)%6==k;return[(k%3-1)*.66+x,(k<3?-.38:.38)+y,w?3.6:2.8,w?1:.55]},
- (i,t)=>{const k=i%6,n=44,a=(i/6|0)/n*T+k*.07,q=((k+t*.55)%6)/6;return[q*Math.cos(a),q*Math.sin(a),2+q*1.6,Math.min(1,(1-q)*1.7)]},
- i=>{const h=pick.has(i);return[(i%22-10.5)/11.2,((i/22|0)-5.5)/6.6,h?9:2.3,h?1:.35]},
- (i,t)=>{const e=i%12,f=(i/12|0)/21*2-1,ax=e/4|0,u=e&1?1:-1,v=e&2?1:-1,q=ax==0?[f,u,v]:ax==1?[u,f,v]:[u,v,f],a=t*.45,x=q[0]*Math.cos(a)-q[2]*Math.sin(a),z=q[0]*Math.sin(a)+q[2]*Math.cos(a),y=q[1]*.88-z*.36;return[x*.54,y*.54,3-z*.7,.72-z*.2]},
- (i,t)=>{if(i<120){const f=i/120*4,s=f|0,g=(f-s)*2-1;return[[g*.9,-.7],[.9,g*.6-.1],[-g*.9,.5],[-.9,-g*.6-.1]][s].concat(2.6,.75)}if(i<144)return i<132?[0,.52+(i-120)/11*.26,2.6,.75]:[((i-132)/11*2-1)*.36,.8,2.6,.75];
-  const j=i-144,k=j%5,h=[.3,.48,.42,.7,.92][k]*(.94+.06*Math.sin(t+k));return[-.6+k*.3+((j/5|0)%3-1)*.055,.36-((j/15|0)/7)*h,3.1,k==4?1:.7]},
- (i,t)=>{if(i<48){const [x,y]=sun(i,48,.24);return[x,y,3.2,1]}const k=i%8,a=k/8*T+.39,j=(i-48)/8|0;
-  if(j<11){const q=.28+((j/11+t*.1)%1)*.4;return[q*Math.cos(a)*1.05,q*Math.sin(a),2.2,.6]}const [x,y]=sun(j-11,16,.13);return[.8*Math.cos(a)*1.05+x,.8*Math.sin(a)+y,2.8,.85]}];
-let S=0,Wd=0,Hd=0,on=false,raf=0,last=0;
-const draw=(t,dt)=>{
- c.clearRect(0,0,Wd,Hd);const k=Math.min(Wd,Hd*1.25)/2*.94,ky=Math.min(k,Hd/2*.94),z=Math.max(.62,Math.min(1.1,k/250));
- pt.forEach((o,i)=>{const[x,y,r,l]=shape[S](i,t,o),e=dt===null?1:1-Math.exp(-dt*o.s);
-  // Outward-moving points jump back to the centre instead of sweeping across
-  if(S==2&&Math.hypot(o.x,o.y)>.9&&Math.hypot(x,y)<.2){o.x=x;o.y=y;o.l=0}
-  o.x+=(x-o.x)*e;o.y+=(y-o.y)*e;o.r+=(r-o.r)*e;o.l+=(l-o.l)*e;
-  c.globalAlpha=Math.max(0,Math.min(1,o.l));c.fillStyle=o.l>.9?'#fff':'#8cc4ff';c.beginPath();c.arc(Wd/2+o.x*k,Hd/2+o.y*ky,o.r*z,0,T);c.fill()});
- c.globalAlpha=1};
-const tick=ms=>{raf=0;const t=ms/1000;draw(t,Math.min(.05,t-last));last=t;run()};
-const run=()=>{if(on&&!still.matches&&!raf)raf=requestAnimationFrame(tick)};
-const stage=n=>{S=n;$$('#seg i').forEach((s,i)=>s.classList.toggle('on',i<=n));if(still.matches)draw(3,null)};
-const ro=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);Wd=cv.clientWidth;Hd=cv.clientHeight;cv.width=Wd*d;cv.height=Hd*d;c.setTransform(d,0,0,d,0,0);draw(3,null)});ro.observe(cv);
-const seen=new IntersectionObserver(e=>{on=e.at(-1).isIntersecting;run()});seen.observe(cv);
-const st=$$('.stage'),near=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&stage(st.indexOf(x.target))),{rootMargin:'-55% 0px -44% 0px'});st.forEach(s=>near.observe(s));
-still.addEventListener('change',run);stage(0);
-
 /* ---------- Neural network pictures ---------- */
+const T=6.2832,still=matchMedia('(prefers-reduced-motion:reduce)');let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 // Runs paint(ctx,width,height,seconds) only while its canvas is on screen
 const live=(cv,paint)=>{const c=cv.getContext('2d');let w=0,h=0,on=false,id=0;
  const go=()=>{if(on&&!still.matches&&!id)id=requestAnimationFrame(ms=>{id=0;paint(c,w,h,ms/1000);go()})};
@@ -168,7 +135,7 @@ const dot=(c,x,y,r,f,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.arc(x,
  const ed=[];n.forEach((a,i)=>n.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.y-b.y)<(a.b&&b.b?22:21)){ed.push([a,b]);a.e.push(b);b.e.push(a)}}));
  const hub=n.filter(o=>o.b&&o.e.length>1),go=Array.from({length:16},(_,i)=>({a:hub[i*3%hub.length],b:null,u:rnd()}));
  let was=0;
- live($('#mind'),(c,w,h,t)=>{const dt=Math.min(.05,Math.max(0,t-was));was=t;c.clearRect(0,0,w,h);const k=Math.min(h*.9/222,w*.85/182);c.save();c.translate(w/2-112*k,h-232*k);c.scale(k,k);
+ $('#mind')&&live($('#mind'),(c,w,h,t)=>{const dt=Math.min(.05,Math.max(0,t-was));was=t;c.clearRect(0,0,w,h);const k=Math.min(h*.9/222,w*.85/182);c.save();c.translate(w/2-112*k,h-232*k);c.scale(k,k);
   c.lineJoin='round';c.strokeStyle='#8cc4ff';c.lineWidth=5;c.globalAlpha=.16;c.stroke(head);c.lineWidth=1.6;c.globalAlpha=.95;c.stroke(head);
   // A soft wave of activity spreads out from the centre of the brain
   const glow=o=>{const d=Math.hypot(o.x-104,o.y-84);return Math.max(0,1-Math.abs(((t*38)%190)-d)/26)};

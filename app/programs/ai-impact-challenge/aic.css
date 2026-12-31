@@ -48,3 +48,8 @@
 /* "hidden" overflow on the site wrappers stops the lifecycle animation sticking; "clip" does not. */
 html:has(#aic),html:has(#aic) body,main:has(#aic){overflow-x:clip!important}
 @media(min-width:861px){#aic .pin{top:max(96px,calc(50vh - 310px));height:min(620px,calc(100vh - 120px))}}
+#aic .kinds .rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px}
+#aic .kinds .rows li,#aic .kinds .rows li:last-child{display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px;padding:20px;background:#fff;border:1px solid #bfd2ee;border-radius:16px}
+#aic .kinds .rows h3{font-size:19px}
+@media(max-width:1000px){#aic .kinds .rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#aic .kinds .rows{grid-template-columns:minmax(0,1fr)}}
