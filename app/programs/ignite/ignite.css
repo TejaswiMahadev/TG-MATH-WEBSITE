@@ -24,3 +24,6 @@
 
 #ignite{padding-top:96px}#ignite h1,#ignite h2{font-family:var(--font-display),serif!important;font-weight:400!important}#ignite section{scroll-margin-top:96px}
 #ignite .grid-bg{background-image:none!important;background-color:#fff!important}
+/* Breathing room under the site menu */
+#ignite{padding-top:152px!important}
+@media(max-width:860px){#ignite{padding-top:112px!important}}
