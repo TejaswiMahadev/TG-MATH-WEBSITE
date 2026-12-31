@@ -92,25 +92,25 @@ const cardArt=k=>{const g=iso(100,78,16),core=iso(150,46,20),m=iso(0,0,26);retur
 
 /* ---------- Challenges ---------- */
 const uniq=k=>[...new Set(CH.map(c=>c[k]))],opt=(l,v)=>`<option value="">${l}</option>`+v.map(x=>`<option>${esc(x)}</option>`).join('');
-$('#fs').innerHTML=opt('Sectors',['Government / PSU','Corporate / Industry','Others']);$('#ft').innerHTML=opt('Technologies',uniq('tech'));$('#fz').innerHTML=opt('Status',['Coming soon','Open','Closed']);
+$('#fs').innerHTML=opt('Sectors',['Government / PSU','Corporate / Industry','Others']);$('#fz').innerHTML=opt('Status',['Coming soon','Open','Closed']);
 // Each challenge has its own link, such as #challenge-1, or its ID once assigned
 const key=c=>'challenge-'+String(c.id||CH.indexOf(c)+1).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const list=()=>{
- const q=$('#q').value.trim().toLowerCase(),s=$('#fs').value,t=$('#ft').value,z=$('#fz').value;
+ const q=$('#q').value.trim().toLowerCase(),s=$('#fs').value,t='',z=$('#fz').value;
  const r=CH.filter(c=>(!s||c.sector==s)&&(!t||c.tech==t)&&(!z||c.status==z)&&[c.title,c.sector,c.tech,c.summary,c.stakeholder,c.id].join(' ').toLowerCase().includes(q));
- $('#list').innerHTML=r.map(c=>`<article><div class="art">${cardArt(c.art)}</div><div class="txt"><h3>${esc(c.title)}</h3><p>${esc(c.summary||'A short summary of the problem will go here.')}</p><dl><dt>Challenge ID</dt><dd>${esc(c.id||'To be assigned')}</dd><dt>Technology</dt><dd>${esc(c.tech)}</dd><dt>Status</dt><dd>${esc(c.status)}</dd><dt>Closes</dt><dd>${esc(c.closes||'To be announced')}</dd></dl><a class="btn line" href="#${key(c)}">View challenge</a></div></article>`).join('')||'<p>No challenges match your search. Try clearing a filter.</p>';
+ $('#list').innerHTML=r.map(c=>`<article><div class="art">${cardArt(c.art)}</div><div class="txt"><h3>${esc(c.title)}</h3><p>${esc(c.summary||'A short summary of the problem will go here.')}</p><dl><dt>Challenge ID</dt><dd>${esc(c.id||'To be assigned')}</dd><dt>Status</dt><dd>${esc(c.status)}</dd><dt>Closes</dt><dd>${esc(c.closes||'To be announced')}</dd></dl><a class="btn line" href="#${key(c)}">View challenge</a></div></article>`).join('')||'<p>No challenges match your search. Try clearing a filter.</p>';
 };
-$('#q').oninput=list;['#fs','#ft','#fz'].forEach(s=>$(s).onchange=list);list();
+$('#q').oninput=list;['#fs','#fz'].forEach(s=>$(s).onchange=list);list();
 const detail=()=>{const c=CH.find(k=>'#'+key(k)==location.hash),d=$('#dg');if(!c){if(d.open)d.close();return}
  const doc=/^https:\/\//.test(c.document)?`<a href="${esc(c.document)}">Open the ${esc(c.route||'challenge')} document</a>`:'To be published';
  const can=LIVE&&c.status=='Open';
  d.innerHTML=`<h3 id="dt">${esc(c.title)}</h3><p>${c.sample?'Sample entry. This is the layout each approved challenge will use.':esc(c.summary)}</p>
- <dl class="facts2">${[['Challenge ID',c.id||'To be assigned'],['Raised by',c.stakeholder||c.sector],['Technology',c.tech],['Status',c.status],['Closes',c.closes||'To be announced'],['Application route',c.route||'To be confirmed']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+ <dl class="facts2">${[['Challenge ID',c.id||'To be assigned'],['Raised by',c.stakeholder||c.sector],['Status',c.status],['Closes',c.closes||'To be announced'],['Application route',c.route||'To be confirmed']].map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
  <dl class="full2">${[['Background and context','background'],['Problem statement','problem'],['Expected outcomes','outcomes'],['Data and access conditions','data'],['Eligibility and requirements','eligibility'],['Evaluation criteria','criteria'],['Timeline','timeline'],['How to apply','how']].map(([a,k])=>`<div><dt>${a}</dt><dd${c[k]?'':' class="tbc"'}>${esc(c[k]||'To be published')}</dd></div>`).join('')}<div><dt>Challenge document</dt><dd>${doc}</dd></div></dl>
  ${can?'<button class="btn" type="button" id="pick">Apply for this challenge</button>':''}<button class="btn line" type="button" data-close>Close</button>`;
  if(!d.open)d.showModal();d.scrollTop=0;
  if(can)$('#pick').onclick=()=>{$('#x_chal').value=label(c);d.close();$('#apply').scrollIntoView()}};
-const label=c=>(c.id?c.id+': ':'')+c.title+' ('+c.tech+')';
+const label=c=>(c.id?c.id+': ':'')+c.title;
 addEventListener('hashchange',detail);
 $('#dg').onclose=()=>{if(location.hash.startsWith('#challenge-'))history.replaceState(null,'','#challenges')};
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-privacy]')){e.preventDefault();$('#privacy').showModal()}else if(t.closest('[data-close]')||t.tagName=='DIALOG')t.closest('dialog').close()});
@@ -225,7 +225,7 @@ const send=async()=>{const b=$('#nx'),m=$('#fail'),fd=new FormData();m.hidden=tr
  b.disabled=false};
 $('#pv').onclick=()=>{step--;show();$('#f').scrollIntoView()};$('#f').onchange=cond;show();
 if(LIVE){const w=$('#warn'),g=$('#go');if(w)w.hidden=true;if(g)g.textContent='Apply now'}
-if(!CH.some(c=>c.sample))$('#sample').hidden=true;
+
 detail();
 // Keep what a visitor typed if the page is updated while it is open
 const hot=window.claude?.hot,fl=()=>$$('#f input:not([type=file]),#f select,#f textarea');
