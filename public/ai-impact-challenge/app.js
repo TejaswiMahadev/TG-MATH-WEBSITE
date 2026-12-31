@@ -140,7 +140,7 @@ const draw=(t,dt)=>{
   // Outward-moving points jump back to the centre instead of sweeping across
   if(MAP[S]==2&&Math.hypot(o.x,o.y)>.9&&Math.hypot(x,y)<.2){o.x=x;o.y=y;o.l=0}
   o.x+=(x-o.x)*e;o.y+=(y-o.y)*e;o.r+=(r-o.r)*e;o.l+=(l-o.l)*e;
-  c.globalAlpha=Math.max(0,Math.min(1,o.l));c.fillStyle=o.l>.9?'#fff':'#8cc4ff';c.beginPath();c.arc(Wd/2+o.x*k,Hd/2+o.y*ky,o.r*z,0,T);c.fill()});
+  c.globalAlpha=Math.max(0,Math.min(1,o.l));c.fillStyle=o.l>.9?'#00085F':'#3153A0';c.beginPath();c.arc(Wd/2+o.x*k,Hd/2+o.y*ky,o.r*z,0,T);c.fill()});
  c.globalAlpha=1};
 const tick=ms=>{raf=0;const t=ms/1000;draw(t,Math.min(.05,t-last));last=t;run()};
 const run=()=>{if(on&&!still.matches&&!raf)raf=requestAnimationFrame(tick)};
