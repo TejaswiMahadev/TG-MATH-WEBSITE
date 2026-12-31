@@ -48,3 +48,5 @@
 /* "hidden" overflow on the site wrappers stops the lifecycle animation sticking; "clip" does not. */
 html:has(#aic),html:has(#aic) body,main:has(#aic){overflow-x:clip!important}
 @media(min-width:861px){#aic .pin{top:max(96px,calc(50vh - 310px));height:min(620px,calc(100vh - 120px))}}
+#aic .hero{padding-top:56px!important}
+@media(max-width:860px){#aic .hero{padding-top:28px!important}}
