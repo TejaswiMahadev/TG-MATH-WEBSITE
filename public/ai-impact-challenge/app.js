@@ -7,8 +7,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---------- EDIT HERE: opening applications ----------
    Keep open:false until the form service, secure storage, notifications and privacy notice are ready and tested.
    formUrl is the https address that receives the form (multipart POST). It must answer with JSON such as {"reference":"AIC-0001"}. */
-const SITE={open:false,formUrl:''};
-const LIVE=SITE.open&&SITE.formUrl.startsWith('https://');
+const SITE={open:true,formUrl:'/api/challenge-apply'};
+const LIVE=SITE.open&&SITE.formUrl.startsWith('/');
 
 /* ---------- EDIT HERE: published challenges ----------
    status: "Coming soon", "Open" or "Closed". art: "vision", "text" or "forecast".
@@ -179,7 +179,7 @@ const dot=(c,x,y,r,f,a=1)=>{c.globalAlpha=a;c.fillStyle=f;c.beginPath();c.arc(x,
 }
 
 /* ---------- Application form (preview: not connected) ---------- */
-const MAX=10,names=['Applicant and challenge','Proposed solution','Support and declaration'];
+const MAX=4,names=['Applicant and challenge','Proposed solution','Support and declaration'];
 const x=(n,l,r=1,t='text',o,w)=>({n,l,r,t,o,w});
 const PLACES={
 "Andaman and Nicobar Islands":"Car Nicobar|Diglipur|Mayabunder|Port Blair (Sri Vijaya Puram)|Rangat",
@@ -218,7 +218,7 @@ const PLACES={
 "Uttar Pradesh":"Agra|Aligarh|Amethi|Amroha|Ayodhya|Azamgarh|Bahraich|Ballia|Banda|Barabanki|Bareilly|Basti|Bijnor|Budaun|Bulandshahr|Deoria|Etah|Etawah|Farrukhabad|Fatehpur|Firozabad|Ghaziabad|Ghazipur|Gonda|Gorakhpur|Greater Noida|Hapur|Hardoi|Hathras|Jaunpur|Jhansi|Kannauj|Kanpur|Lakhimpur Kheri|Lalitpur|Lucknow|Mainpuri|Mathura|Mau|Meerut|Mirzapur|Moradabad|Muzaffarnagar|Noida|Orai|Pilibhit|Pratapgarh|Prayagraj|Raebareli|Rampur|Saharanpur|Shahjahanpur|Sitapur|Sultanpur|Unnao|Varanasi",
 "Uttarakhand":"Almora|Bageshwar|Champawat|Dehradun|Gopeshwar|Haldwani|Haridwar|Kashipur|Mussoorie|Nainital|New Tehri|Pauri|Pithoragarh|Rishikesh|Roorkee|Rudrapur|Uttarkashi",
 "West Bengal":"Alipurduar|Asansol|Baharampur|Balurghat|Bankura|Barasat|Bardhaman|Bolpur|Chinsurah|Cooch Behar|Darjeeling|Durgapur|Haldia|Howrah|Jalpaiguri|Kalimpong|Kalyani|Kharagpur|Kolkata|Krishnanagar|Malda|Medinipur|Purulia|Raiganj|Siliguri|Suri|Tamluk"};
-const F=[[x('name','Applicant or team name'),x('atype','Applicant type',1,'select',['Individual','Student','Researcher','Working professional','Startup','Other']),x('atypeo','Please specify applicant type',1,'text',0,v=>v('atype')=='Other'),x('org','Organisation or institution'),x('contact','Primary contact person'),x('email','Email address',1,'email'),x('mobile','Mobile number',1,'tel'),x('linkedin','LinkedIn profile'),x('state','State',1,'select',Object.keys(PLACES)),x('city','City',1,'select',[]),x('cityo','Enter your city',1,'text',0,v=>v('city')=='Other'),x('chal','Selected challenge',1,'select',CH.filter(k=>LIVE?k.status=='Open':k.status!='Closed').map(label)),x('team','Team members (name and role)',1,'area')],
+const F=[[x('name','Applicant or team name'),x('atype','Applicant type',1,'select',['Individual','Student','Researcher','Working professional','Startup','Other']),x('atypeo','Please specify applicant type',1,'text',0,v=>v('atype')=='Other'),x('org','Organisation or institution'),x('contact','Primary contact person'),x('email','Email address',1,'email'),x('mobile','Mobile number',1,'tel'),x('linkedin','LinkedIn profile'),x('state','State',1,'select',Object.keys(PLACES)),x('city','City',1,'select',[]),x('cityo','Enter your city',1,'text',0,v=>v('city')=='Other'),x('chal','Selected challenge',1,'select',CH.filter(k=>k.status!='Closed').map(label)),x('team','Team members (name and role)',1,'area')],
 [x('prob','What problem are you trying to solve?',1,'area'),x('sol','Your proposed AI solution and how AI will help',1,'area'),x('tech','AI approaches used',1,'checkbox',['Machine Learning','Deep Learning','Generative AI','Natural Language Processing','Computer Vision','Predictive Analytics','Other']),x('out','Expected outcome or impact',1,'area'),x('cur','Current stage',1,'radio',['Idea','Prototype in progress','Existing prototype','Working solution']),x('skills','Relevant skills and experience',1,'area')],
 [x('sup','What support would help?',1,'checkbox',['Technical or AI guidance','Mentorship','Cloud or compute support','Domain inputs','Other']),x('supo','Other support',1,'text',0,v=>v('sup').includes('Other')),x('tl','Estimated time to build the PoC',1,'radio',['1 month','2–3 months','3–6 months','Other']),x('tlo','Estimated time',1,'text',0,v=>v('tl')=='Other'),x('cvf','Profile, CV or portfolio',0,'file'),x('demo','Demo or presentation link',0,'url'),x('declare','I confirm that the information provided is accurate, and I understand that selection and support are subject to the AI Impact Challenge requirements, availability and applicable terms. I agree to comply with applicable confidentiality, data protection, cybersecurity and responsible AI requirements. I have read the <button class="link" type="button" data-privacy>Privacy Notice</button> and consent to TG MATH using my details to review this application and contact me about it.',1,'tick'),x('dname','Signature (type your full name)'),x('ddate','Date',1,'date')]];
 // Heading shown above the first field of each group, fields that take the full width, and the light example inside each box
@@ -257,7 +257,7 @@ const send=async()=>{const b=$('#nx'),m=$('#fail'),fd=new FormData();m.hidden=tr
  catch{m.textContent='We could not confirm that your application was received. Your answers are still here, so please try again.';m.hidden=false;b.textContent='Submit application'}
  b.disabled=false};
 $('#pv').onclick=()=>{step--;show();$('#f').scrollIntoView()};$('#f').onchange=cond;show();
-if(LIVE){$('#warn').hidden=true;$('#go').textContent='Apply now'}
+if(LIVE){const w=$('#warn'),g=$('#go');if(w)w.hidden=true;if(g)g.textContent='Apply now'}
 if(!CH.some(c=>c.sample))$('#sample').hidden=true;
 detail();
 // Keep what a visitor typed if the page is updated while it is open
