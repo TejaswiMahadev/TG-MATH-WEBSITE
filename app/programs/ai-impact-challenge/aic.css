@@ -45,3 +45,6 @@
 #aic :is(b,strong,dt,dd,label,legend,summary,button,a,li,figcaption,span,em){font-weight:500!important}
 #aic :is(h1,h2,h3,h4) *{font-weight:400!important}
 #aic svg text{font-weight:500!important}
+/* "hidden" overflow on the site wrappers stops the lifecycle animation sticking; "clip" does not. */
+html:has(#aic),html:has(#aic) body,main:has(#aic){overflow-x:clip!important}
+@media(min-width:861px){#aic .pin{top:max(96px,calc(50vh - 310px));height:min(620px,calc(100vh - 120px))}}
